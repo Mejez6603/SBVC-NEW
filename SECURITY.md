@@ -22,7 +22,7 @@ Please give us reasonable time to fix the problem before telling anyone else.
 ## What SBVC Already Does
 
 - **No server, no accounts.** Slides, notes and settings stay in your browser's `localStorage` on your own computer.
-- **Security headers on the online site.** `vercel.json` sends a Content-Security-Policy (only the site's own script files may run; the only outside connections allowed by it are the Live mode broker and the Web3Forms message service), plus X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy (camera, microphone, location, payment and USB are off). The local `START.bat` server does not send them.
+- **Security headers on the online site.** `vercel.json` sends a Content-Security-Policy (only the site's own script files may run; the only outside web requests allowed by it go to the Live mode broker, the Web3Forms message service and the Metered relay service), plus X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy (camera, microphone, location, payment and USB are off). The local `START.bat` server does not send them.
 - **Report / Message form.** Only what the visitor types (type, message, optional name and email) plus the browser type is sent, over HTTPS, to Web3Forms, which emails it to the maintainer. Slides and other saved data are not sent. The access key in `about.html` is meant to be public; someone who copies it could send unwanted messages.
 - **Local libraries only.** PeerJS, PptxGenJS and JSZip are stored in `js/vendor/` with SHA-256 checksums; nothing is loaded from a CDN, so a compromised CDN cannot run code in the site.
 - **Live mode safeguards.** Peer-to-peer (WebRTC) connections, host approval for every guest, view / control / edit roles, host controls (kick, block, change role), a restore point, an activity log, strict checking of every message received (allowed keys only, size limits, no scripts or outside web addresses, pictures limited to safe types) and rate limits.
@@ -33,6 +33,8 @@ Please give us reasonable time to fix the problem before telling anyone else.
 ## Known Limits
 
 - Live mode uses the free PeerJS broker (`0.peerjs.com`) to introduce two computers. It never sees slides or chat, but it does see that a connection was requested.
+- A Google STUN server (`stun.l.google.com`) helps each computer find a direct route; it sees the computer's IP address.
+- If a relay is set up (`RELAY` in `js/live.js`, Metered TURN) and two computers cannot connect directly, their encrypted data passes through it. The relay sees IP addresses and the amount of data, not the contents. Its credential API key is visible in the site's code: the provider says it is safe for web pages, but someone who copies it could use up the relay allowance. The account's secret key must never be put in the site.
 - Anyone who has the Live key can **ask** to join; the host decides. Keep keys private and end the session when finished.
 - The local server (`tools/serve.ps1`) is meant for use on your own computer. Do not expose it to the internet.
 - `.pptx` import is best effort and not a full PowerPoint parser.

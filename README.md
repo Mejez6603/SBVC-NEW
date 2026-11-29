@@ -115,6 +115,7 @@ A short guide to the pages, steps, features and keys, with the Mission & Vision 
 | `.pptx` export | [PptxGenJS](https://gitbrent.github.io/PptxGenJS/) 3.12.0 |
 | `.pptx` import | [JSZip](https://stuk.github.io/jszip/) 3.10.1 |
 | Report / Message form | [Web3Forms](https://web3forms.com) |
+| Live mode relay | [Metered](https://www.metered.ca/tools/openrelay/) TURN |
 | Online hosting | [Vercel](https://vercel.com) |
 | Local server | PowerShell `HttpListener` (`tools/serve.ps1`) |
 
@@ -170,6 +171,10 @@ The online site is hosted on Vercel, which publishes it from this GitHub reposit
 | `sitemap.xml`, `robots.txt` | Help search engines find the pages |
 | `assets/preview.png` + tags at the top of each page | The link preview |
 
+- **Live mode relay** (for computers on different networks): set up with a [Metered](https://www.metered.ca/tools/openrelay/) account in `RELAY` near the top of `js/live.js`; `vercel.json` allows that account's address.
+  - The plan used now is a **500 MB trial** (see the Metered dashboard for usage and renewal). Metered says the relay stops until the next cycle when the limit is passed. Direct connections don't use it; pictures and files sent through the relay use it fastest.
+  - To use another account, create a TURN credential and put your app name and that credential's **API key** in `RELAY`, then change the address in `vercel.json`. Never use the account's *secret key*. If someone misuses the key, replace the credential.
+  - To check it, open **Local / Live** and click **Test connection**. It should say **Relay: working**.
 - **If the web address changes,** update it in the preview tags of the pages, in `sitemap.xml` and in `robots.txt`.
 - **Facebook / Messenger** can keep showing an old or empty preview. [Facebook's Sharing Debugger](https://developers.facebook.com/tools/debug/) can ask it to read the page again.
 - **Report / Message setup:** the form is set up with a Web3Forms access key in `data-access-key` in `about.html`, so no email address is written in the site. To send the messages somewhere else, get a new key from Web3Forms with that address and replace it. It needs internet.
@@ -177,7 +182,7 @@ The online site is hosted on Vercel, which publishes it from this GitHub reposit
 ## Privacy and Security
 
 - Your slides, notes and settings are saved in your own browser.
-- **Live mode** uses the free PeerJS broker to introduce two computers; slides and chat then go between them. The other person can see your internet (IP) address. Only share the key with people you trust.
+- **Live mode** uses the free PeerJS broker to introduce two computers. Slides and chat then go directly between them, or, when their networks do not allow that, through the Metered relay service (still encrypted). It also asks a Google server to help find the direct route. The other person may see your internet (IP) address, and these services see the addresses of the computers using them. Only share the key with people you trust.
 - The **Report / Message** form sends what you type, with your browser type, through Web3Forms. Don't include passwords.
 - The online site sends security headers (including a Content-Security-Policy) that limit what the pages can load and connect to.
 
@@ -279,7 +284,7 @@ The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom
 | Video sound breaks when changing pages | Open the Presentation window (the ▶ button). If it shows *Click here once...*, click that window once. The Now Playing box should say **Sound: Presentation window**. |
 | No video sound | Check the volume and speaker button in the Now Playing box. If there is a **Click to turn the sound back on** button, click it. |
 | Clicker or arrow keys do nothing | Put a verse, hymn line or slide on the screen first, and keep that page open in the controller window. |
-| Live mode cannot connect | Check both computers are online, the key is typed exactly, and the host has the Live panel open. Some strict networks block WebRTC. |
+| Live mode cannot connect | Check both computers are online, the key is typed exactly, and the host has the Live panel open. Click **Test connection** on both. If it does not say **Relay: working**, the relay allowance may be used up (see *Online Site*). Some strict networks block it too. |
 | A `.pptx` looks different after import | Import is best effort; fonts, animations, charts and gradient shapes may change. |
 | The report message does not send | Check your internet, wait a little and try again. Your text stays in the box. |
 | Everything looks reset | Check you are using the same browser and address as before. If browser data was cleared, restore from your **Backup** file. |

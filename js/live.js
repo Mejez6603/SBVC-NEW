@@ -12,8 +12,10 @@
  *   - a restore point of the host's data is saved when the first helper joins ("Restore" puts it back)
  *   - the PeerJS library is kept in js/vendor (not loaded from the internet)
  *
- * How: a direct browser-to-browser (WebRTC, encrypted) link made with PeerJS. The free PeerJS broker only introduces the
+ * How: a browser-to-browser (WebRTC, encrypted) link made with PeerJS. The free PeerJS broker only introduces the
  * two computers (it never sees slides or chat). The key is the name of the host's connection point.
+ * The two computers connect directly when their networks allow it. When they do not, the (still encrypted) data
+ * passes through a relay (TURN) server: see RELAY below.
  * Both computers need internet. Videos in the Hymnals media library are NOT sent.
  * A helper's own data is backed up when joining and put back when leaving.
  */
@@ -38,6 +40,15 @@
   var PEER_JS = 'js/vendor/peerjs.min.js'; // kept in this site (see js/vendor/README.txt)
   var PREFIX = 'sbvc-live-';
   var MAX_HELPERS = 5;
+
+  /* Relay for computers on different networks: a Metered account (https://www.metered.ca/tools/openrelay/).
+   * app    = the name in  <app>.metered.live
+   * apiKey = the key of a TURN CREDENTIAL. It is meant to be used in web pages.
+   *          NEVER put the "secret key" of the account here.
+   * Both empty = no relay: only computers that can reach each other directly will connect. */
+  var RELAY = { app: 'sbvc-new', apiKey: 'd68227c90a376ccb7030b104f28a21d76552' };
+  var STUN = { urls: 'stun:stun.l.google.com:19302' }; // helps each computer find its direct route
+  var CONNECT_MS = 25000; // how long to wait for a link before saying it failed
 
   var ROLES = { view: 'View only', control: 'Control only', edit: 'Full edit' };
   // what a "Control only" helper may change: what is on the screen
@@ -403,8 +414,99 @@
     return S.loadScript(PEER_JS);
   }
 
-  function runHost(cfg, token, tries) {
-    peer = new window.Peer(PREFIX + cfg.key);
+  /* ---------- how the two computers reach each other ---------- */
+  function relaySet() { return /^[a-z0-9-]{1,60}$/i.test(RELAY.app) && !!RELAY.apiKey; }
+  function cleanIce(list) { // only server addresses and their login are accepted from the relay service
+    if (!Array.isArray(list)) return [];
+    return list.slice(0, 12).map(function (s) {
+      var urls = s && [].concat(s.urls).filter(function (u) { return typeof u === 'string' && /^(stun|turns?):[^\s]{1,200}$/i.test(u); });
+      if (!urls || !urls.length) return null;
+      var o = { urls: urls };
+      if (typeof s.username === 'string') o.username = s.username;
+      if (typeof s.credential === 'string') o.credential = s.credential;
+      return o;
+    }).filter(Boolean);
+  }
+  var iceCache = null; // {ts, servers}
+  // always resolves: {servers, relay:'off'|'ok'|'failed', why}
+  function getIce(fresh) {
+    if (!relaySet()) return Promise.resolve({ servers: [STUN], relay: 'off' });
+    if (!fresh && iceCache && Date.now() - iceCache.ts < 10 * 60000) return Promise.resolve({ servers: iceCache.servers, relay: 'ok' });
+    var ctl = window.AbortController ? new AbortController() : null;
+    var stopIt = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    var url = 'https://' + RELAY.app + '.metered.live/api/v1/turn/credentials?apiKey=' + encodeURIComponent(RELAY.apiKey);
+    return fetch(url, { signal: ctl ? ctl.signal : undefined, cache: 'no-store', referrerPolicy: 'no-referrer' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status === 401 ? 'the relay key was not accepted' : 'the relay service answered with error ' + r.status);
+      return r.json();
+    }).then(function (list) {
+      clearTimeout(stopIt);
+      var servers = cleanIce(list);
+      if (!servers.length) throw new Error('the relay service sent no servers');
+      servers.unshift(STUN);
+      iceCache = { ts: Date.now(), servers: servers };
+      return { servers: servers, relay: 'ok' };
+    }).catch(function (e) {
+      clearTimeout(stopIt);
+      var why = e && /relay/.test(e.message) ? e.message : 'the relay service could not be reached';
+      return { servers: [STUN], relay: 'failed', why: why };
+    });
+  }
+  function peerOptions(ice) { return { config: { iceServers: ice.servers, sdpSemantics: 'unified-plan' } }; }
+  function noRouteText(ice) {
+    if (ice.relay === 'off') return 'Could not connect. These two networks do not allow a direct link, and no relay is set up. Trying again…';
+    if (ice.relay === 'failed') return 'Could not connect: ' + ice.why + '. Trying again…';
+    return 'Could not connect, even with the relay. A firewall may be blocking it. Trying again…';
+  }
+
+  /* ---------- "Test connection" button ---------- */
+  var testLines = null, testing = false;
+  function gather(servers) { // which kinds of route can this computer offer?
+    return new Promise(function (res) {
+      var found = {}, done = false, pc, timer;
+      function end() { if (done) return; done = true; clearTimeout(timer); try { pc.close(); } catch (e) { /* closed */ } res(found); }
+      try {
+        pc = new RTCPeerConnection({ iceServers: servers });
+        pc.onicecandidate = function (e) {
+          if (!e.candidate) { end(); return; }
+          var m = / typ (\w+)/.exec(e.candidate.candidate || '');
+          if (m) found[m[1]] = true;
+          if (found.relay && found.srflx) end();
+        };
+        pc.createDataChannel('test');
+        pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(end);
+        timer = setTimeout(end, 12000);
+      } catch (e) { res(found); }
+    });
+  }
+  function brokerReachable() {
+    return loadPeerJs().then(function () {
+      return new Promise(function (res) {
+        var p = new window.Peer(), timer;
+        function end(ok) { clearTimeout(timer); try { p.destroy(); } catch (e) { /* gone */ } res(ok); }
+        p.on('open', function () { end(true); });
+        p.on('error', function () { end(false); });
+        timer = setTimeout(function () { end(false); }, 10000);
+      });
+    }).catch(function () { return false; });
+  }
+  function testConnection() {
+    if (testing) return;
+    testing = true; testLines = [['wait', 'Testing… this takes up to 15 seconds.']]; render();
+    getIce(true).then(function (ice) {
+      return Promise.all([brokerReachable(), gather(ice.servers)]).then(function (r) {
+        var found = r[1], lines = [];
+        lines.push(r[0] ? ['ok', 'Meeting server: reached.'] : ['bad', 'Meeting server: not reached. Check the internet connection.']);
+        lines.push(found.srflx ? ['ok', 'Direct route: available (works only if both networks allow it).'] : ['warn', 'Direct route: only inside this network.']);
+        if (ice.relay === 'off') lines.push(['warn', 'Relay: not set up. Computers on different networks may not connect.']);
+        else if (ice.relay === 'failed') lines.push(['bad', 'Relay: not working (' + ice.why + ').']);
+        else lines.push(found.relay ? ['ok', 'Relay: working.'] : ['bad', 'Relay: no answer. A firewall may be blocking it, or the free allowance is used up.']);
+        testLines = lines;
+      });
+    }).catch(function () { testLines = [['bad', 'The test could not run in this browser.']]; }).then(function () { testing = false; render(); });
+  }
+
+  function runHost(cfg, token, tries, ice) {
+    peer = new window.Peer(PREFIX + cfg.key, peerOptions(ice));
     peer.on('open', function () {
       setStatus('host', onlineList().length ? onlineList().length + ' helper(s) connected.' : 'Sharing. Waiting for a helper to join.');
       timers.push(setInterval(function () { // clear out helpers that vanished or have done nothing for an hour
@@ -417,7 +519,15 @@
       }, 30000));
     });
     peer.on('connection', function (c) {
-      var helloTimer = setTimeout(function () { if (!c._rec && !c._pend) { try { c.close(); } catch (e) { /* gone */ } } }, 10000);
+      var helloTimer = setTimeout(function () { // the two computers found no route to each other
+        if (c.open || token !== runToken) return;
+        act('A helper', 'tried to connect, but no route was found between the two computers');
+        try { c.close(); } catch (e) { /* gone */ }
+      }, CONNECT_MS);
+      c.on('open', function () { // once linked, the helper has 10 seconds to say who it is
+        clearTimeout(helloTimer);
+        helloTimer = setTimeout(function () { if (!c._rec && !c._pend) { try { c.close(); } catch (e) { /* gone */ } } }, 10000);
+      });
       c.on('data', function (m) {
         if (c._rec) { fromHelper(c._rec, m); return; }
         if (!c._pend && m && typeof m === 'object' && m.t === 'hello') onHello(c, m);
@@ -434,7 +544,7 @@
       if (token !== runToken) return;
       if (err && err.type === 'unavailable-id') { // the previous page's link may still be closing: try again for a while
         try { peer.destroy(); } catch (e) { /* gone */ } peer = null;
-        if (tries < 12) { setStatus('connecting', 'Starting…'); retryTimer = setTimeout(function () { if (token === runToken) runHost(cfg, token, tries + 1); }, 1500); }
+        if (tries < 12) { setStatus('connecting', 'Starting…'); retryTimer = setTimeout(function () { if (token === runToken) runHost(cfg, token, tries + 1, ice); }, 1500); }
         else setStatus('error', 'This key is already in use. Choose another key.');
       } else if (err && err.type === 'network') {
         setStatus('error', 'No connection to the internet.');
@@ -444,12 +554,13 @@
     });
   }
 
-  function runGuest(cfg, token) {
+  function runGuest(cfg, token, ice) {
+    var openTimer = null, failed = false;
     if (!peer) {
-      peer = new window.Peer();
+      peer = new window.Peer(peerOptions(ice));
       peer.on('error', function (err) {
         if (token !== runToken) return;
-        if (err && err.type === 'peer-unavailable') { setStatus('connecting', 'Host not found. Waiting for the host, or check the key…'); retryTimer = setTimeout(function () { if (token === runToken) openConn(); }, 3000); }
+        if (err && err.type === 'peer-unavailable') { clearTimeout(openTimer); failed = false; setStatus('connecting', 'Host not found. Waiting for the host, or check the key…'); retryTimer = setTimeout(function () { if (token === runToken) openConn(); }, 3000); }
         else if (err && err.type === 'network') setStatus('error', 'No connection to the internet.');
         else if (err) setStatus('error', 'Live problem: ' + (err.type || err));
       });
@@ -458,18 +569,25 @@
     }
     function openConn() {
       if (token !== runToken || !peer || !peer.open) return;
-      setStatus('connecting', 'Connecting to the host…');
-      var c = peer.connect(PREFIX + cfg.key, { reliable: true });
+      if (!failed) setStatus('connecting', 'Connecting to the host…'); // keep the explanation visible while retrying
+      var c = peer.connect(PREFIX + cfg.key, { reliable: true }), opened = false;
       hostConn = c; ready = false;
-      c.on('open', function () { c.send({ t: 'hello', cid: myId, name: cleanName(S.getRaw(CHATNAME), 'Helper'), tok: S.getRaw(TOK) || '' }); });
+      clearTimeout(openTimer);
+      c.on('open', function () { opened = true; failed = false; clearTimeout(openTimer); c.send({ t: 'hello', cid: myId, name: cleanName(S.getRaw(CHATNAME), 'Helper'), tok: S.getRaw(TOK) || '' }); });
       c.on('data', function (m) { if (hostConn === c) fromHost(m); });
       var lost = function () {
         if (token !== runToken || hostConn !== c) return;
+        clearTimeout(openTimer);
         ready = false; hostConn = null;
-        setStatus('connecting', 'Connection lost. Reconnecting…');
-        retryTimer = setTimeout(openConn, 2500);
+        if (!opened) failed = true;
+        setStatus('connecting', opened ? 'Connection lost. Reconnecting…' : noRouteText(ice));
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(openConn, opened ? 2500 : 5000);
+        if (!opened) { try { c.close(); } catch (e) { /* gone */ } }
       };
       c.on('close', lost); c.on('error', lost);
+      openTimer = setTimeout(lost, CONNECT_MS);
+      timers.push(openTimer);
     }
     timers.push(setInterval(function () { if (ready && hostConn && hostConn.open) hostConn.send({ t: 'ping' }); }, 25000));
   }
@@ -480,9 +598,9 @@
     running = true; ready = false; last = {};
     var token = ++runToken;
     setStatus('connecting', 'Connecting…');
-    loadPeerJs().then(function () {
+    Promise.all([loadPeerJs(), getIce()]).then(function (r) {
       if (token !== runToken) return;
-      if (cfg.role === 'host') runHost(cfg, token, 0); else runGuest(cfg, token);
+      if (cfg.role === 'host') runHost(cfg, token, 0, r[1]); else runGuest(cfg, token, r[1]);
     }).catch(function () { if (token === runToken) setStatus('error', 'Could not load the Live connection.'); });
   }
   function hold() { // take the "one tab connects" lock, then run
@@ -769,7 +887,9 @@
       h += '<button type="button" class="lv-go stop" data-a="stop">Leave (back to Local)</button>';
     }
     if (note) h += '<p class="lv-p lv-warn">' + esc(note) + '</p>';
-    h += '<p class="lv-p lv-small">Needs internet on both computers. Videos in the Hymnals library are not sent. The other person can see your internet address (IP), as in any direct connection.</p>';
+    h += '<button type="button" class="lv-mini" data-a="test"' + (testing ? ' disabled' : '') + '>Test connection</button>';
+    if (testLines) h += '<ul class="lv-test">' + testLines.map(function (l) { return '<li class="' + l[0] + '">' + esc(l[1]) + '</li>'; }).join('') + '</ul>';
+    h += '<p class="lv-p lv-small">Needs internet on both computers. Videos in the Hymnals library are not sent. The other person may see your internet address (IP).' + (relaySet() ? ' If a direct link is not possible, the encrypted data passes through a relay service (Metered).' : '') + '</p>';
     var sc = panel.scrollTop;
     panel.innerHTML = h;
     panel.scrollTop = sc;
@@ -791,6 +911,7 @@
       else if (a === 'start') { S.setRaw('sbvc-live-draft', null); share(inp.value); }
       else if (a === 'join') { var nm = panel.querySelector('#lvName'); if (nm) S.setRaw(CHATNAME, cleanName(nm.value, '') || null); join(inp.value); }
       else if (a === 'stop') goLocal();
+      else if (a === 'test') testConnection();
       else if (a === 'copy') { try { navigator.clipboard.writeText(inp.value); msg('Key copied.'); } catch (x) { inp.select(); } }
       else if (a === 'allow') { var sel = panel.querySelector('#role-' + cid); cmd({ a: 'allow', cid: cid, role: sel ? sel.value : 'control' }); }
       else if (a === 'deny' || a === 'kick' || a === 'unblock' || a === 'clearlog') cmd({ a: a, cid: cid });
