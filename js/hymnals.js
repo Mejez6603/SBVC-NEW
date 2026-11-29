@@ -236,8 +236,8 @@
       renderMedia();
       // keep the files in browser storage so they are still here after a refresh
       items.forEach(function (it) {
-        S.mediaLibrary.put({ id: it.id, added: it.added, name: it.name, type: it.type, thumbnail: it.thumbnail, file: it.file })
-          .catch(function () {
+        it.saving = S.mediaLibrary.put({ id: it.id, added: it.added, name: it.name, type: it.type, thumbnail: it.thumbnail, file: it.file });
+        it.saving.catch(function () {
             toast('Not saved for next time', it.name + ' is too big for browser storage. It works now, but add it again after a refresh.');
           });
       });
@@ -273,10 +273,17 @@
       renderMedia();
     }
     // First leave the file where the presentation window can read it (see SBVC.mediaStore), then announce it.
-    S.mediaStore.put(file.file).then(function () {
+    var slow = setTimeout(function () { if (token === mediaToken) toast('Preparing the video', file.name + ' is still being saved. It starts when that is done.'); }, 1200);
+    Promise.resolve(file.saving).catch(function () { /* not in the library */ }).then(function () {
+      if (token !== mediaToken) return null;
+      // normally the saved library file is used as it is; only a file that could not be saved there is copied
+      return S.mediaStore.use(file.id).catch(function () { return S.mediaStore.put(file.file); });
+    }).then(function () {
+      clearTimeout(slow);
       meta.idb = true;
       show();
     }).catch(function (e) {
+      clearTimeout(slow);
       console.error('Could not hand the video to the presentation window', e);
       toast('Video may not reach the screen', 'Browser storage refused the file. The presentation window might stay blank.');
       show();

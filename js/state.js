@@ -263,14 +263,37 @@
   }
 
   // ---- video follower: makes a (muted) <video> copy the controller's playback state ----
+  // where the video should be now (when playing, the saved time is slightly old: add the time that passed since)
+  function timeAt(st) { return st.isPlaying ? st.currentTime + Math.max(0, (Date.now() - st.timestamp) / 1000) : st.currentTime; }
+
+  // Move the video to the saved position, but only when it needs it. A big or long video on a slow computer can need
+  // several seconds for one jump: ordering the next jump before it is done would keep it from ever playing.
+  function followTime(video, st, tolerance) {
+    var target = timeAt(st), now = Date.now();
+    var before = video._followed;
+    video._followed = st;
+    if (!isFinite(target) || video.readyState === 0) return target;
+    // a new order from the operator (play / pause, or another place in the video) is obeyed at once
+    var ordered = !before || before.isPlaying !== st.isPlaying || Math.abs(timeAt(before) - target) > 3;
+    if (Math.abs(video.currentTime - target) <= (tolerance || 1.5)) return target;
+    // otherwise let a running jump finish, then give the video time to play before the next one
+    if (!ordered && (video.seeking || now - (video._jumpAt || 0) < Math.max(4000, 3000 + 2000 * (video._jumpTook || 0)))) return target;
+    video._jumpAt = now;
+    if (!video._timed) {
+      video._timed = true;
+      video.addEventListener('seeked', function () { video._jumpTook = Math.min(10, (Date.now() - video._jumpAt) / 1000); });
+    }
+    // while playing, aim a little ahead by the time the last jump took
+    var aim = target + (st.isPlaying ? video._jumpTook || 0 : 0);
+    if (isFinite(video.duration)) aim = Math.min(aim, video.duration);
+    try { video.currentTime = aim; } catch (e) {}
+    return target;
+  }
+
   function syncVideo(video, tolerance) {
     var st = getJSON(KEYS.playback, null);
     if (!video || !st) return;
-    // when playing, the saved time is slightly old: add the time that passed since it was saved
-    var target = st.isPlaying ? st.currentTime + Math.max(0, (Date.now() - st.timestamp) / 1000) : st.currentTime;
-    if (isFinite(target) && Math.abs(video.currentTime - target) > (tolerance || 1.5)) {
-      try { video.currentTime = target; } catch (e) {}
-    }
+    var target = followTime(video, st, tolerance);
     var over = isFinite(video.duration) && target >= video.duration; // play() on a finished video would restart it
     if (st.isPlaying && !over && video.paused) video.play().catch(function () {});
     else if (!st.isPlaying && !video.paused) video.pause();
@@ -339,7 +362,19 @@
   }
   var mediaStore = {
     put: function (blob) { return dbRun('files', 'readwrite', function (s) { return s.put(blob, 'active'); }); },
-    get: function () { return dbRun('files', 'readonly', function (s) { return s.get('active'); }); },
+    // a file already in the library is only pointed to: copying a big video again would delay it
+    use: function (libraryId) {
+      return dbRun('library', 'readonly', function (s) { return s.get(libraryId); }).then(function (item) {
+        if (!item || !item.file) throw new Error('not in the library');
+        return dbRun('files', 'readwrite', function (s) { return s.put({ libraryId: libraryId }, 'active'); });
+      });
+    },
+    get: function () {
+      return dbRun('files', 'readonly', function (s) { return s.get('active'); }).then(function (v) {
+        if (!v || !v.libraryId) return v;
+        return dbRun('library', 'readonly', function (s) { return s.get(v.libraryId); }).then(function (item) { return item && item.file; });
+      });
+    },
     clear: function () { return dbRun('files', 'readwrite', function (s) { return s.delete('active'); }).catch(function () {}); }
   };
   var mediaLibrary = {
@@ -456,7 +491,7 @@
     getCustom: getCustom, setCustom: setCustom, resetCustom: resetCustom,
     fontFamily: fontFamily,
     createFontPicker: createFontPicker,
-    syncVideo: syncVideo,
+    syncVideo: syncVideo, followTime: followTime,
     reportClock: reportClock, reportEnded: reportEnded, soundPrefs: soundPrefs,
     PROJECTOR_OPEN: 'sbvc-projector-open', PROJECTOR_SOUND: 'sbvc-projector-sound',
     mediaStore: mediaStore,

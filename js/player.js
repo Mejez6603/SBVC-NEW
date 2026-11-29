@@ -172,6 +172,7 @@
       where.textContent = projector.sound ? 'Sound: Presentation window' : 'Sound: this page';
       where.title = projector.sound ? 'The video keeps playing while you change pages.' : 'Open the Presentation window (▶) so changing pages does not interrupt the sound.';
       if (projector.sound) { blocked = false; v.muted = true; }
+      v.hidden = projector.sound;
       resume.hidden = !blocked;
       draw();
     }
@@ -181,9 +182,12 @@
       if (me.dead || !v.src) return;
       var st = S.getJSON(K.playback, null);
       if (!st) return;
+      // while the Presentation window plays, this copy is only a remote control: it does not need to run
+      // (the picture is in the preview), which saves a lot of work for big videos
+      if (projector.sound) { if (!v.paused) v.pause(); return; }
       if (!st.isPlaying) { if (!v.paused) v.pause(); return; }
       if (isFinite(v.duration) && position() >= v.duration) return;
-      if (Math.abs(v.currentTime - position()) > 1.5) v.currentTime = position();
+      S.followTime(v, st, 1.5);
       if (v.paused) {
         v.play().catch(function () {
           if (me.dead || projector.sound) return;

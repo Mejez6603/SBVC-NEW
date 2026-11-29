@@ -87,7 +87,7 @@ A short guide to the pages, steps, features and keys, with the Mission & Vision 
 - **Preview screen** – see what is on the projector at the top of the right-hand panel; the preview matches the projector's layout.
 - **The screen stays put** – switching between the Bible, Hymnals, Preaching and PowerPoint pages does not change the projector; it changes only when you click a new verse, hymn line, video or slide (or press Clear).
 - **Keyboard and clicker control** – arrow keys or Page Up / Page Down (what presentation clickers send) move to the next or previous Bible verse or hymn part, and Page Up / Down move the slide on the screen.
-- **Smooth video** – while the Presentation window is open, it plays the video's sound, so changing controller pages does not pause the video. The **Now Playing** box (play / pause, position, volume, Stop) follows you between the controller pages.
+- **Smooth video** – while the Presentation window is open, it plays the video's sound, so changing controller pages does not pause the video. The **Now Playing** box (play / pause, position, volume, Stop) follows you between the controller pages. While the Presentation window plays, the small player hides its own picture to save work; watch the preview.
 - **Safe projector screen** – text on the presentation window cannot be selected, dragged or right-clicked.
 
 ### Helping each other and keeping your work
@@ -282,6 +282,7 @@ The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom
 | `START.bat` closes or the page does not open | Check that port 8765 is free, or run `tools\serve.ps1 -Port 9000` and open that port. |
 | Presentation window does not update | Open the Controller and Presentation from the **same address** (both `localhost`, not one `127.0.0.1`). |
 | Video sound breaks when changing pages | Open the Presentation window (the ▶ button). If it shows *Click here once...*, click that window once. The Now Playing box should say **Sound: Presentation window**. |
+| A big or long video is slow to start | A newly added file is first saved in the browser; wait for that, so add large videos **before** the service. After that it starts from the saved file. MP4 (H.264 video, AAC sound) at 1080p or lower is the easiest to play; 4K needs a much faster computer. |
 | No video sound | Check the volume and speaker button in the Now Playing box. If there is a **Click to turn the sound back on** button, click it. |
 | Clicker or arrow keys do nothing | Put a verse, hymn line or slide on the screen first, and keep that page open in the controller window. |
 | Live mode cannot connect | Check both computers are online, the key is typed exactly, and the host has the Live panel open. Click **Test connection** on both. If it does not say **Relay: working**, the relay allowance may be used up (see *Online Site*). Some strict networks block it too. |
