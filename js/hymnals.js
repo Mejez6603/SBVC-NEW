@@ -20,7 +20,8 @@
     hymn: null,          // the preset hymn whose lyrics are shown
     verseIndex: null,    // -1 = title, 0.. = lyric group, null = nothing projected
     tab: 'paneHymnal',   // which center tab is open
-    library: []          // {id, name, url, type, thumbnail, file} - the files are also kept in browser storage
+    library: [],         // {id, name, url, type, thumbnail, file, status} - the files are also kept in browser storage
+    loadingLibrary: true
   };
 
   var presetList = S.getJSON(K.preset, []);
@@ -143,6 +144,7 @@
   }
 
   function project(index, lines) {
+    cancelPending();
     state.verseIndex = index;
     S.setJSON(K.activeMedia, null); S.mediaStore.clear();
     S.setJSON(K.playback, null);
@@ -196,25 +198,107 @@
   /* ------------------------------------------------------------------ *
    * Center (Video tab): upload, library, now playing
    * ------------------------------------------------------------------ */
-  function makeThumbnail(file) {
+  // Opens the file the way the screen would: gives its picture and length, or says why it cannot play.
+  var CHECK_MS = 60000; // a very big file on a slow computer may take long: that is not proof it is broken
+  function inspect(file, wantThumb) {
     return new Promise(function (resolve) {
-      if (file.type.indexOf('video/') !== 0) { resolve(null); return; }
-      var v = document.createElement('video');
-      var c = document.createElement('canvas');
+      var isVideo = file.type.indexOf('video/') === 0;
+      var v = document.createElement(isVideo ? 'video' : 'audio');
       var url = URL.createObjectURL(file);
-      var done = false;
-      function finish(val) { if (done) return; done = true; URL.revokeObjectURL(url); resolve(val); }
-      v.muted = true; v.preload = 'auto'; v.src = url;
-      v.onloadeddata = function () { v.currentTime = Math.min(1, (v.duration || 1) / 2); };
+      var done = false, timer = null, info = { thumb: null, duration: 0, problem: '', note: '' };
+      function finish() {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url);
+        resolve(info);
+      }
+      function wait(ms, onTime) { clearTimeout(timer); timer = setTimeout(onTime, ms); }
+      v.muted = true; v.preload = 'auto';
+      v.onloadedmetadata = function () {
+        info.duration = isFinite(v.duration) ? v.duration : 0;
+        if (isVideo && !v.videoWidth) { info.note = 'Only the sound can play: this browser cannot show this video format.'; finish(); return; }
+        wait(20000, finish); // it opens; do not hold it back only because the small picture is slow
+      };
+      v.onloadeddata = function () {
+        if (!isVideo || !wantThumb) { finish(); return; }
+        v.currentTime = Math.min(1, (v.duration || 1) / 2);
+      };
       v.onseeked = function () {
         try {
-          c.width = v.videoWidth; c.height = v.videoHeight;
+          var k = Math.min(1, 320 / v.videoWidth), c = document.createElement('canvas');
+          c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
           c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-          finish(c.toDataURL('image/jpeg', 0.7));
-        } catch (e) { finish(null); }
+          info.thumb = c.toDataURL('image/jpeg', 0.7);
+        } catch (e) { /* no small picture */ }
+        finish();
       };
-      v.onerror = function () { finish(null); };
-      setTimeout(function () { finish(null); }, 5000);
+      v.onerror = function () {
+        if (done) return;
+        info.problem = 'Cannot play this file. It may be damaged, or this browser does not support its format.';
+        finish();
+      };
+      wait(CHECK_MS, function () { info.note = 'The check is taking very long. It may still play.'; finish(); });
+      v.src = url;
+    });
+  }
+
+  function sizeText(n) { return n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.max(1, Math.round(n / 1048576)) + ' MB'; }
+  function lengthText(s) {
+    if (!s) return '';
+    s = Math.round(s);
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x;
+  }
+  function isBusy(f) { return f.status === 'checking' || f.status === 'saving'; }
+  // the line under a file's name
+  function statusText(f) {
+    var size = sizeText(f.file.size), secs = Math.max(0, Math.round((Date.now() - f.since) / 1000));
+    var timeUsed = secs >= 2 ? ' ' + secs + ' s.' : '';
+    var then = f.opening ? ' It will play when this is done.' : ' Please wait.';
+    if (f.status === 'checking') return 'Loading ' + size + '\u2026' + timeUsed + then;
+    if (f.status === 'saving') return 'Saving ' + size + ' in the browser\u2026' + timeUsed + then;
+    if (f.status === 'bad') return f.problem;
+    if (f.opening) return 'Opening\u2026';
+    var parts = [lengthText(f.duration), size].filter(Boolean).join(' \u00b7 ');
+    if (f.note) return parts + ' \u00b7 ' + f.note;
+    if (f.status === 'unsaved') return parts + ' \u00b7 Ready, but too big to keep: add it again after a refresh.';
+    return parts + ' \u00b7 Ready';
+  }
+  setInterval(function () { // the seconds keep counting, so it is clear the page is still working
+    state.library.forEach(function (f) {
+      if (!isBusy(f)) return;
+      var line = document.querySelector('.mediarow[data-id="' + f.id + '"] .mstat');
+      if (line) line.textContent = statusText(f);
+    });
+  }, 1000);
+  // leaving the page stops the saving of a new file
+  window.addEventListener('beforeunload', function (e) {
+    if (state.library.some(function (f) { return f.unsaved; })) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  // checks a file and, when it is new, keeps it in browser storage so it is still here after a refresh
+  function prepare(item, isNew) {
+    item.status = 'checking'; item.since = Date.now();
+    if (isNew) item.unsaved = true;
+    item.saving = inspect(item.file, isNew).then(function (info) {
+      item.duration = info.duration; item.note = info.note; item.problem = info.problem;
+      if (info.thumb) item.thumbnail = info.thumb;
+      if (info.problem || !isNew || item.removed) {
+        item.unsaved = false; item.status = info.problem ? 'bad' : 'ready';
+        renderMedia();
+        return null;
+      }
+      item.status = 'saving'; item.since = Date.now();
+      renderMedia();
+      return S.mediaLibrary.put({ id: item.id, added: item.added, name: item.name, type: item.type, thumbnail: item.thumbnail, file: item.file }).then(function () {
+        if (item.removed) S.mediaLibrary.remove(item.id); // removed while it was being saved
+        item.unsaved = false; item.status = 'ready';
+        renderMedia();
+      }, function () {
+        item.unsaved = false; item.status = 'unsaved';
+        renderMedia();
+        toast('Not saved for next time', item.name + ' is too big for browser storage. It works now, but add it again after a refresh.');
+      });
     });
   }
 
@@ -222,28 +306,19 @@
     var ok = Array.prototype.filter.call(files, function (f) {
       return f.type.indexOf('video/') === 0 || f.type.indexOf('audio/') === 0;
     });
+    if (files.length && ok.length < files.length) toast('Some files were not added', 'Only video and audio files can be added.');
     var stamp = Date.now(); // taken now, so the saved order is the order the files were added
-    Promise.all(ok.map(function (f, i) {
-      return makeThumbnail(f).then(function (thumb) {
-        return {
-          id: stamp.toString(36) + i + Math.random().toString(36).slice(2, 6),
-          added: stamp + i,
-          name: f.name, url: URL.createObjectURL(f), type: f.type, thumbnail: thumb, file: f
-        };
-      });
-    })).then(function (items) {
-      state.library = state.library.concat(items);
-      renderMedia();
-      // keep the files in browser storage so they are still here after a refresh
-      items.forEach(function (it) {
-        it.saving = S.mediaLibrary.put({ id: it.id, added: it.added, name: it.name, type: it.type, thumbnail: it.thumbnail, file: it.file });
-        it.saving.catch(function () {
-            toast('Not saved for next time', it.name + ' is too big for browser storage. It works now, but add it again after a refresh.');
-          });
-      });
+    ok.forEach(function (f, i) {
+      var item = {
+        id: stamp.toString(36) + i + Math.random().toString(36).slice(2, 6),
+        added: stamp + i,
+        name: f.name, url: URL.createObjectURL(f), type: f.type, thumbnail: null, file: f
+      };
+      state.library.push(item); // listed at once, with its loading circle
+      prepare(item, true);
     });
+    renderMedia();
   }
-
   var drop = $('drop'), fileIn = $('fileIn');
   drop.onclick = function () { fileIn.click(); };
   fileIn.onchange = function () { addFiles(fileIn.files); fileIn.value = ''; };
@@ -258,14 +333,27 @@
   function activeMedia() { return S.getJSON(K.activeMedia, null); }
 
   var mediaToken = 0;
+  // a video that is still loading must not jump onto the screen after you chose something else
+  function cancelPending() {
+    mediaToken++;
+    var was = state.library.filter(function (f) { return f.opening; });
+    was.forEach(function (f) { f.opening = false; });
+    if (was.length) renderMedia();
+  }
+  function cannotPlay(f) { toast('This file cannot play', f.name + ': ' + f.problem); }
   function selectMedia(file) {
-    var token = ++mediaToken;
+    if (file.status === 'bad') { cannotPlay(file); return; }
+    cancelPending();
+    var token = mediaToken;
     state.hymn = null; state.verseIndex = null;
     renderPreset(); renderLyrics(); saveUi();
     var meta = { id: Date.now().toString(36), name: file.name, url: file.url, type: file.type };
+    file.opening = true;
+    renderMedia();
 
     function show() {
       if (token !== mediaToken) return; // another video was picked in the meantime
+      file.opening = false;
       S.setJSON(K.playback, { isPlaying: true, currentTime: 0, timestamp: Date.now() });
       S.setJSON(K.activeMedia, meta);
       takeScreen();
@@ -273,24 +361,24 @@
       renderMedia();
     }
     // First leave the file where the presentation window can read it (see SBVC.mediaStore), then announce it.
-    var slow = setTimeout(function () { if (token === mediaToken) toast('Preparing the video', file.name + ' is still being saved. It starts when that is done.'); }, 1200);
     Promise.resolve(file.saving).catch(function () { /* not in the library */ }).then(function () {
-      if (token !== mediaToken) return null;
+      if (token !== mediaToken) return false;
+      if (file.status === 'bad') { file.opening = false; renderMedia(); cannotPlay(file); return false; }
       // normally the saved library file is used as it is; only a file that could not be saved there is copied
-      return S.mediaStore.use(file.id).catch(function () { return S.mediaStore.put(file.file); });
-    }).then(function () {
-      clearTimeout(slow);
+      return S.mediaStore.use(file.id).catch(function () { return S.mediaStore.put(file.file); }).then(function () { return true; });
+    }).then(function (go) {
+      if (!go) return;
       meta.idb = true;
       show();
     }).catch(function (e) {
-      clearTimeout(slow);
       console.error('Could not hand the video to the presentation window', e);
       toast('Video may not reach the screen', 'Browser storage refused the file. The presentation window might stay blank.');
       show();
     });
   }
-
   function removeMedia(file) {
+    file.removed = true; file.unsaved = false;
+    if (file.opening) cancelPending();
     state.library = state.library.filter(function (f) { return f.url !== file.url; });
     var am = activeMedia();
     if (am && am.url === file.url) { S.setJSON(K.activeMedia, null); S.mediaStore.clear(); S.setJSON(K.playback, null); }
@@ -303,20 +391,38 @@
     var host = $('media');
     host.textContent = '';
     if (!state.library.length) {
+      if (state.loadingLibrary) {
+        var wait = el('p', 'muted centertext mloading');
+        wait.appendChild(el('i', 'spinner'));
+        wait.appendChild(el('span', '', 'Loading your saved videos\u2026'));
+        host.appendChild(wait);
+        return;
+      }
       host.appendChild(el('p', 'muted centertext', 'No media files added.'));
       return;
     }
     var am = activeMedia();
     state.library.forEach(function (f) {
-      var row = el('div', 'mediarow' + (am && am.url === f.url ? ' on' : ''));
+      var busy = isBusy(f) || f.opening;
+      var row = el('div', 'mediarow' + (am && am.url === f.url ? ' on' : '') + (busy ? ' busy' : '') + (f.status === 'bad' ? ' bad' : ''));
+      row.dataset.id = f.id;
+      row.setAttribute('aria-busy', String(!!busy));
       var left = el('div', 'medialeft');
+      var pic = el('div', 'mthumb');
       if (f.thumbnail) {
         var img = el('img'); img.src = f.thumbnail; img.alt = f.name + ' thumbnail';
-        left.appendChild(img);
+        pic.appendChild(img);
       } else {
-        left.appendChild(el('div', 'nothumb', '♫'));
+        pic.appendChild(el('div', 'nothumb', f.status === 'bad' ? '\u26a0' : '\u266b'));
       }
-      left.appendChild(el('span', '', f.name));
+      if (busy) pic.appendChild(el('i', 'spinner'));
+      left.appendChild(pic);
+      var info = el('div', 'minfo');
+      info.appendChild(el('span', 'mname', f.name));
+      var line = el('span', 'mstat' + (f.status === 'bad' ? ' bad' : f.note || f.status === 'unsaved' ? ' warn' : ''), statusText(f));
+      line.setAttribute('role', 'status');
+      info.appendChild(line);
+      left.appendChild(info);
       row.appendChild(left);
       var x = el('button', 'btn ghost icon', '✕');
       x.style.width = '28px'; x.style.height = '28px'; x.title = 'Remove';
@@ -326,7 +432,6 @@
       host.appendChild(row);
     });
   }
-
   // The Now Playing player (sound and controls) is shared by all controller pages: js/player.js
 
   /* ------------------------------------------------------------------ *
@@ -339,6 +444,7 @@
 
   $('bShow').onclick = function () { window.open('present.html', 'present'); };
   $('bClear').onclick = function () {
+    cancelPending();
     setPassage(null);
     S.setJSON(K.activeMedia, null); S.mediaStore.clear();
     S.setJSON(K.playback, null);
@@ -414,8 +520,11 @@
     state.library.forEach(function (f) { have[f.id] = true; });
     rows.forEach(function (r) {
       if (have[r.id] || !r.file) return;
-      state.library.push({ id: r.id, added: r.added, name: r.name, type: r.type, thumbnail: r.thumbnail, file: r.file, url: URL.createObjectURL(r.file) });
+      var item = { id: r.id, added: r.added, name: r.name, type: r.type, thumbnail: r.thumbnail, file: r.file, url: URL.createObjectURL(r.file) };
+      state.library.push(item);
+      prepare(item, false);
     });
+    state.loadingLibrary = false;
     // a video that is still selected gets this page's own link to its file, so you can control it again
     var am = activeMedia();
     if (am) {
@@ -423,5 +532,9 @@
       if (same) { am.url = same.url; S.setJSON(K.activeMedia, am); }
     }
     renderMedia();
-  }).catch(function (e) { console.error('Could not read the saved media library', e); });
+  }).catch(function (e) {
+    state.loadingLibrary = false; renderMedia();
+    console.error('Could not read the saved media library', e);
+    toast('Saved videos could not be loaded', 'Browser storage could not be read. Try refreshing the page.');
+  });
 })();
