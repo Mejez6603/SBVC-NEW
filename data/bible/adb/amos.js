@@ -40,7 +40,7 @@
 		"3": "Makalalakad baga ang dalawa na magkasama, liban na sila'y magkasundo?",
 		"4": "Aangal baga ang leon sa gubat, kung siya'y walang huli? sisigaw baga ang batang leon sa kaniyang yungib, kung wala siyang huli?",
 		"5": "Mahuhulog baga ang isang ibon sa isang silo sa lupa, na walang panilo sa kaniya? itataas baga ang isang silo mula sa lupa, at walang nahuli anoman?",
-		"6": "Hihथाल baga ang pakakak sa isang bayan, at ang bayan ay hindi matatakot? magkakaroon baga ng kasamaan sa isang bayan, at hindi ginawa ng Panginoon?",
+		"6": "Tutunog baga ang pakakak sa isang bayan, at ang bayan ay hindi matatakot? magkakaroon baga ng kasamaan sa isang bayan, at hindi ginawa ng Panginoon?",
 		"7": "Tunay na ang Panginoong Dios ay walang gagawin, kundi kaniyang ihahayag ang kaniyang lihim sa kaniyang mga lingkod na mga propeta.",
 		"8": "Ang leon ay umangal, sinong hindi matatakot? ang Panginoong Dios ay nagsalita, sinong hindi manghuhula?",
 		"9": "Inyong itanyag sa mga palacio sa Asdod, at sa mga palacio sa lupain ng Egipto, at inyong sabihin, Magpipisan kayo sa mga bundok ng Samaria, at inyong masdan kung anong malaking kaingay ang nandoon, at kung anong pagpighati ang nasa gitna niyaon.",

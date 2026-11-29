@@ -41,7 +41,7 @@
 		"16": "Datapuwa't siya'y sinaway dahil sa kaniyang sariling pagsalangsang: na isang asnong pipi ay nagsalitang may tinig ng tao at pinigil ang kaululan ng propeta.",
 		"17": "Ang mga ito'y mga bukal na walang tubig, at mga ulap na itinataboy ng unos; na sa kanila'y itinaan ang kapusikitan ng kadiliman magpakailan man.",
 		"18": "Sapagka't sa pagpapalalo ng mga salitang walang kabuluhan, ay kanilang inaakit sa masasamang pita ng laman, sa pamamagitan ng kahalayan, yaong mga tunay na nagsisitakas sa mga namumuhay sa kamalian;",
-		"19": "Na pinangangakuan sila ng kalayaan, samantalang sila'y mga alipin ng kabulukan; sapagka't ang ninuman ay naa alipin ng sinomang dumadaig sa kaniya.",
+		"19": "Na pinangangakuan sila ng kalayaan, samantalang sila'y mga alipin ng kabulukan; sapagka't ang ninuman ay naaalipin ng sinomang dumadaig sa kaniya.",
 		"20": "Sapagka't kung, pagkatapos na sila'y makatakas sa mga karumihan ng sanglibutan sa pamamagitan ng pagkakilala sa Panginoon at Tagapagligtas na si Jesucristo, ay muling mahalubiluhan at madaig niyaon, ang huling kalagayan nila ay naging lalong masama kay sa una.",
 		"21": "Sapagka't magaling pa sa kanila ang hindi nakakilala ng daan ng katuwiran, kay sa, pagkatapos na makakilala, ay tumalikod sa banal na utos na ibinigay sa kanila.",
 		"22": "Nangyari sa kanila ang ayon sa kawikaang tunay, Nagbabalik na muli ang aso sa kaniyang sariling suka, at sa paglulubalob sa pusali ang babaing baboy na nahugasan."
