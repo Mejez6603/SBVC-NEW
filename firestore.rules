@@ -1,0 +1,125 @@
+// SBVC shared preaching lessons: the security rules of the Firestore database.
+// Paste this whole file into Firebase console > Firestore Database > Rules, then press Publish.
+// The website cannot get around these rules; they are what protects the lessons.
+//
+//   - anyone can read lessons and add new ones
+//   - a saved lesson can only be changed with its edit code
+//   - every change must add a history entry, and history can never be changed or deleted
+//   - nothing can be deleted from the website (the project owner can, in the Firebase console)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function lessonPath(id) { return /databases/$(database)/documents/lessons/$(id); }
+    function keyPath(id) { return /databases/$(database)/documents/lessonKeys/$(id); }
+    function historyPath(id, v) { return /databases/$(database)/documents/lessons/$(id)/history/$(v); }
+
+    function text(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // the parts of a lesson that change from version to version
+    function versionFields() {
+      return ['version', 'data', 'pictures', 'backgrounds', 'slideCount', 'editedBy', 'editedChurch', 'note', 'summary'];
+    }
+    function goodContent(d) {
+      return text(d.data, 2, 900000) && text(d.pictures, 2, 20000) && text(d.backgrounds, 2, 20000)
+        && d.slideCount is int && d.slideCount >= 1 && d.slideCount <= 300
+        && text(d.editedBy, 0, 80) && text(d.editedChurch, 0, 120) && text(d.note, 0, 300) && text(d.summary, 0, 200);
+    }
+    // the history entry for this version is written together with the lesson
+    function addsHistory(id) {
+      return !exists(historyPath(id, string(request.resource.data.version)))
+        && existsAfter(historyPath(id, string(request.resource.data.version)));
+    }
+
+    match /lessons/{lessonId} {
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
+
+      allow create: if lessonId.matches('^[A-Za-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(versionFields().concat(['title', 'preacher', 'church', 'abbr', 'preached', 'created', 'updated']))
+        && request.resource.data.keys().hasAll(versionFields().concat(['title', 'preacher', 'church', 'abbr', 'preached', 'created', 'updated']))
+        && text(request.resource.data.title, 1, 120)
+        && text(request.resource.data.preacher, 1, 80)
+        && text(request.resource.data.church, 1, 120)
+        && text(request.resource.data.abbr, 1, 20)
+        && text(request.resource.data.preached, 0, 10)
+        && request.resource.data.created == request.time
+        && request.resource.data.updated == request.time
+        && request.resource.data.version is int && request.resource.data.version == 1
+        && request.resource.data.editedBy == ''
+        && goodContent(request.resource.data)
+        && !exists(keyPath(lessonId))
+        && existsAfter(keyPath(lessonId))
+        && addsHistory(lessonId);
+
+      // title, preacher, church and the first-saved date never change
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(versionFields().concat(['updated']))
+        && request.resource.data.version == resource.data.version + 1
+        && request.resource.data.updated == request.time
+        && text(request.resource.data.editedBy, 1, 80)
+        && text(request.resource.data.editedChurch, 1, 120)
+        && goodContent(request.resource.data)
+        // the key record must be updated in the same save, and that needs the edit code (see below)
+        && getAfter(keyPath(lessonId)).data.version == request.resource.data.version
+        && addsHistory(lessonId);
+
+      allow delete: if false;
+
+      match /history/{versionId} {
+        allow get: if true;
+        allow list: if request.query.limit <= 100;
+
+        // only the version that is being saved right now, and it must be an exact copy of it
+        allow create: if request.resource.data.keys().hasOnly(versionFields().concat(['at']))
+          && request.resource.data.keys().hasAll(versionFields().concat(['at']))
+          && request.resource.data.at == request.time
+          && versionId == string(request.resource.data.version)
+          && getAfter(lessonPath(lessonId)).data.updated == request.time
+          && getAfter(lessonPath(lessonId)).data.version == request.resource.data.version
+          && getAfter(lessonPath(lessonId)).data.data == request.resource.data.data
+          && getAfter(lessonPath(lessonId)).data.pictures == request.resource.data.pictures
+          && getAfter(lessonPath(lessonId)).data.backgrounds == request.resource.data.backgrounds
+          && getAfter(lessonPath(lessonId)).data.slideCount == request.resource.data.slideCount
+          && getAfter(lessonPath(lessonId)).data.editedBy == request.resource.data.editedBy
+          && getAfter(lessonPath(lessonId)).data.editedChurch == request.resource.data.editedChurch
+          && getAfter(lessonPath(lessonId)).data.note == request.resource.data.note
+          && getAfter(lessonPath(lessonId)).data.summary == request.resource.data.summary;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // The edit code of each lesson (only its fingerprint, "hash"). Nobody can read these from the website.
+    match /lessonKeys/{lessonId} {
+      allow read: if false;
+
+      // made together with a new lesson
+      allow create: if request.resource.data.keys().hasOnly(['hash', 'proof', 'version'])
+        && request.resource.data.hash.matches('^[0-9a-f]{64}$')
+        && request.resource.data.proof == ''
+        && request.resource.data.version == 1
+        && !exists(lessonPath(lessonId))
+        && existsAfter(lessonPath(lessonId));
+
+      // changing a lesson: "proof" is the edit code, and it must match the stored fingerprint
+      allow update: if request.resource.data.keys().hasOnly(['hash', 'proof', 'version'])
+        && request.resource.data.hash == resource.data.hash
+        && request.resource.data.proof is string
+        && hashing.sha256(request.resource.data.proof).toHexString().lower() == resource.data.hash
+        && request.resource.data.version == get(lessonPath(lessonId)).data.version + 1
+        && getAfter(lessonPath(lessonId)).data.version == request.resource.data.version;
+
+      allow delete: if false;
+    }
+
+    // Pictures used by lessons. A picture is named by the fingerprint of its content and never changes.
+    match /lessonImages/{imageId} {
+      allow get: if true;
+      allow create: if imageId.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasOnly(['data'])
+        && text(request.resource.data.data, 30, 950000)
+        && request.resource.data.data[0:11] == 'data:image/';
+      allow list, update, delete: if false;
+    }
+  }
+}

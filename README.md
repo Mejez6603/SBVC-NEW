@@ -10,7 +10,7 @@
 
 ## Contents
 
-[Overview](#overview) · [Tour](#tour) · [Features](#features) · [Technologies](#technologies-used) · [Getting Started](#getting-started) · [Usage](#usage) · [Online Site](#online-site) · [Privacy and Security](#privacy-and-security) · [Project Structure](#project-structure) · [Changelog](#changelog) · [Troubleshooting](#troubleshooting)
+[Overview](#overview) · [Tour](#tour) · [Features](#features) · [Technologies](#technologies-used) · [Getting Started](#getting-started) · [Usage](#usage) · [Online Site](#online-site) · [Online Lessons](#online-lessons) · [Privacy and Security](#privacy-and-security) · [Project Structure](#project-structure) · [Changelog](#changelog) · [Troubleshooting](#troubleshooting)
 
 ## Overview
 
@@ -184,9 +184,32 @@ The online site is hosted on Vercel, which publishes it from this GitHub reposit
 - Your slides, notes and settings are saved in your own browser.
 - **Live mode** uses the free PeerJS broker to introduce two computers. Slides and chat then go directly between them, or, when their networks do not allow that, through the Metered relay service (still encrypted). It also asks a Google server to help find the direct route. The other person may see your internet (IP) address, and these services see the addresses of the computers using them. Only share the key with people you trust.
 - The **Report / Message** form sends what you type, with your browser type, through Web3Forms. Don't include passwords.
+- **Online lessons** are public: anything saved online, including the preacher's and church's names, can be seen by anyone, and editors' names appear in the history. They are stored in Google's Firebase. Only share what you have permission to share.
 - The online site sends security headers (including a Content-Security-Policy) that limit what the pages can load and connect to.
 
 More in the [Security Policy](SECURITY.md).
+
+## Online Lessons
+
+On the Preaching page, **Save online** shares your lesson and **Online lessons** lists everyone's.
+
+- **Saving** asks for the title, preacher, full church name and church abbreviation (the date preached is optional). **Everyone who uses SBVC can see these and the slides.**
+- **Edit code:** after the first save you get a code, shown only once. Anyone can open a lesson and save their own copy, but changing the original needs its code. Keep it safe, and give it only to people who may edit.
+- **History:** each change records the editor's name and church, the time, what changed and an optional note. Older versions can be opened or restored. Names are typed by the editor and are not verified.
+- **Edit notices:** the browser that first saved a lesson shows **Your lesson was edited** the next time SBVC is open and online. Press **Follow** to get notices for any lesson on another computer. There are no email alerts, and clearing browser data forgets what you follow.
+- Saving and opening need the internet. Your slides still stay in your browser, so presenting does not.
+
+### Database setup (site owner, once)
+
+The lessons are in a Firebase **Cloud Firestore** database on the free Spark plan.
+
+1. In the [Firebase console](https://console.firebase.google.com), open the project and **Firestore Database**.
+2. Open the **Rules** tab, replace everything with the contents of [`firestore.rules`](firestore.rules), and press **Publish**. Until then the database refuses everything.
+3. Do this again whenever `firestore.rules` changes: publishing the website does not update the rules.
+
+The project ID and web API key are at the top of `js/lessons.js`.
+
+**Looking after it:** only the console can delete. To remove a lesson, delete its document in `lessons` and in `lessonKeys`, plus the `history` entries under it. **Lost edit code:** in `lessonKeys`, open the lesson's document and set `hash` to the SHA-256 fingerprint (small letters) of a new code of 12 capital letters and numbers without dashes.
 
 ## Project Structure
 
@@ -201,6 +224,7 @@ SBVC-NEW/
 ├── about.html          About page and Report / Message form
 ├── START.bat           Starts the local server on port 8765
 ├── vercel.json         Security headers and clean addresses for the online site
+├── firestore.rules     Security rules of the online lesson database
 ├── sitemap.xml         List of pages for search engines
 ├── robots.txt          Tells search engines where the sitemap is
 ├── UPDATE_LOG.txt      Change history, newest at the bottom
@@ -217,6 +241,7 @@ SBVC-NEW/
 │   ├── slide.js, designs.js, designpanel.js, background.js, custompanel.js, preview.js
 │   ├── present.js      Presentation window
 │   ├── live.js         Live mode, chat and security
+│   ├── lessons.js      Online lessons: save, open, edit, history, notices
 │   ├── pptx.js         .pptx export and import
 │   ├── feedback.js     Report / Message form on the About page
 │   ├── splash.js       Home page: splash screen and Open Control Panel
@@ -287,6 +312,8 @@ The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom
 | No video sound | Check the volume and speaker button in the Now Playing box. If there is a **Click to turn the sound back on** button, click it. |
 | Clicker or arrow keys do nothing | Put a verse, hymn line or slide on the screen first, and keep that page open in the controller window. |
 | Live mode cannot connect | Check both computers are online, the key is typed exactly, and the host has the Live panel open. Click **Test connection** on both. If it does not say **Relay: working**, the relay allowance may be used up (see *Online Site*). Some strict networks block it too. |
+| **The online library refused this** | The database rules are not published (see *Online Lessons*), or the free daily limit or a lesson size limit was reached. |
+| The edit code is not accepted | Check each character. Dashes and capital letters don't matter. A lost code can only be reset by the site owner. |
 | A `.pptx` looks different after import | Import is best effort; fonts, animations, charts and gradient shapes may change. |
 | The report message does not send | Check your internet, wait a little and try again. Your text stays in the box. |
 | Everything looks reset | Check you are using the same browser and address as before. If browser data was cleared, restore from your **Backup** file. |

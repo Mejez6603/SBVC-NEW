@@ -249,6 +249,10 @@ text. Parts keep their style on the projector and after a refresh. A new design 
 
 2026-11-29  10:14  ADD  Hymnals Media Library shows what each file is doing: spinning circle with Loading / Saving and a seconds counter, then length, size and Ready; red message for a file the browser cannot open; 'only the sound can play' for a video format it cannot show. A file clicked while loading plays when done (Clear or another pick cancels that), and the browser warns before leaving while a new file is saving (js/hymnals.js, css/style.css, README.md)
 
+2026-11-29  10:54  FIX     Hymnals video pausing when you change pages: since the loading state was added, every visit to the Hymnals page opened ALL saved videos again to check them, right while the playing video was restarting. A video is now checked only when you add it; its length and warnings are remembered (videos saved earlier are read once, only while nothing is playing).
+
+2026-11-29  13:10  ADD  Online preaching lessons (Firebase): Preaching page has Save online (title, preacher, church, abbreviation, optional date) and Online lessons (search, open, follow). Changing a saved lesson needs its edit code; every change is kept in a history with who changed it, and older versions can be restored. The writer's browser shows a notice when the lesson is edited. firestore.rules must be published in the Firebase console (js/lessons.js, js/preaching.js, js/nav.js, preaching.html, css/style.css, vercel.json, firestore.rules, README.md, SECURITY.md)
+
 HOW TO ADD A NEW ENTRY
 ----------------------
 Add one new line at the bottom with today's date, the time, a type, and a short description of what changed

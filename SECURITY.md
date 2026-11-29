@@ -21,8 +21,9 @@ Please give us reasonable time to fix the problem before telling anyone else.
 
 ## What SBVC Already Does
 
-- **No server, no accounts.** Slides, notes and settings stay in your browser's `localStorage` on your own computer.
-- **Security headers on the online site.** `vercel.json` sends a Content-Security-Policy (only the site's own script files may run; the only outside web requests allowed by it go to the Live mode broker, the Web3Forms message service and the Metered relay service), plus X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy (camera, microphone, location, payment and USB are off). The local `START.bat` server does not send them.
+- **No accounts.** Slides, notes and settings stay in your browser's `localStorage` on your own computer. Only a lesson you choose to **Save online** is sent to the shared Firebase database.
+- **Online lesson rules.** [`firestore.rules`](firestore.rules) is enforced by the database itself: anyone can read and add lessons; changing one needs its edit code (only the code's fingerprint is compared, and nobody can read the key records from the website); each change must add a history entry that cannot be changed or deleted; the website cannot delete anything; sizes are limited. A downloaded lesson is treated as untrusted and goes through the same checks as an imported file.
+- **Security headers on the online site.** `vercel.json` sends a Content-Security-Policy (only the site's own script files may run; the only outside web requests allowed by it go to the Live mode broker, the Web3Forms message service, the Metered relay service and the Firestore lesson database), plus X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy (camera, microphone, location, payment and USB are off). The local `START.bat` server does not send them.
 - **Report / Message form.** Only what the visitor types (type, message, optional name and email) plus the browser type is sent, over HTTPS, to Web3Forms, which emails it to the maintainer. Slides and other saved data are not sent. The access key in `about.html` is meant to be public; someone who copies it could send unwanted messages.
 - **Local libraries only.** PeerJS, PptxGenJS and JSZip are stored in `js/vendor/` with SHA-256 checksums; nothing is loaded from a CDN, so a compromised CDN cannot run code in the site.
 - **Live mode safeguards.** Peer-to-peer (WebRTC) connections, host approval for every guest, view / control / edit roles, host controls (kick, block, change role), a restore point, an activity log, strict checking of every message received (allowed keys only, size limits, no scripts or outside web addresses, pictures limited to safe types) and rate limits.
@@ -32,6 +33,9 @@ Please give us reasonable time to fix the problem before telling anyone else.
 
 ## Known Limits
 
+- Online lessons need no sign-in, so anyone (including a bot) can **add** lessons: spam, offensive content or using up the free daily limits is possible. The owner removes entries in the Firebase console. Firebase App Check or sign-in would reduce this and is not set up.
+- Names and churches in online lessons are typed by users and not verified. Anyone who has a lesson's edit code can change it; older versions stay in its history. The latest code used is kept in the hidden key record, which the project owner can see in the console.
+- The Firebase web API key and project ID are visible in `js/lessons.js`. This is normal for Firebase; the rules protect the data.
 - Live mode uses the free PeerJS broker (`0.peerjs.com`) to introduce two computers. It never sees slides or chat, but it does see that a connection was requested.
 - A Google STUN server (`stun.l.google.com`) helps each computer find a direct route; it sees the computer's IP address.
 - If a relay is set up (`RELAY` in `js/live.js`, Metered TURN) and two computers cannot connect directly, their encrypted data passes through it. The relay sees IP addresses and the amount of data, not the contents. Its credential API key is visible in the site's code: the provider says it is safe for web pages, but someone who copies it could use up the relay allowance. The account's secret key must never be put in the site.

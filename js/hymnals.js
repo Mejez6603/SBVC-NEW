@@ -276,14 +276,42 @@
     if (state.library.some(function (f) { return f.unsaved; })) { e.preventDefault(); e.returnValue = ''; }
   });
 
-  // checks a file and, when it is new, keeps it in browser storage so it is still here after a refresh
-  function prepare(item, isNew) {
+  // What the check found (length, warning) is remembered, so a saved video is NOT opened again on every visit to
+  // this page: opening all of them at once held back the video that was playing.
+  var INFO = 'sbvc-media-info';
+  function remember(item) {
+    var all = S.getJSON(INFO, {});
+    all[item.id] = { duration: item.duration || 0, note: item.note || '' };
+    S.setJSON(INFO, all);
+  }
+  function forget(id) {
+    var all = S.getJSON(INFO, {});
+    delete all[id];
+    S.setJSON(INFO, all);
+  }
+  // videos saved before this was remembered: read them once, one at a time, and only while no video is playing
+  function checkOldFiles(items) {
+    var item = items.shift();
+    if (!item || activeMedia() || state.library.some(function (f) { return f.opening || isBusy(f); })) return;
+    inspect(item.file, false).then(function (info) {
+      if (!item.removed) {
+        item.duration = info.duration; item.note = info.note; item.problem = info.problem;
+        if (info.problem) item.status = 'bad';
+        else if (info.duration) remember(item);
+        renderMedia();
+      }
+      checkOldFiles(items);
+    });
+  }
+
+  // a new file is checked, then kept in browser storage so it is still here after a refresh
+  function prepare(item) {
     item.status = 'checking'; item.since = Date.now();
-    if (isNew) item.unsaved = true;
-    item.saving = inspect(item.file, isNew).then(function (info) {
+    item.unsaved = true;
+    item.saving = inspect(item.file, true).then(function (info) {
       item.duration = info.duration; item.note = info.note; item.problem = info.problem;
       if (info.thumb) item.thumbnail = info.thumb;
-      if (info.problem || !isNew || item.removed) {
+      if (info.problem || item.removed) {
         item.unsaved = false; item.status = info.problem ? 'bad' : 'ready';
         renderMedia();
         return null;
@@ -292,6 +320,7 @@
       renderMedia();
       return S.mediaLibrary.put({ id: item.id, added: item.added, name: item.name, type: item.type, thumbnail: item.thumbnail, file: item.file }).then(function () {
         if (item.removed) S.mediaLibrary.remove(item.id); // removed while it was being saved
+        else remember(item);
         item.unsaved = false; item.status = 'ready';
         renderMedia();
       }, function () {
@@ -315,7 +344,7 @@
         name: f.name, url: URL.createObjectURL(f), type: f.type, thumbnail: null, file: f
       };
       state.library.push(item); // listed at once, with its loading circle
-      prepare(item, true);
+      prepare(item);
     });
     renderMedia();
   }
@@ -384,6 +413,7 @@
     if (am && am.url === file.url) { S.setJSON(K.activeMedia, null); S.mediaStore.clear(); S.setJSON(K.playback, null); }
     URL.revokeObjectURL(file.url);
     S.mediaLibrary.remove(file.id); // also forget it in browser storage
+    forget(file.id);
     renderMedia();
   }
 
@@ -518,11 +548,13 @@
     rows.sort(function (a, b) { return a.added - b.added; });
     var have = {};
     state.library.forEach(function (f) { have[f.id] = true; });
+    var info = S.getJSON(INFO, {}), old = [];
     rows.forEach(function (r) {
       if (have[r.id] || !r.file) return;
-      var item = { id: r.id, added: r.added, name: r.name, type: r.type, thumbnail: r.thumbnail, file: r.file, url: URL.createObjectURL(r.file) };
+      var item = { id: r.id, added: r.added, name: r.name, type: r.type, thumbnail: r.thumbnail, file: r.file, url: URL.createObjectURL(r.file), status: 'ready' };
+      if (info[r.id]) { item.duration = info[r.id].duration; item.note = info[r.id].note; }
+      else old.push(item);
       state.library.push(item);
-      prepare(item, false);
     });
     state.loadingLibrary = false;
     // a video that is still selected gets this page's own link to its file, so you can control it again
@@ -532,6 +564,7 @@
       if (same) { am.url = same.url; S.setJSON(K.activeMedia, am); }
     }
     renderMedia();
+    checkOldFiles(old);
   }).catch(function (e) {
     state.loadingLibrary = false; renderMedia();
     console.error('Could not read the saved media library', e);

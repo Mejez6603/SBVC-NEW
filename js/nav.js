@@ -41,5 +41,9 @@
       s.src = src;
       document.body.appendChild(s);
     });
+    // shared online lessons (buttons on the Preaching page, and the "your lesson was edited" notice everywhere)
+    var cl = document.createElement('script');
+    cl.src = 'js/lessons.js';
+    document.body.appendChild(cl);
   }
 })();

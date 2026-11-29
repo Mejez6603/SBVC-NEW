@@ -2096,7 +2096,7 @@
     if (add) {
       var json = JSON.stringify(map);
       S.setRaw(K.preachImages, json);
-      if (S.getRaw(K.preachImages) !== json) { S.toast('Not imported', 'Browser storage is full. Delete pictures or slides you do not need, then try again.'); return; }
+      if (S.getRaw(K.preachImages) !== json) { S.toast('Not imported', 'Browser storage is full. Delete pictures or slides you do not need, then try again.'); return false; }
     }
     var list = S.getJSON(K.bgImages, []);
     (o.backgrounds || []).forEach(function (b) {
@@ -2117,15 +2117,16 @@
     selId = null; picked = {}; anchor = deck.current;
     saveNow(); pushLive(); drawSlideList(); drawCanvas(); buildFormat();
     S.toast('Imported', n + ' slide(s) ' + (mode === 'replace' ? 'replace your slides (Ctrl+Z undoes it).' : 'added at the end.'));
+    return true;
   }
-  function askImport(o, fileName) {
+  function askImport(o, fileName, done) {
     var ov = el('div', 'impdlg'), box = el('div', 'impbox');
     box.appendChild(el('b', '', 'Import ' + o.slides.length + ' slide(s)'));
-    box.appendChild(el('p', '', fileName + ' (from ' + (o.source === 'pptx' ? 'a PowerPoint file' : o.source === 'powerpoint' ? 'the PowerPoint page' : 'the Preaching page') + ')'));
+    box.appendChild(el('p', '', fileName + ' (from ' + (o.source === 'pptx' ? 'a PowerPoint file' : o.source === 'online' ? 'the online library' : o.source === 'powerpoint' ? 'the PowerPoint page' : 'the Preaching page') + ')'));
     var row = el('div', 'improw');
     function btn(label, cls, fn) { var b = el('button', 'btn sm ' + cls, label); b.type = 'button'; b.onclick = function () { ov.remove(); if (fn) fn(); }; row.appendChild(b); }
-    btn('Add after my slides', 'outline', function () { applyImport(o, 'add'); });
-    btn('Replace all my slides', '', function () { applyImport(o, 'replace'); });
+    btn('Add after my slides', 'outline', function () { if (applyImport(o, 'add') && done) done('add'); });
+    btn('Replace all my slides', '', function () { if (applyImport(o, 'replace') && done) done('replace'); });
     btn('Cancel', 'outline');
     box.appendChild(row); ov.appendChild(box);
     ov.addEventListener('mousedown', function (e) { if (e.target === ov) ov.remove(); });
@@ -2181,4 +2182,12 @@
   // thumbnails need real widths: draw them again once the layout settled
   setTimeout(function () { thumbNodes.forEach(function (t, i) { drawThumb(i); }); fit(); }, 60);
   saveNow();
+  // what js/lessons.js (shared online lessons) needs from this page; PowerPoint slides are not shared
+  if (DK.type === 'preaching') {
+    S.preachLessons = {
+      deck: function () { if (saveTimer) saveNow(); return clone(deck); },
+      check: checkImport,
+      ask: askImport
+    };
+  }
 })();
