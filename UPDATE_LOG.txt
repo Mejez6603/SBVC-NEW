@@ -253,6 +253,8 @@ text. Parts keep their style on the projector and after a refresh. A new design 
 
 2026-11-29  13:10  ADD  Online preaching lessons (Firebase): Preaching page has Save online (title, preacher, church, abbreviation, optional date) and Online lessons (search, open, follow). Changing a saved lesson needs its edit code; every change is kept in a history with who changed it, and older versions can be restored. The writer's browser shows a notice when the lesson is edited. firestore.rules must be published in the Firebase console (js/lessons.js, js/preaching.js, js/nav.js, preaching.html, css/style.css, vercel.json, firestore.rules, README.md, SECURITY.md)
 
+2026-11-29  14:04  ADD  Online lessons list can be sorted: recently changed (default), newest or oldest saved, date preached (newest or oldest, lessons without a date last), title, preacher or church A to Z. The choice is remembered (js/lessons.js, css/style.css, README.md)
+
 HOW TO ADD A NEW ENTRY
 ----------------------
 Add one new line at the bottom with today's date, the time, a type, and a short description of what changed

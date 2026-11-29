@@ -579,6 +579,10 @@ body:has(> .app), body:has(> .page) { overflow: hidden; }
 .impbox.wide p.lsstatus:empty { display: none; }
 .impbox p.lsstatus.bad { color: #fca5a5; font-weight: 600; }
 .lscode { font: 700 24px/1.4 ui-monospace, Consolas, monospace; letter-spacing: 2px; text-align: center; padding: 12px; margin-bottom: 14px; border: 1px dashed var(--ring); border-radius: 8px; user-select: all; }
+.lsfind { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lsfind input[type=search] { flex: 1 1 220px; width: auto; }
+.lssort { display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; }
+.lssort select { width: auto; }
 .lslist { overflow-y: auto; min-height: 60px; flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; }
 .lsrow { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
 .lsinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; overflow-wrap: anywhere; }

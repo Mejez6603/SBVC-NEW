@@ -191,7 +191,7 @@ More in the [Security Policy](SECURITY.md).
 
 ## Online Lessons
 
-On the Preaching page, **Save online** shares your lesson and **Online lessons** lists everyone's.
+On the Preaching page, **Save online** shares your lesson and **Online lessons** lists everyone's. You can search the list and sort it by recent changes, date saved, date preached, title, preacher or church; your choice is remembered.
 
 - **Saving** asks for the title, preacher, full church name and church abbreviation (the date preached is optional). **Everyone who uses SBVC can see these and the slides.**
 - **Edit code:** after the first save you get a code, shown only once. Anyone can open a lesson and save their own copy, but changing the original needs its code. Keep it safe, and give it only to people who may edit.

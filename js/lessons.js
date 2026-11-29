@@ -600,12 +600,49 @@
       (withTime ? ' ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '');
   }
 
+  // the ways to sort the list. Titles are compared like a person would (capitals don't matter, "Part 2" before "Part 10").
+  function byText(key) { return function (a, b) { return String(a[key]).localeCompare(String(b[key]), undefined, { numeric: true, sensitivity: 'base' }); }; }
+  function byTime(key, newest) { return function (a, b) { var d = (Date.parse(a[key]) || 0) - (Date.parse(b[key]) || 0); return newest ? -d : d; }; }
+  function byPreached(newest) {
+    return function (a, b) {
+      if (!a.preached || !b.preached) return a.preached ? -1 : b.preached ? 1 : 0; // no date: always at the end
+      var d = a.preached < b.preached ? -1 : a.preached > b.preached ? 1 : 0;
+      return newest ? -d : d;
+    };
+  }
+  var SORTS = [
+    ['changed', 'Recently changed', byTime('updated', true)],
+    ['saved-new', 'Newest saved', byTime('created', true)],
+    ['saved-old', 'Oldest saved', byTime('created', false)],
+    ['preached-new', 'Date preached: newest', byPreached(true)],
+    ['preached-old', 'Date preached: oldest', byPreached(false)],
+    ['title', 'Title: A to Z', byText('title')],
+    ['preacher', 'Preacher: A to Z', byText('preacher')],
+    ['church', 'Church: A to Z', byText('church')]
+  ];
+  var SORT = 'sbvc-lesson-sort';
+  // lessons that are equal in the chosen order (same preacher, same date...) go by title
+  function sortLessons(rows, key) {
+    var way = SORTS.filter(function (s) { return s[0] === key; })[0] || SORTS[0], title = byText('title');
+    return rows.slice().sort(function (a, b) { return way[2](a, b) || title(a, b); });
+  }
+
   function openLibrary() {
     var box = modal('Online lessons', true);
+    var find = el('div', 'lsfind');
     var search = el('input');
     search.type = 'search'; search.placeholder = 'Search by title, preacher or church';
     search.setAttribute('aria-label', 'Search lessons');
-    box.appendChild(search);
+    find.appendChild(search);
+    var sortLabel = el('label', 'lssort');
+    sortLabel.appendChild(el('span', '', 'Sort by'));
+    var sort = el('select');
+    SORTS.forEach(function (s) { var o = el('option', '', s[1]); o.value = s[0]; sort.appendChild(o); });
+    var chosen = S.getRaw(SORT);
+    sort.value = SORTS.some(function (s) { return s[0] === chosen; }) ? chosen : SORTS[0][0];
+    sortLabel.appendChild(sort);
+    find.appendChild(sortLabel);
+    box.appendChild(find);
     var status = el('p', 'lsstatus', 'Loading the lessons…');
     status.setAttribute('role', 'status');
     box.appendChild(status);
@@ -619,7 +656,7 @@
     function draw() {
       list.textContent = '';
       var q = search.value.trim().toLowerCase(), f = followed();
-      var rows = all.filter(function (l) { return !q || [l.title, l.preacher, l.church, l.abbr].join(' ').toLowerCase().indexOf(q) >= 0; });
+      var rows = sortLessons(all.filter(function (l) { return !q || [l.title, l.preacher, l.church, l.abbr].join(' ').toLowerCase().indexOf(q) >= 0; }), sort.value);
       if (!rows.length) list.appendChild(el('p', 'muted centertext', all.length ? 'No lesson matches your search.' : 'No lessons have been saved yet.'));
       rows.forEach(function (l) {
         var row = el('div', 'lsrow'), info = el('div', 'lsinfo'), name = el('b', '', l.title), mine = f[l.id];
@@ -646,6 +683,7 @@
       });
     }
     search.oninput = draw;
+    sort.onchange = function () { S.setRaw(SORT, sort.value); list.scrollTop = 0; draw(); };
     search.focus();
     listLessons().then(function (rows) {
       all = rows;
