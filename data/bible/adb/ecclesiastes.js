@@ -25,7 +25,7 @@
 		"3": "Aking siniyasat sa aking puso kung paanong aaliwin ang aking katawan ng alak, na pinapatnubayan pa ang aking puso ng karunungan, at kung paanong hahawak sa kamangmangan, hanggang sa aking makita kung ano ang mabuti sa mga anak ng mga tao na marapat gawin sa silong ng langit sa lahat ng mga kaarawan ng kanilang buhay.",
 		"4": "Ako'y gumawa sa akin ng mga malaking gawa; ako'y nagtayo ng mga bahay para sa akin; ako'y nagtanim para sa akin ng mga ubasan;",
 		"5": "Ako'y gumawa para sa akin ng mga halamanan at mga liwasan, at aking tinamnan ng mga sarisaring puno ng bunga:",
-		"6": "Ako'y gumawa para sa akin ng mga tipunan ng tubig, upang pag diligin ang gubat na pinatutubuan ng mga puno:",
+		"6": "Ako'y gumawa para sa akin ng mga tipunan ng tubig, upang diligin ang gubat na pinatutubuan ng mga puno:",
 		"7": "Ako'y bumili ng mga aliping lalake at babae, at nagkaroon ako ng mga aliping ipinanganak sa aking bahay; nagkaroon din naman ako ng malaking pag-aari na mga bakahan at mga kawan, na higit kay sa lahat na nauna sa akin sa Jerusalem:",
 		"8": "Nagtipon din ako sa akin ng pilak at ginto, at ng tanging kayamanan ng mga hari at ng mga lalawigan: naghanda ako sa akin ng mga mang-aawit na lalake at babae, at ng mga kalayawan ng mga anak ng mga tao, mga sarisaring instrumento ng musika.",
 		"9": "Sa gayo'y naging dakila ako, at lumago ako ng higit kay sa lahat na nauna sa akin sa Jerusalem: ang akin namang karunungan ay nanatili sa akin.",
@@ -238,10 +238,10 @@
 		"6": "Bago ang panaling pilak ay mapatid, o ang gintong mangkok ay mabasag, o ang banga ay mabasag sa bukal, o ang gulong ay masira sa balon;",
 		"7": "At ang alabok ay mauuwi sa lupa gaya ng una, at ang diwa ay mababalik sa Dios na nagbigay sa kaniya.",
 		"8": "Walang kabuluhan ng mga walang kabuluhan, sabi ng Mangangaral; lahat ay walang kabuluhan.",
-		"9": "At bukoddito, sapagka't ang Mangangaral ay pantas, ay nagpatuloy pa rin siya na magturo ng kaalaman sa bayan; oo, siya'y nagaral, at sumiyasat, at nagsaayos ng maraming kawikaan.",
+		"9": "At bukod dito, sapagka't ang Mangangaral ay pantas, ay nagpatuloy pa rin siya na magturo ng kaalaman sa bayan; oo, siya'y nagaral, at sumiyasat, at nagsaayos ng maraming kawikaan.",
 		"10": "Humanap ang Mangangaral ng mga nakalulugod na salita, at ng nasusulat na matuwid, na mga salita ng katotohanan.",
 		"11": "Ang mga salita ng pantas ay gaya ng mga pantaboy; at gaya ng mga pako na nakakapit na mabuti, ang mga salita ng mga pangulo ng mga kapulungan, na nabigay mula sa isang pastor.",
-		"12": "At bukoddito, anak ko, pagaralan ka: sa paggawa ng maraming aklat ay walang wakas; at ang maraming pagaaral ay kapaguran ng laman.",
+		"12": "At bukod dito, anak ko, pagaralan ka: sa paggawa ng maraming aklat ay walang wakas; at ang maraming pagaaral ay kapaguran ng laman.",
 		"13": "Ito ang wakas ng bagay; lahat ay narinig: matakot ka sa Dios, at sundin mo ang kaniyang mga utos; sapagka't ito ang buong katungkulan ng tao.",
 		"14": "Sapagka't dadalhin ng Dios ang bawa't gawa sa kahatulan, pati ng bawa't kubling bagay, maging ito'y mabuti o maging ito'y masama."
 	}

@@ -44,7 +44,7 @@
 		"29": "Ang mga anak ni Nebo, limang pu't dalawa.",
 		"30": "Ang mga anak ni Magbis, isang daan at limang pu't anim.",
 		"31": "Ang mga anak ng ibang Elam, isang libo't dalawang daan at limang pu't apat.",
-		"32": "Ang mga anak ni.",
+		"32": "Ang mga anak ni Harim, tatlong daan at dalawang pu.",
 		"33": "Ang mga anak ni Lod, ni Hadid, at ni Ono, pitong daan at dalawang pu't lima.",
 		"34": "Ang mga anak ni Jerico, tatlong daan at apat na pu't lima.",
 		"35": "Ang mga anak ni Senaa, tatlong libo't anim na raan at tatlong pu.",
@@ -54,7 +54,7 @@
 		"39": "Ang mga anak ni Harim, isang libo't labing pito.",
 		"40": "Ang mga Levita: ang mga anak ni Jesua at ni Cadmiel, sa mga anak ni Odavia, pitong pu't apat.",
 		"41": "Ang mga mangaawit: ang mga anak ni Asaph, isang daan at dalawang pu't walo.",
-		"42": "Ang mga anak ng mga tagatanod-pinto: ang mga anak ni Sallum, ang mga anak ni Ater, ang mga anak ni Talmon, ang mga anak ni Accub, ang mga anak ni Atita, ang mga anak ni Sobai: lahat ay isang daan at tatlong pu't siyam.",
+		"42": "Ang mga anak ng mga tagatanod-pinto: ang mga anak ni Sallum, ang mga anak ni Ater, ang mga anak ni Talmon, ang mga anak ni Accub, ang mga anak ni Hatita, ang mga anak ni Sobai: lahat ay isang daan at tatlong pu't siyam.",
 		"43": "Ang mga Nethineo: ang mga anak ni Siha, ang mga anak ni Hasupha, ang mga anak ni Thabaoth;",
 		"44": "Ang mga anak ni Cheros, ang mga anak ni Siaa, ang mga anak ni Phadon;",
 		"45": "Ang mga anak ni Lebana, ang mga anak ni Hagaba, ang mga anak ni Accub;",
@@ -194,7 +194,9 @@
 		"23": "Anomang iniuutos ng Dios ng langit, ay gawing lubos sa bahay ng Dios ng langit; sapagka't bakit magkakaroon ng pagiinit laban sa kaharian ng hari at ng kaniyang mga anak?",
 		"24": "Ipinababatid din namin sa inyo, na tungkol sa sinoman sa mga saserdote at mga Levita, sa mga mangaawit, sa mga tagatanod-pinto, sa mga Nethineo, o sa mga tagapaglingkod sa bahay na ito ng Dios, ay hindi nararapat na magpataw ng buwis, patubo, o upa sa kanila.",
 		"25": "At ikaw, Ezra, ayon sa karunungan ng iyong Dios na nasa iyong kamay, maglagay ka ng mga pinuno at mga hukom, na mangagsihatol sa buong bayan na nasa dako roon ng Ilog, sa lahat na nakaaalam ng mga kautusan ng iyong Dios; at inyong turuan sila na hindi nangakakaalam.",
-		"26": "At sinomang hindi sumunod ng kautusan ng iyong Dios, at ng kautusan ng hari, ay hatulan ninyong madali, maging sa kamatayan, o sa pagtatapon, o sa pagsamsam ng mga pag-aari, o sa pagbilanggo."
+		"26": "At sinomang hindi sumunod ng kautusan ng iyong Dios, at ng kautusan ng hari, ay hatulan ninyong madali, maging sa kamatayan, o sa pagtatapon, o sa pagsamsam ng mga pag-aari, o sa pagbilanggo.",
+		"27": "Purihin ang Panginoon, ang Dios ng ating mga magulang, na naglagak ng ganyang mga bagay na gaya nito sa puso ng hari, na pagandahin ang bahay ng Panginoon na nasa Jerusalem:",
+		"28": "At nagdulot sa akin ng kahabagan sa harap ng hari, at ng kaniyang mga kasangguni, at sa harap ng lahat na may kayang prinsipe ng hari. At ako'y tumibay ayon sa kamay ng Panginoon kong Dios na sumasa akin, at ako'y nagpisan mula sa Israel ng mga pangulong lalake upang magsiahong kasama ko."
 	},
 	"8": {
 		"1": "Ang mga ito nga ang mga pangulo ng mga sangbahayan ng kanilang mga magulang, at ito ang talaan ng lahi nila na nagsiahong kasama ko mula sa Babilonia, sa paghahari ni Artajerjes na hari.",
