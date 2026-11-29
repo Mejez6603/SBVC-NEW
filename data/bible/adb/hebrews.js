@@ -293,7 +293,7 @@
 		"20": "(Sapagka't hindi nila matiis yaong iniutos, At kung ang isang hayop ay humipo sa bundok, ay babatuhin, o tutusukin ng isang sibat:",
 		"21": "At napakatakot ng tanawin, na sinabi ni Moises, Ako'y labis na natatakot at nanginginig:)",
 		"22": "Nguni't kayo'y lumapit sa bundok ng Sion, at sa lungsod ng Dios na buhay, ang makalangit na Jerusalem, at sa isang di mabilang na pulutong ng mga anghel,",
-		"23": "Sa pangkalahatang kapulungan at iglesya ng mga panganay, na nasusulat sa langit, at sa Dios na Hukom ng lahat, at sa mga espiritu ng mga taong matuwid na ginawang sakdal,",
+		"23": "Sa pangkalahatang kapulungan at iglesia ng mga panganay, na nasusulat sa langit, at sa Dios na Hukom ng lahat, at sa mga espiritu ng mga taong matuwid na ginawang sakdal,",
 		"24": "At kay Jesus na tagapamagitan ng bagong tipan, at sa dugo ng pagwiwisik, na nagsasalita ng lalong mabubuting bagay kay sa dugo ni Abel.",
 		"25": "Tingnan ninyo na huwag ninyong tanggihan yaong nagsasalita. Sapagka't kung hindi sila nakatakas na tumanggi sa kaniya na nagsalita sa lupa, lalo pa ngang hindi tayo makatatakas, kung tayo'y tatalikod sa kaniya na nagsasalita mula sa langit:",
 		"26": "Na ang tinig noon ay yumanig sa lupa: nguni't ngayo'y nangako siya, na nagsasabi, Minsan pa'y yayanigin ko hindi lamang ang lupa, kundi pati ang langit.",

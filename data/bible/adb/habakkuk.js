@@ -8,7 +8,7 @@
 		"6": "Sapagka't, narito, aking itinitindig ang mga Caldeo, yaong makapangingilabot at marahas na bansa, na dumadaluhong sa kaluwangan ng lupa, upang ariin ang mga tahanang dako na hindi kanila.",
 		"7": "Sila'y kakilakilabot at kakilakilabot; ang kanilang kahatulan at ang kanilang karangalan ay nagmumula sa kanilang sarili.",
 		"8": "Ang kanila namang mga kabayo ay lalong matutulin kay sa mga leopardo, at lalong mababangis kay sa mga lobo sa gabi; at ang kanilang mga mangangabayo ay nagpapakalat; oo, ang kanilang mga mangangabayo ay nagsisipanggaling sa malayo; sila'y nagsisilipad na parang agila na nagmamadali upang manakmal.",
-		"9": "Sila'y nagsisiparitong lahat sa pagdadahas; ang harang ng kanilang mga mukha ay nasa dakong silangan; at sila'y nangagpipisan ng mga bihag na parang buhangin.",
+		"9": "Sila'y nagsisiparitong lahat sa pangdadahas; ang harang ng kanilang mga mukha ay nasa dakong silangan; at sila'y nangagpipisan ng mga bihag na parang buhangin.",
 		"10": "Oo, sila'y nagsisituya sa mga hari, at ang mga prinsipe ay kakutyaan sa kanila: kanilang tinatawanan ang bawa't katibayan; sapagka't sila'y nangagtatambak ng lupa, at kanilang sinasakop.",
 		"11": "Kung magkagayo'y nagpapatuloy siya na parang hangin, at dumadaan, at nagiging salarin, sa makatuwid baga'y siya, na ang kapangyarihan ay kaniyang dios.",
 		"12": "Di baga ikaw ay mula sa walang pasimula, Oh Panginoon kong Dios, aking Banal? kami ay hindi mangamamatay. Oh Panginoon, iyong itinalaga siya sa kahatulan; at ikaw, Oh malaking Bato, ay iyong itinatag siya sa pagsaway.",

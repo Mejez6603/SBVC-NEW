@@ -1361,7 +1361,7 @@
 		"41": "Narito, isang bansa ay dumarating na mula sa hilagaan; at isang malaking bansa, at maraming hari ay mangagbabangon mula sa mga dulo ng lupa.",
 		"42": "Sila'y nangahahawak ng busog at ng sibat; sila'y malulupit, at walang awa; ang kanilang tinig ay humuhugong na parang dagat, at sila'y nangagsasakay sa mga kabayo, bawa't isa ay nakahanda na parang isang lalake sa pakikipagbaka laban sa iyo, Oh anak na babae ng Babilonia.",
 		"43": "Narinig ng hari sa Babilonia ang balita tungkol sa kanila, at ang kaniyang mga kamay ay nanghina: hapis ay humawak sa kaniya, at hapdi na gaya ng sa babae na nangananganak.",
-		"44": "Narito, siya's sasampang parang leon mula sa kapalaluan ng Jordan laban sa matibay na tahanan: nguni't bigla kong patatakbuhin sila mula roon; at ang piliin, ay siyang itatakda ko sa kaniya: sapagka't sinong gaya ko? at sinong magtatakda sa akin ng panahon? at sinong pastor yaon na makatatayo sa harap ko?",
+		"44": "Narito, siya'y sasampang parang leon mula sa kapalaluan ng Jordan laban sa matibay na tahanan: nguni't bigla kong patatakbuhin sila mula roon; at ang piliin, ay siyang itatakda ko sa kaniya: sapagka't sinong gaya ko? at sinong magtatakda sa akin ng panahon? at sinong pastor yaon na makatatayo sa harap ko?",
 		"45": "Kaya't inyong pakinggan ang payo ng Panginoon, na kaniyang kinuha laban sa Babilonia; at ang kaniyang mga panukala, na kaniyang pinanukala laban sa lupain ng mga Caldeo: Tunay na kakaladkarin sila, sa makatuwid baga'y ang mga maliliit sa kawan; tunay na kaniyang gagawing wasak ang kanilang tahanan na kasama nila.",
 		"46": "Sa hugong ng pagsakop sa Babilonia ay nayayanig ang lupa, at ang hiyaw ay naririnig sa gitna ng mga bansa."
 	},
