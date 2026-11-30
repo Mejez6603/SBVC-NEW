@@ -342,14 +342,15 @@ The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom
 - The communities providing access to the digital Bible texts.
 - Pastor Alberto M Mejes
 - SBBC
-- Mejez
-- Dean
+- Mejez (Owner of SBVC and Current Main Developer of WEB SBVC version)
+- Dean (First Creator of SBVC)
 - Firelink
 - Benz
 - Ronigan
-- Clod — Bible text updates.
+- Clod
 - The original Next.js SBVC project this static version was converted from.
 - The churches and volunteers who use and test SBVC.
+- To my Dog and Cat 
 
 ## Contributing and Policies
 
