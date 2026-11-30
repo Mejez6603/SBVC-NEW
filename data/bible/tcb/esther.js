@@ -8,7 +8,22 @@
     "6": "Ang hardin ay napapalamutian ng mga puti at asul na kurtinang lino na nakatali sa mga argolya na gawa sa pilak sa pamamagitan ng mga puti at lilang panali na lino. Ang mga argolya ay nakasabit sa mga haliging marmol. Naroon din ang mga upuang ginto at pilak sa sahig na gawa sa mga batong porpido, marmol, madre perlas at iba pang mamahaling bato.",
     "7": "Ang mga inumin ay inilagay sa mga kopitang ginto na ibaʼt iba ang disenyo. At saganang-sagana ang inuming para sa hari.",
     "8": "Ayon sa utos ng hari, ang bawat panauhin ay malayang uminom hanggang sa gusto nila, at inutusan niya ang kanyang mga lingkod na ibigay ang anumang hilingin nila.",
-    "9": "Samantala, naghanda rin si Reyna Vasti ng salo-salo para sa mga babae roon sa palasyo ni Haring Ahasuerus."
+    "9": "Samantala, naghanda rin si Reyna Vasti ng salo-salo para sa mga babae roon sa palasyo ni Haring Ahasuerus.",
+    "10":"At sa ikapitong araw ng pagdiriwang, masayang-masaya ang hari dahil sa labis na nainom. Ipinatawag niya ang pitong pinuno niya na may matataas na katungkulan na personal na nag-aasikaso sa kanya. Itoʼy sina, Mehuman, Bizta, Harbona, Bigta, Abagta, Zetar at Carcas.",
+    "11":"Pagkatapos, ipinasundo niya si Reyna Vasti. Ipinasabi niyang isuot ng reyna ang kanyang korona para ipakita ang kagandahan niya sa mga pinuno at mga panauhin, dahil talagang maganda ito.",
+    "12":"Pero nang masabi ng mga lingkod sa reyna ang gusto ng hari, sinabi nitong ayaw niyang pumunta roon. Kaya nagalit ang hari sa kanya.",
+    "13":"Nakaugalian na noon ng hari na humingi ng payo sa mga pantas na siyang nakakaalam ng mga batas at kaugalian ng kaharian.",
+    "14":" Ang palagi niyang hinihingan ng payo ay sina Carshena, Shetar, Admata, Tarshish, Meres, Marsena at Memucan. Sila ang pitong pinakamataas na pinuno sa kaharian ng Persia at Media, at malapit sila sa hari.",
+    "15":"Nagtanong ang hari sa kanila, “Ayon sa batas ng kaharian ng Persia, ano ang dapat gawin kay Reyna Vasti dahil hindi siya sumunod sa utos ko sa pamamagitan ng aking mga lingkod?",
+    "16":"Sumagot si Memucan, “Mahal na Hari, nagkasala po si Reyna Vasti hindi lang sa inyo, kundi pati na rin sa mga pinuno ng kaharian ng Persia at Media at sa mga mamamayan ng buong kaharian.",
+    "17":"Ang ginawa ni Reyna Vasti ay tiyak na malalaman ng lahat ng kababaihan sa buong kaharian at gagayahin din nila iyon. Hindi rin sila magsisisunod sa asawa nila. Dahil mangangatwiran sila na si Reyna Vasti nga ay hindi sumunod noong pinapapunta siya ng hari roon sa kanya.",
+    "18":"Kaya simula ngayon, maaaring ito rin ang gawin ng mga asawa ng mga pinuno ng Persia at Media, na makakabalita sa ginawa ng reyna. Kaya ang mangyayari, hindi na igagalang ng mga asawang babae ang kanilang mga asawang lalaki, at magagalit ang mga ito sa kanila.",
+    "19":"Kaya kung gusto ninyo Mahal na Hari, iminumungkahi namin, na gumawa kayo ng isang kautusan na huwag nang magpakita pa sa inyo si Reyna Vasti, at palitan ninyo siya ng reynang mas mabuti kaysa sa kanya. Ipasulat po ninyo ang kautusang ito, at isama sa mga kautusan ng kaharian ng Persia at Media para hindi na mabago. ",
+    "20":"At kapag naipahayag na ito sa buong kaharian, tiyak na igagalang ng mga babae ang mga asawa nila mula sa pinakadakila hanggang sa pinakaaba.",
+    "21":"Nagustuhan ng hari at ng mga pinuno ang payo ni Memucan, kaya sinunod niya ito.",
+    "22":"Ipinasulat niya ito at ipinadala sa lahat ng probinsya na nasasakupan ng kaharian niya ayon sa kanilang wika. Sinasabi sa sulat na ang lalaki ang siyang dapat mamuno sa sambahayan niya."
+    
+    
   },
   "2": {
     "1": "Pagkatapos nito, nang humupa na ang galit ni Haring Ahasuerus, naalaala niya si Vasti at ang ginawa nito, at ang ipinag-utos niya laban dito.",
