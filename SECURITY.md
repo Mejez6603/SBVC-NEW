@@ -13,7 +13,8 @@ SBVC has no numbered releases. Only the latest version on the `main` branch is s
 
 Please **do not** open a public issue for a security problem.
 
-1. Go to the repository's **Security** tab and choose **Report a vulnerability** (GitHub private reporting), or contact the maintainer [@Mejez6603](https://github.com/Mejez6603) privately through GitHub.
+1. Report it privately with GitHub: [**Report a vulnerability**](https://github.com/Mejez6603/SBVC-NEW/security/advisories/new) (also on the repository's **Security** tab). You need a GitHub account, and only you and the maintainers see the report.
+   - **No account, or the button is missing?** Use the **Report / Message** form on the [About page](https://sbvc-new.vercel.app/about). It is emailed to the maintainer through Web3Forms. Add your email if you want a reply.
 2. Include what you found, the steps to reproduce it, the browser and Windows version, and the possible impact. Screenshots or a short video help.
 3. We will acknowledge your report as soon as we can, keep you updated while we investigate, and credit you in the fix if you wish.
 

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help and user guide (Wiki)
+    url: https://github.com/Mejez6603/SBVC-NEW/wiki
+    about: How to use SBVC, and fixes for common problems.
+  - name: Report / Message (no GitHub account needed)
+    url: https://sbvc-new.vercel.app/about
+    about: Send a private message to the maintainer from the About page.
+  - name: Security problem
+    url: https://github.com/Mejez6603/SBVC-NEW/security/policy
+    about: Please don't open a public issue. Read how to report it privately.

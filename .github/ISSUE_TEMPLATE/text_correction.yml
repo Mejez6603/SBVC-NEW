@@ -1,0 +1,44 @@
+name: Bible or hymn text correction
+description: A wrong word, spelling, missing verse or lyric mistake
+title: "[Text] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: source
+    attributes:
+      label: Which text?
+      options:
+        - KJV
+        - ADB1905
+        - TCB2015
+        - English hymns
+        - Tagalog hymns
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Book, chapter and verse, or hymn number and title
+      placeholder: Genesis 1:2, or hymn 12 and its title
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What SBVC shows now
+      description: Only the words that are wrong, with a few words around them.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: Which trusted copy did you compare it with?
+      description: It must be the same version. For a printed book, give its name and year.
+    validations:
+      required: true

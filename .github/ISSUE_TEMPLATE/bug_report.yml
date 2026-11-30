@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in SBVC does not work as it should
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing SBVC. **Issues are public:** don't include passwords, edit codes, Live keys or private information.
+        For a security problem, don't open an issue. Follow the [Security Policy](https://github.com/Mejez6603/SBVC-NEW/security/policy).
+  - type: dropdown
+    id: page
+    attributes:
+      label: Where did it happen?
+      options:
+        - Bible controller
+        - Hymnals and video
+        - Preaching
+        - PowerPoint
+        - Online lessons
+        - Live mode
+        - Presentation (projector) window
+        - Backup and restore
+        - Home or About page
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Step by step, so we can try the same thing.
+      placeholder: |
+        1. Open the Hymnals page
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: Which copy of SBVC?
+      options:
+        - Online site (sbvc-new.vercel.app)
+        - On my computer (START.bat)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and computer
+      placeholder: Chrome on Windows 10
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot, video or anything else
+      description: You can drag a picture or short video into this box. Check that it shows nothing private.

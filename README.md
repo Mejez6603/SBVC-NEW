@@ -4,19 +4,21 @@
 
 **Open it online: <https://sbvc-new.vercel.app>**
 
+**[User Guide (Wiki)](https://github.com/Mejez6603/SBVC-NEW/wiki)** · [Get Help](SUPPORT.md) · [Report a bug or share an idea](https://github.com/Mejez6603/SBVC-NEW/issues/new/choose)
+
 > SBVC is still in **development and testing**. Try it before you rely on it in a service, and use **Backup** to keep a copy of your work.
 
 ![Bible controller with John 3:16 selected, English and Tagalog side by side](docs/images/bible.png)
 
 ## Contents
 
-[Overview](#overview) · [Tour](#tour) · [Features](#features) · [Technologies](#technologies-used) · [Getting Started](#getting-started) · [Usage](#usage) · [Online Site](#online-site) · [Online Lessons](#online-lessons) · [Privacy and Security](#privacy-and-security) · [Project Structure](#project-structure) · [Changelog](#changelog) · [Troubleshooting](#troubleshooting)
+[Overview](#overview) · [Tour](#tour) · [Features](#features) · [Technologies](#technologies-used) · [Getting Started](#getting-started) · [Usage](#usage) · [Online Site](#online-site) · [Online Lessons](#online-lessons) · [Privacy and Security](#privacy-and-security) · [Project Structure](#project-structure) · [Changelog](#changelog) · [Troubleshooting](#troubleshooting) · [Help](#help-and-support) · [License](#license)
 
 ## Overview
 
 SBVC lets an operator control what the congregation sees on a projector or second screen. The operator works in the **Controller** window; the audience sees only the clean **Presentation** window (`present.html`).
 
-The two windows talk to each other through the browser's `localStorage` and `storage` events. Verses, hymns and slides are not uploaded to an SBVC server (there is no server code). The only outside services are used by **Live mode** and the **Report / Message** form, when you use them. A tiny PowerShell web server (`tools/serve.ps1`) is included so the pages can be opened from `http://localhost`.
+The two windows talk to each other through the browser's `localStorage` and `storage` events. Verses, hymns and slides are not uploaded to an SBVC server (there is no server code). Outside services are used by **Online lessons**, **Live mode** and the **Report / Message** form, when you use them. A tiny PowerShell web server (`tools/serve.ps1`) is included so the pages can be opened from `http://localhost`.
 
 SBVC is the static (plain web files) version of an earlier Next.js project.
 
@@ -114,6 +116,7 @@ A short guide to the pages, steps, features and keys, with the Mission & Vision 
 | Remote (Live) mode | [PeerJS](https://peerjs.com/) 1.5.4 (WebRTC) |
 | `.pptx` export | [PptxGenJS](https://gitbrent.github.io/PptxGenJS/) 3.12.0 |
 | `.pptx` import | [JSZip](https://stuk.github.io/jszip/) 3.10.1 |
+| Online lessons database | [Firebase Cloud Firestore](https://firebase.google.com/docs/firestore) |
 | Report / Message form | [Web3Forms](https://web3forms.com) |
 | Live mode relay | [Metered](https://www.metered.ca/tools/openrelay/) TURN |
 | Online hosting | [Vercel](https://vercel.com) |
@@ -151,6 +154,8 @@ python -m http.server 8765
 > The online site and the copy on your computer keep **separate** saved data. To move your work between them, use **Backup**.
 
 ## Usage
+
+The [Wiki](https://github.com/Mejez6603/SBVC-NEW/wiki) has a page for each feature. The short version:
 
 1. **Controller** (`controller.html`) – choose a book, chapter and verse.
 2. **Presentation** (`present.html`) – click ▶ to open it, drag it to the projector or second monitor, then press <kbd>F</kbd> on that window for fullscreen.
@@ -225,6 +230,9 @@ SBVC-NEW/
 ├── START.bat           Starts the local server on port 8765
 ├── vercel.json         Security headers and clean addresses for the online site
 ├── firestore.rules     Security rules of the online lesson database
+├── .github/            Issue forms and the pull request checklist
+├── SUPPORT.md          Where to get help
+├── THIRD_PARTY_NOTICES.md  Owners and licenses of libraries, fonts, Bible text and hymns
 ├── sitemap.xml         List of pages for search engines
 ├── robots.txt          Tells search engines where the sitemap is
 ├── UPDATE_LOG.txt      Change history, newest at the bottom
@@ -286,6 +294,8 @@ Ideas, not built yet:
 
 The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom). Highlights:
 
+- **2026-11-30** – User guide wiki; issue forms and pull request checklist; support page; third-party notices.
+- **2026-11-29** – Online lessons with edit codes, history and sorting; Hymnals Media Library shows loading status; fix for video pausing when changing pages.
 - **2026-11-28** – Online addresses without `.html`; README updated with pictures.
 - **2026-11-27** – More fonts, in A–Z menus with samples; fonts saved in the project; backup and restore; keyboard / clicker control; video controls on every page; video no longer pauses when changing pages; splash screen; new tab icon; link preview; security headers; sitemap; new About page with the Report / Message form; TCB Bible text updates.
 - **2026-11-26** – The screen stays put when switching pages; Bible and Hymnals previews match the projector; KJV and TCB Bible text updates.
@@ -297,7 +307,7 @@ The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom
 - A recent version of Chrome, Edge or Firefox
 - To run it on your own computer: Windows 10 or later (for `START.bat`), or any OS with a static web server
 - Two displays (or a projector) recommended for the Presentation window
-- **Run with `START.bat`:** internet is needed only for Live mode and the Report / Message form (fonts and libraries are included)
+- **Run with `START.bat`:** internet is needed only for Online lessons, Live mode and the Report / Message form (fonts and libraries are included)
 - **Online site:** needs internet
 
 ## Troubleshooting
@@ -317,6 +327,13 @@ The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom
 | A `.pptx` looks different after import | Import is best effort; fonts, animations, charts and gradient shapes may change. |
 | The report message does not send | Check your internet, wait a little and try again. Your text stays in the box. |
 | Everything looks reset | Check you are using the same browser and address as before. If browser data was cleared, restore from your **Backup** file. |
+
+## Help and Support
+
+- **How to use SBVC:** the [Wiki](https://github.com/Mejez6603/SBVC-NEW/wiki)
+- **Where to ask:** [Support](SUPPORT.md)
+- **Bugs, text corrections and ideas:** [open an issue](https://github.com/Mejez6603/SBVC-NEW/issues/new/choose), or use the form on the [About page](https://sbvc-new.vercel.app/about)
+- **Security problems:** follow the [Security Policy](SECURITY.md), not a public issue
 
 ## Acknowledgment
 - GOD
@@ -339,10 +356,13 @@ The dated history is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom
 - [How to Contribute](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security Policy](SECURITY.md)
+- [Support](SUPPORT.md)
 
 ## License
 
-Released under the [MIT License](LICENSE).
+SBVC's own code is released under the [MIT License](LICENSE).
+
+**The MIT License does not cover other people's work** included with SBVC. Libraries, fonts, Bible translations and hymns have their own owners and terms, and permission for some of them is not yet confirmed. See [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
 ---
 

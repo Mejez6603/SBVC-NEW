@@ -1,0 +1,23 @@
+name: Idea or feature request
+description: Suggest something new or a way to make SBVC better
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Tell us what is hard or missing, for example during a church service.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Pictures or examples are welcome. Issues are public, so don't include private information.

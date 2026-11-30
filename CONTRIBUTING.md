@@ -9,7 +9,7 @@ Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 No coding needed. Use either one:
 
 - the **Report / Message** form on the [About page](https://sbvc-new.vercel.app/about), or
-- a [GitHub issue](https://github.com/Mejez6603/SBVC-NEW/issues).
+- a [GitHub issue](https://github.com/Mejez6603/SBVC-NEW/issues/new/choose): there are forms for bugs, Bible or hymn text corrections, and ideas.
 
 For a bug, tell us:
 
@@ -81,7 +81,7 @@ If someone else may be editing the same files, such as the same Bible books, agr
 - **A straight quote `"` inside a verse** must be written as `\"`. Curly quotes `“ ”` don't need this.
 - **Save as UTF-8,** so letters such as `ñ` and curly quotes stay correct.
 - **Open the book you changed** in SBVC and check the chapters you edited.
-- **Only add text you have the right to share.** For a new translation or hymn collection, open an issue first and tell us its source and permission or license.
+- **Only add text you have the right to share.** For a new translation or hymn collection, open an issue first and tell us its source and permission or license, and record them in [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
 ## Test your change
 
