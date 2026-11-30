@@ -1,5 +1,6 @@
 (window.SBVC_BIBLE=window.SBVC_BIBLE||{})["kjv/deuteronomy"]=
-{"1": {
+{
+  "1": {
     "1": "These be the words which Moses spake unto all Israel on this side Jordan in the wilderness, in the plain over against the Red sea, between Paran, and Tophel, and Laban, and Hazeroth, and Dizahab.",
     "2": "(There are eleven days' journey from Horeb by the way of mount Seir unto Kadeshbarnea.)",
     "3": "And it came to pass in the fortieth year, in the eleventh month, on the first day of the month, that Moses spake unto the children of Israel, according unto all that the LORD had given him in commandment unto them;",
@@ -401,8 +402,7 @@
     "29": "When the LORD thy God shall cut off the nations from before thee, whither thou goest to possess them, and thou succeedest them, and dwellest in their land;",
     "30": "Take heed to thyself that thou be not snared by following them, after that they be destroyed from before thee; and that thou enquire not after their gods, saying, How did these nations serve their gods? even so will I do likewise.",
     "31": "Thou shalt not do so unto the LORD thy God: for every abomination to the LORD, which he hateth, have they done unto their gods; for even their sons and their daughters they have burnt in the fire to their gods."
-    "32": "What thing soever I command you, observe to do it: thou shalt not add thereto, nor diminish from it."
-  }
+  },
   "13": {
     "1": "If there arise among you a prophet, or a dreamer of dreams, and giveth thee a sign or a wonder,",
     "2": "And the sign or the wonder come to pass, whereof he spake unto thee, saying, Let us go after other gods, which thou hast not known, and let us serve them;",
@@ -1026,5 +1026,5 @@
     "11": "In all the signs and the wonders, which the LORD sent him to do in the land of Egypt to Pharaoh, and to all his servants, and to all his land,",
     "12": "And in all that mighty hand, and in all the great terror which Moses shewed in the sight of all Israel."
   }
-};
+}
     
