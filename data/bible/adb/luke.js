@@ -159,7 +159,7 @@
 		"21": "Nangyari nga, nang bautismuhan ang buong bayan, na si Jesus ay binautismuhan naman, at nang siya'y nananalangin, ay nabuksan ang langit,",
 		"22": "At bumaba sa kaniya ang Espiritu Santo na may anyong katawan, na gaya ng isang kalapati, at nanggaling ang isang tinig sa langit, Ikaw ang sinisinta kong Anak; sa iyo ako lubos na nalulugod.",
 		"23": "At si Jesus din, nang magpasimula siyang magturo ay may gulang na tatlongpung taon, na anak (ayon sa sinasapantaha) ni Jose, ni Eli,",
-		"24": "Ni Matat, ni Levi, ni Melqui, ni Jana, ni Jose,",
+		"24": "Ni Matat, ni Levi, ni Melqui, ni Jane, ni Jose,",
 		"25": "Ni Matatias, ni Amos, ni Nahum, ni Esli, ni Nageo,",
 		"26": "Ni Maat, ni Matatias, ni Semei, ni Jose, ni Juda,",
 		"27": "Ni Joana, ni Resa, ni Zorobabel, ni Salatiel, ni Neri,",
@@ -257,7 +257,7 @@
 		"33": "At sinabi nila sa kaniya, Ang mga alagad ni Juan ay nangagaayunong madalas, at nagsisigawa ng mga pagdaing; gayon din ang mga alagad ng mga Fariseo; datapuwa't ang mga iyo ay nagsisikain at nagsisiinom.",
 		"34": "At sinabi sa kanila ni Jesus, Maiibig baga ninyong papagayunuhin ang mga abay sa kasalan, samantalang ang kasintahang lalake ay kasama nila?",
 		"35": "Datapuwa't darating ang mga araw; at kung maalis na sa kanila ang kasintahang lalake, kung magkagayo'y mangagaayuno sila sa mga araw na yaon.",
-		"36": "At siya nama'y nagsabi sa kanila ng isang talinghaga, Walang taong pumipilas ng isang panagpi sa damit na bago at inilalagay sa damit na luma; na kung hindi ay sisirain ang bago, at sa luma nama'y hindi bagay ang panagping buhat sa bago.",
+		"36": "At siya nama'y nagsabi sa kanila ng isang talinghaga, Walang taong pumipilas ng isang tagpi sa damit na bago at inilalagay sa damit na luma; na kung hindi ay sisirain ang bago, at sa luma nama'y hindi bagay ang tagping buhat sa bago.",
 		"37": "At walang taong nagsisilid ng alak na bago sa mga balat na luma; na kung hindi ay papuputukin ng alak na bago ang mga balat, at mabubuhos, at masasayang ang mga balat.",
 		"38": "Kundi dapat isilid ang alak na bago sa mga bagong balat.",
 		"39": "At walang taong nakainom ng alak na laon, ay iibig sa bago; sapagka't sasabihin niya, Mabuti ang laon."

@@ -18,7 +18,7 @@
 	"2": {
 		"1": "At ngayon, Oh kayong mga saserdote, ang utos na ito'y sa inyo.",
 		"2": "Kung hindi ninyo didinggin, at kung hindi ninyo ilalagak sa inyong puso na magbigay karangalan sa aking pangalan, sabi ng Panginoon ng mga hukbo, magpapasapit nga ako ng sumpa sa inyo, at aking susumpain ang inyong mga pagpapala; oo, akin na silang sinumpa, sapagka't hindi ninyo inilagak sa inyong puso.",
-		"3": "Narito, aking sisirain ang inyong binhi, at magsasabog ako ng dumi sa inyong mga mukha, sa makatuwid baga'y ng dumi ng inyong mga kapistahan; at kayo'y papawiing kasama niyaon.",
+		"3": "Narito, aking sisirain ang inyong binhi, at magsasabog ako ng dumi sa inyong mga mukha, sa makatuwid baga'y ng dumi ng inyong mga kapistahan; at kayo'y papawiin kasama niyaon.",
 		"4": "At inyong malalaman na aking ipinadala ang utos na ito sa inyo, upang ang aking tipan kay Levi ay manatili, sabi ng Panginoon ng mga hukbo.",
 		"5": "Ang aking tipan ay buhay at kapayapaan sa kaniya; at aking ibinigay sa kaniya upang siya'y matakot, at siya'y natakot sa akin, at siya'y nagpakababa sa aking pangalan.",
 		"6": "Ang kautusan ng katotohanan ay nasa kaniyang bibig, at ang kalikuan ay hindi nasumpungan sa kaniyang mga labi: siya'y lumakad na kasama ko sa kapayapaan at sa pagtatapat, at marami ang kaniyang iniligaw sa kasamaan.",
