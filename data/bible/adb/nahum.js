@@ -9,7 +9,7 @@
 		"7": "Ang Panginoon ay mabuti, katibayan sa kaarawan ng kabagabagan; at nakikilala niya yaong mga nangaglalagak ng kanilang tiwala sa kaniya.",
 		"8": "Nguni't sa pamamagitan ng isang rumagasang baha ay kaniyang lubos na wawakasan ang kaniyang dako, at hahabulin ang kaniyang mga kaaway sa kadiliman.",
 		"9": "Ano ang inyong kinakatha laban sa Panginoon? siya'y gagawa ng isang lubos na kawakasan; ang pagdadalamhati ay hindi titindig na ikalawa.",
-		"10": "Sapagka't yamang sila'y maging gaya ng mga tinik na magkakahulihol, at maging gaya ng mga lasing sa kanilang paginom, sila'y lubos na masusupok na parang tuyong dayami.",
+		"10": "Sapagka't yamang sila'y maging gaya ng mga tinik na magkakabuhol, at maging gaya ng mga lasing sa kanilang paginom, sila'y lubos na masusupok na parang tuyong dayami.",
 		"11": "May lumabas na isa sa iyo, na nagiisip ng kasamaan laban sa Panginoon, na isang masamang tagapayo.",
 		"12": "Ganito ang sabi ng Panginoon: Bagaman sila'y nangasa lubos na kalakasan, at totoong marami, gayon ma'y sila'y nangalalagas, at siya'y daraan. Bagaman pinighati kita, hindi na kita pipighatiin pa.",
 		"13": "At ngayo'y aking babaliin ang kaniyang pamatok na nasa iyo, at aking sisirain ang iyong mga panali.",

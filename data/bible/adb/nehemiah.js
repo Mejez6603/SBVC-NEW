@@ -1,6 +1,6 @@
 (window.SBVC_BIBLE=window.SBVC_BIBLE||{})["adb/nehemiah"]={
 	"1": {
-		"1": "Ang mga salita ni Nehemias na anak ni Hachalias.Nangyari nga sa buwan ng Chislu, sa ikadalawang pung taon, samantalang ako'y nasa bahay-hari sa Susan.",
+		"1": "Ang mga salita ni Nehemias na anak ni Hachalias. Nangyari nga sa buwan ng Chislu, sa ikadalawang pung taon, samantalang ako'y nasa bahay-hari sa Susan.",
 		"2": "Na si Hanani, na isa sa aking mga kapatid, ay dumating, siya at ilang mga lalake na mula sa Juda; at tinanong ko sila ng tungkol sa mga Judio na nakatanan, na nangaiwan sa pagkabihag, at tungkol sa Jerusalem.",
 		"3": "At sinabi nila sa akin, Ang nalabi na naiwan sa pagkabihag doon sa lalawigan, ay nasa malaking kapighatian at kahihiyan: ang kuta naman ng Jerusalem ay sira, at ang mga pintuang-bayan ay nasunog sa apoy.",
 		"4": "At nangyari, nang marinig ko ang mga salitang ito, na ako'y naupo at umiyak, at nanangis na ilang araw; at ako'y nagayuno at dumalangin sa harap ng Dios ng langit.",
@@ -118,7 +118,7 @@
 		"1": "Nangyari nga, nang mabalitaan ni Sanballat, at ni Tobias, at ni Gesem na taga Arabia, at ng nalabi sa aming mga kaaway, na aking naitayo ang kuta, at wala nang sira na naiiwan doon; (bagaman hindi ko pa nailalagay ang mga pinto sa mga pintuang-bayan:)",
 		"2": "Na si Sanballat at si Gesem ay nangagsugo sa akin, na nangagsasabi, Ikaw ay parito, magpipisan tayo sa isa sa mga nayon sa kapatagan ng Ono. Nguni't inisip nilang ako'y gawan ng masama.",
 		"3": "At ako'y nagsugo ng mga sugo sa kanila, na nagsasabi, Ako'y gumagawa ng dakilang gawain, na anopa't hindi ako makababa: bakit ititigil ang gawain, samantalang aking iniiwan, at binababa kayo?",
-		"4": "At sila'y nangagsugong makapat sa akin, na may ganitong paraan: at sinagot ko sila ng gayon ding paraan.",
+		"4": "At sila'y nangagsugong makaapat sa akin, na may ganitong paraan: at sinagot ko sila ng gayon ding paraan.",
 		"5": "Nang magkagayo'y sinugo sa akin ni Sanballat ang kaniyang lingkod na gayon sa ikalimang beses na may bukas na sulat sa kaniyang kamay;",
 		"6": "Na kinasusulatan: Nabalitaan sa gitna ng mga bansa, at sinasabi ni Gasmu, na ikaw at ang mga Judio ay nagaakalang manghimagsik; na siyang kadahilanan ng iyong pagtatayo ng kuta: at ikaw ay magiging kanilang hari, ayon sa mga salitang ito.",
 		"7": "At ikaw naman ay naghalal ng mga propeta upang magsipangaral tungkol sa iyo sa Jerusalem, na nangagsasabi, May isang hari sa Juda: at ngayo'y mababalitaan ng hari ayon sa mga salitang ito. Kaya't parito ka ngayon at magsanggunian tayong magkasama.",
@@ -208,7 +208,7 @@
 		"70": "At ang iba sa mga pangulo ng mga sangbahayan ng mga magulang ay nangagbigay sa gawain. Ang tagapamahala ay nagbigay sa ingatang-yaman ng isang libong darikong ginto, limang pung mangkok, limang daan at tatlong pung kasuutan ng saserdote.",
 		"71": "At ang iba sa mga pangulo ng mga sangbahayan ng mga magulang ay nangagbigay sa ingatang-yaman ng gawain ng dalawang pung libong darikong ginto, at dalawang libo't dalawang daang librang pilak.",
 		"72": "At ang ibinigay ng nalabi sa bayan, ay dalawang pung libong darikong ginto, at dalawang libong librang pilak, at anim na pu't pitong kasuutan ng saserdote.",
-		"73": "Sa gayo'y ang mga saserdote, at ang mga Levita, at ang mga tagatanod-pinto, at ang mga mangaawit, at ang iba sa bayan, at ang mga Nethineo, at ang buong Israel, ay nagsitahan sa kanilang mga bayan.At nang dumating ang ikapitong buwan, ang mga anak ni Israel ay nangasa kanilang mga bayan."
+		"73": "Sa gayo'y ang mga saserdote, at ang mga Levita, at ang mga tagatanod-pinto, at ang mga mangaawit, at ang iba sa bayan, at ang mga Nethineo, at ang buong Israel, ay nagsitahan sa kanilang mga bayan. At nang dumating ang ikapitong buwan, ang mga anak ni Israel ay nangasa kanilang mga bayan."
 	},
 	"8": {
 		"1": "At ang buong bayan ay nagpipisang sama-sama na parang isang tao sa luwal na dako na nasa harap ng pintuang-bayan ng Tubig; at sila'y nangagsalita kay Ezra na kalihim na dalhin ang aklat ng kautusan ni Moises, na iniutos ng Panginoon sa Israel.",
@@ -317,7 +317,7 @@
 		"3": "Ang mga ito nga ang mga pangulo ng lalawigan na nagsitahan sa Jerusalem: nguni't sa mga bayan ng Juda ay tumahan bawa't isa sa kaniyang pag-aari sa kanilang mga bayan, sa makatuwid baga'y ang Israel, ang mga saserdote, at ang mga Levita, at ang mga Nethineo, at ang mga anak ng mga lingkod ni Salomon.",
 		"4": "At sa Jerusalem ay nagsitahan ang iba sa mga anak ni Juda, at sa mga anak ni Benjamin. Sa mga anak ni Juda: si Athaias na anak ni Uzzias, na anak ni Zacarias, na anak ni Amarias, na anak ni Sephatias, na anak ni Mahalaleel, sa mga anak ni Phares;",
 		"5": "At si Maaseias na anak ni Baruch, na anak ni Chol-hoze, na anak ni Hazaias, na anak ni Adaias, na anak ni Joiarib, na anak ni Zacarias, na anak ng Silonita.",
-		"6": "Lahat na anak ni Phares na nagsitahan sa Jerusalem ay apat na raan at anim na pu't walong maval na lalake.",
+		"6": "Lahat na anak ni Phares na nagsitahan sa Jerusalem ay apat na raan at anim na pu't walong matapang na lalake.",
 		"7": "At ang mga ito ang mga anak ni Benjamin: si Sallu na anak ni Mesullam, na anak ni Joed, na anak ni Pedaias, na anak ni Colaias, na anak ni Maaseias, na anak ni Ithiel, na anak ni Jesaias.",
 		"8": "At sumusunod sa kaniya si Gabbai, si Sallai, siyam na raan at dalawang pu't walo.",
 		"9": "At si Joel na anak ni Zichri ay tagapamahala nila: at si Juda na anak ni Senua ay pangalawa sa bayan.",
@@ -413,7 +413,7 @@
 		"12": "Nang magkagayo'y dinala ng buong Juda ang ikasangpung bahagi ng trigo at ng alak at ng langis sa mga ingatang-yaman.",
 		"13": "At aking ginawang mga tagaingat-yaman sa mga ingatang-yaman, si Selemias na saserdote, at si Sadoc na kalihim, at sa mga Levita, si Pedaias: at kasunod nila ay si Hanan na anak ni Zaccur, na anak ni Mathanias: sapagka't sila'y nangabilang na tapat, at ang kanilang katungkulan ay magbahagi sa kanilang mga kapatid.",
 		"14": "Alalahanin mo ako, Oh Dios ko, tungkol dito, at huwag mong pawiin ang aking mga mabuting gawa na aking ginawa para sa bahay ng aking Dios, at sa mga katungkulan niyaon.",
-		"15": "Nang mga araw na yaon ay nakakita ako sa Juda ng mga nagsisiyapak sa mga pisaan ng ubas sa sabbath, at nangagdadala ng mga bigkis, at nangagpapasan sa mga asno; gayon din ng alak, ng mga ubas, at ng mgaigos, at ng lahat na sarisaring pasan, na kanilang ipinapasok sa Jerusalem sa araw ng sabbath: at ako'y nagpatotoo laban sa kanila sa araw na kanilang ipinagbili ang mga pagkain.",
+		"15": "Nang mga araw na yaon ay nakakita ako sa Juda ng mga nagsisiyapak sa mga pisaan ng ubas sa sabbath, at nangagdadala ng mga bigkis, at nangagpapasan sa mga asno; gayon din ng alak, ng mga ubas, at ng mga higos, at ng lahat na sarisaring pasan, na kanilang ipinapasok sa Jerusalem sa araw ng sabbath: at ako'y nagpatotoo laban sa kanila sa araw na kanilang ipinagbili ang mga pagkain.",
 		"16": "Doo'y nananahan din naman ang mga taga Tiro, na nangagdadala ng isda, at ng lahat na sarisaring kalakal, at ipinagbibili sa sabbath sa mga anak ni Juda, at sa Jerusalem.",
 		"17": "Nang magkagayo'y nakipagtalo ako sa mga mahal na tao sa Juda, at sinabi ko sa kanila, Anong masamang bagay itong inyong ginagawa, at inyong nilalapastangan ang araw ng sabbath?",
 		"18": "Hindi ba nagsigawa ng ganito ang inyong mga magulang, at hindi ba dinala ng ating Dios ang buong kasamaang ito sa atin, at sa bayang ito? gayon ma'y nangagdadala pa kayo ng lalong pagiinit sa Israel sa pamamagitan ng paglapastangan sa sabbath.",
