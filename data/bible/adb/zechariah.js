@@ -152,7 +152,7 @@
 		"17": "Sapagka't pagka buti niya, at pagka ganda niya! ang trigo ay magpapasigla sa mga binata, at ang bagong alak sa mga dalaga."
 	},
 	"10": {
-		"1": "Magsihingi kayo sa Panginoon ng ulan sa kapanahunan ng huling ulan, sa makatuwid baga'y sa Panginoon, na gumagawa ng mga kidlat; at siya'y magbibigay sa kanila ng ua't ulan, sa bawa't isa'y damo sa parang.",
+		"1": "Magsihingi kayo sa Panginoon ng ulan sa kapanahunan ng huling ulan, sa makatuwid baga'y sa Panginoon, na gumagawa ng mga kidlat; at siya'y magbibigay sa kanila ng ulan, sa bawa't isa'y damo sa parang.",
 		"2": "Sapagka't ang mga teraf ay nagsalita ng walang kabuluhan, at ang mga manghuhula ay nangakakita ng kasinungalingan; at sila'y nangagsaysay ng mga sinungaling na panaginip, sila'y nagsisialiw ng walang kabuluhan: kaya't sila'y nagsiyaong parang mga tupa, sila'y napighati, sapagka't walang pastor.",
 		"3": "Ang aking galit ay nagalab laban sa mga pastor, at aking pinarusahan ang mga kambing na lalake; sapagka't dinalaw ng Panginoon ng mga hukbo ang kaniyang kawan na sangbahayan ni Juda, at ginawa niya sila na parang kaniyang mabuting kabayo sa pagbabaka.",
 		"4": "Sa kaniya lalabas ang batong panulok, sa kaniya ang tulos, sa kaniya ang busog na pangbaka, sa kaniya ang bawa't mamimighati na magkakasama.",

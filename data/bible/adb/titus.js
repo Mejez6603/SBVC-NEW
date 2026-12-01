@@ -22,7 +22,7 @@
 		"2": "Na ang matatandang lalake ay maging mapagpigil, mahusay, mahinahon ang pagiisip, magagaling sa pananampalataya, sa pagibig, sa pagtitiis:",
 		"3": "Na gayon din naman ang matatandang babae ay maging magalang sa kanilang pagkilos, hindi mga palabintangin, hindi mga alipin ng maraming alak, mga guro ng mabubuting bagay;",
 		"4": "Upang kanilang maturuan ang mga babaing may kabataan na magsiibig sa kanikaniyang asawa, na magsiibig sa kanilang mga anak,",
-		"5": "Na maging mahinahon ang pagiisip, malinis, mga nagbabantay sa bahay, mabait, na pasakop sa kanikaniyang asawa, upang huwag mapaslang ang salita ng Dios:",
+		"5": "Na maging mahinahon ang pagiisip, malinis, mga nagbabantay sa bahay, mabait, na pasakop sa kanikaniyang asawa, upang huwag lapastanganin ang salita ng Dios:",
 		"6": "Iaral mo rin naman sa mga may kabataan na sila'y maging mahinahon ang pagiisip:",
 		"7": "Sa lahat ng mga bagay ay magpakilala kang ikaw ay isang uliran ng mabubuting gawa; na sa iyong aral ay ipakilala mo ang walang kamalian, kahusayan,",
 		"8": "Pangungusap na magaling, na hindi mahahatulan; upang ang nasa kasalungat na panig ay mahiya, nang walang anomang masamang masabi tungkol sa atin.",

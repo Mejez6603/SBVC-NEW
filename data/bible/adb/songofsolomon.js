@@ -39,7 +39,7 @@
 	},
 	"3": {
 		"1": "Sa gabi sa aking higaan ay hinahanap ko siya na sinisinta ng aking kaluluwa: hinahanap ko siya, nguni't hindi ko siya masumpungan.",
-		"2": "Sinabi ko, Ako'y babangon ngayon, at papasadoolan sa bayan, sa mga lansangan at sa mga maluwang na daan, hahanapin ko yaong sinisinta ng aking kaluluwa: hinanap ko siya, nguni't hindi ko siya nasumpungan.",
+		"2": "Sinabi ko, Ako'y babangon ngayon, at liligid sa bayan, sa mga lansangan at sa mga maluwang na daan, hahanapin ko yaong sinisinta ng aking kaluluwa: hinanap ko siya, nguni't hindi ko siya nasumpungan.",
 		"3": "Nasumpungan ako ng mga bantay na nagsisilibot sa bayan: na sinasabi ko, Nakita baga ninyo yaong sinisinta ng aking kaluluwa?",
 		"4": "Kaunti lamang na nahiwalay ako sa kanila, ng aking masumpungan yaong sinisinta ng aking kaluluwa: pinigilan ko siya, at hindi ko siya binitiwan, hanggang sa aking nadala siya sa bahay ng aking ina, at sa silid niya na naglihi sa akin.",
 		"5": "Pinagbibilinan ko kayo, Oh mga anak na babae ng Jerusalem, alangalang sa mga usang lalake at babae sa parang, na huwag ninyong pukawin, o gisingin man ang aking sinta, hanggang sa ibigin niya.",
@@ -60,16 +60,16 @@
 		"7": "Ikaw ay totoong maganda, sinta ko; at walang kapintasan sa iyo.",
 		"8": "Sumama ka sa akin mula sa Libano, sinta ko, sumama ka sa akin mula sa Libano: tumanaw ka mula sa taluktok ng Amana, mula sa taluktok ng Senir at ng Hermon, mula sa mga yungib ng mga leon, mula sa mga bundok ng mga leopardo.",
 		"9": "Binihag mo ang aking puso, kapatid ko, sinta ko, binihag mo ang aking puso ng isang sulyap ng iyong mga mata, ng isang kuwintas ng iyong leeg.",
-		"10": "Pagkaganda ng iyong pagsinta, kapatid ko, sinta ko! pagkaigi ng iyong pagsinta kay sa alak! at ng amoy ng iyong mga langis kay sa lahat na sarisaring začin!",
+		"10": "Pagkaganda ng iyong pagsinta, kapatid ko, sinta ko! pagkaigi ng iyong pagsinta kay sa alak! at ng amoy ng iyong mga langis kay sa lahat na sarisaring pabango!",
 		"11": "Ang iyong mga labi, Oh sinta ko, ay tumutulo na gaya ng pulot-pukyutan: pulot at gatas ay nasa ilalim ng iyong dila; at ang amoy ng iyong mga damit ay gaya ng amoy ng Libano.",
 		"12": "Isang halamanang nababakuran ang kapatid ko, na aking sinta; isang bukal na nasasarhan, isang batis na natatatakan.",
 		"13": "Ang iyong mga pananim ay halamanan ng mga granada, na may mahalagang mga bunga; alhena at nardo,",
-		"14": "Nardo at azafran, kalamo at kanela, na may lahat na punong kahoy na kamangyan; mira at mga eloe, na may lahat na pinakamainam na začin.",
-		"15": "Ikaw ay isang bukal ng mga halamanan, isang balon ng mga buhay na tubig, at mga agus na mula sa Libano.",
-		"16": "Gumising ka, Oh hanging hilagaan; at pumarito ka, ikaw na timugan; humihip ka sa aking halamanan, upang ang mga začin niyaon ay humalimuyak. Dumating nawa ang aking sinta sa kaniyang halamanan, at kumain ng kaniyang mga mahalagang bunga."
+		"14": "Nardo at azafran, kalamo at kanela, na may lahat na punong kahoy na kamangyan; mira at mga eloe, na may lahat na pinakamainam na especia.",
+		"15": "Ikaw ay isang bukal ng mga halamanan, isang balon ng mga buhay na tubig, at mga balong na tubig na mula sa Libano.",
+		"16": "Gumising ka, Oh hanging hilagaan; at pumarito ka, ikaw na timugan; humihip ka sa aking halamanan, upang ang mga bango niyaon ay humalimuyak. Dumating nawa ang aking sinta sa kaniyang halamanan, at kumain ng kaniyang mga mahalagang bunga."
 	},
 	"5": {
-		"1": "Ako'y pumaroon sa aking halamanan, kapatid ko, sinta ko: aking pinipitas ang aking mira kalakip ng aking začin; aking kinain ang aking pulot-pukyutan pati ng aking pulot; aking ininom ang aking alak pati ng aking gatas. Magsikain kayo, Oh mga kaibigan; magsiinom kayo, oo, magsiinom kayo ng sagana, Oh sinisinta.",
+		"1": "Ako'y pumaroon sa aking halamanan, kapatid ko, sinta ko: aking pinipitas ang aking mira kalakip ng aking especia; aking kinain ang aking pulot-pukyutan pati ng aking pulot; aking ininom ang aking alak pati ng aking gatas. Magsikain kayo, Oh mga kaibigan; magsiinom kayo, oo, magsiinom kayo ng sagana, Oh sinisinta.",
 		"2": "Ako'y natutulog, nguni't ang aking puso ay gising: ang tinig ng aking sinta na tumutuktok, na nagsasabi, pagbuksan mo ako, kapatid ko, sinta ko, kalapati ko, walang malay ko: sapagka't ang ulo ko'y basing-basa ng hamog, ang mga kulot ng aking buhok ay ng mga patak ng gabi.",
 		"3": "Aking hinubad ang aking damit; paanong aking isusuot? aking hinugasan ang aking mga paa; paanong aking dudumhan?",
 		"4": "Inilabas ng aking sinta ang kaniyang kamay sa butas ng pinto, at ang aking puso ay nabagabag sa kaniya.",
@@ -81,14 +81,14 @@
 		"10": "Ang sinta ko'y maputi at mapulapula, pinakamainam sa sangpung libo.",
 		"11": "Ang kaniyang ulo ay gaya ng pinakamainam na ginto, ang kaniyang mga kulot ng buhok ay malago, at maitim na gaya ng uwak.",
 		"12": "Ang kaniyang mga mata ay gaya ng mga kalapati sa siping ng mga batis ng tubig, na hinugasan ng gatas, at napalalagay na mabuti.",
-		"13": "Ang kaniyang mga pisngi ay gaya ng isang pitak ng mga začin, gaya ng mga bunton ng mga mainam na gulayin: ang kaniyang mga labi ay gaya ng mga lila, na tumutulo ng malabnaw na mira.",
+		"13": "Ang kaniyang mga pisngi ay gaya ng isang pitak ng mga especia, gaya ng mga bunton ng mga mainam na gulayin: ang kaniyang mga labi ay gaya ng mga lila, na tumutulo ng malabnaw na mira.",
 		"14": "Ang kaniyang mga kamay ay gaya ng mga singsing na ginto na may lakip na berilo: ang kaniyang katawan ay gaya ng yaring garing na binalutan ng mga zafiro.",
 		"15": "Ang kaniyang mga hita ay gaya ng mga haliging marmol, na napapatong sa mga tungtungan na dalisay na ginto: ang kaniyang anyo ay gaya ng Libano, na mainam na gaya ng mga sedro.",
 		"16": "Ang kaniyang bibig ay pinakamatamis: oo, siya'y totoong kahalihalina. Ito ang aking sinta, at ito ang aking kaibigan, Oh mga anak na babae ng Jerusalem."
 	},
 	"6": {
 		"1": "Saan naparoon ang iyong sinta, Oh ikaw na pinakamaganda sa mga babae? Saan lumiko ang iyong sinta, upang aming hanaping kasama mo?",
-		"2": "Ang sinta ko'y bumaba sa kaniyang halamanan, sa mga pitak ng mga začin, upang magpastol sa mga halamanan, at upang mamitas ng mga lila.",
+		"2": "Ang sinta ko'y bumaba sa kaniyang halamanan, sa mga pitak ng mga especia, upang magpastol sa mga halamanan, at upang mamitas ng mga lila.",
 		"3": "Ako'y sa aking sinta, at ang aking sinta ay akin: Siya'y nagpapakain ng kaniyang kawan sa gitna ng mga lila.",
 		"4": "Ikaw ay maganda, Oh sinta ko, na gaya ng Tirsa, kahalihalina na gaya ng Jerusalem, kakilakilabot na gaya ng hukbong may mga watawat.",
 		"5": "Ilingon mo sa akin ang iyong mga mata, sapagka't dinaig nila ako. Ang iyong buhok ay gaya ng kawan ng mga kambing, na nagpapahingalay sa mga gilid ng Galaad.",
@@ -130,6 +130,6 @@
 		"11": "Si Salomon ay may isang ubasan sa Baal-hamon; kaniyang ipinagkatiwala ang ubasan sa mga katiwala; na bawa't isa'y magdadala dahil sa bunga niyaon ng isang libong putol na pilak.",
 		"12": "Ang aking ubasan, na akin, ay nasa harap ko: ikaw, Oh Salomon, ay magkakaroon ng isang libo, at ang mga nagiingat ng bunga niyaon ay dalawang daan.",
 		"13": "Ikaw na nananahan sa mga halamanan, na pinakikinggan ng mga kasama ang iyong tinig: iparinig mo sa akin.",
-		"14": "Magmadali ka, sinta ko, at ikaw ay maging gaya ng isang usa o ng isang batang usa sa mga bundok ng mga začin."
+		"14": "Magmadali ka, sinta ko, at ikaw ay maging gaya ng isang usa o ng isang batang usa sa mga bundok ng mga especia."
 	}
 };
