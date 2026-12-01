@@ -68,7 +68,7 @@
 		"1": "Ano nga ang kalamangan ng Judio? o ano ang pakikinabangin sa pagtutuli?",
 		"2": "Malaki sa lahat ng paraan: sapagka't sa kanila ipinagkatiwala ang mga aral ng Dios.",
 		"3": "Ano nga kung ang ilan ay hindi nangagsisampalataya? makawawalang kabuluhan baga sa pagtatapat ng Dios ang di nila pagsampalataya?",
-		"4": "Huwag nawang mangyari: oo, paanhing ang Dios ay tapat, datapuwa't ang bawa't tao'y sinungaling; ayon sa nasusulat, Upang ikaw ay ariing ganap sa iyong mga salita, at magtagumpay ka pagka ikaw ay nahatulan.",
+		"4": "Huwag nawang mangyari: oo, bagkus pa nga ang Dios ay tapat, datapuwa't ang bawa't tao'y sinungaling; ayon sa nasusulat, Upang ikaw ay ariing ganap sa iyong mga salita, at magtagumpay ka pagka ikaw ay nahatulan.",
 		"5": "Datapuwa't kung ang ating kalikuan ay nagbibigay kabantugan sa katuwiran ng Dios, ano ang ating sasabihin? Liko baga ang Dios na nagpaparusa? (nagsasalita akong ayon sa pagkatao).",
 		"6": "Huwag nawang mangyari: sapagka't kung gayon, paanong hahatulan ng Dios ang sanglibutan?",
 		"7": "Datapuwa't kung ang katotohanan ng Dios ay sumagana sa aking kasinungalingan sa ikaluluwalhati niya, bakit pa naman ako'y hinahatulan pa na tulad sa isang makasalanan?",
@@ -294,7 +294,7 @@
 		"16": "Datapuwa't hindi silang lahat ay nakinig ng masasayang balita. Sapagka't sinasabi ni Isaias, Panginoon, sino ang naniwala sa aming balita?",
 		"17": "Kaya nga ang paniniwala'y nanggagaling sa pakikinig, at ang pakikinig ay sa pamamagitan ng salita ni Cristo.",
 		"18": "Datapuwa't sinasabi ko, Hindi baga nila napakinggan? Oo, tunay, Ang tinig nila ay kumalat sa buong lupa, At ang kanilang mga salita'y hanggang sa mga wakas ng sanglibutan.",
-		"19": "Datapuwa't sinasabi ko, Hindi baga nalalaman ng Israel? Una-una'y sinasabi ni Moises, Ipamumungkahi ko kayo sa paninibugho sa hindi bansa, Sa pamamagitan ng isang bansang hangal ay isusulak ko kayo sa galit.",
+		"19": "Datapuwa't sinasabi ko, Hindi baga nalalaman ng Israel? Una-una'y sinasabi ni Moises, Ipamumungkahi ko kayo sa paninibugho sa hindi bansa, Sa pamamagitan ng isang bansang hangal ay gagalitin ko kayo.",
 		"20": "At si Isaias ay nagpapakapangahas, at nagsasabi, Ako'y nasumpungan nilang mga hindi nagsisihanap sa akin; Nahayag ako sa kanilang mga hindi nagsisipagtanong tungkol sa akin.",
 		"21": "Datapuwa't tungkol sa Israel ay sinasabi niya, Sa buong araw ay iniuunat ko ang aking mga kamay sa isang bayang suwail at matutol."
 	},
