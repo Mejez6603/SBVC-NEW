@@ -261,9 +261,10 @@ text. Parts keep their style on the projector and after a refresh. A new design 
 
 2026-11-30  08:13  ADD  GitHub project files: issue forms (bug, Bible or hymn text correction, idea) and a pull request checklist (.github/), SUPPORT.md, THIRD_PARTY_NOTICES.md (libraries, fonts, Bible translations, hymns, services; NOTE: permission for TCB2015 and the hymns is NOT confirmed). README: links to the wiki, help and notices, Firebase added, outdated lines about online use corrected. SECURITY.md: direct private report link and the About form as the other way. CONTRIBUTING.md: links to the forms and notices
 
-2026-12-01 12:48AM Update and adding missing verses in Deuteronomy.js 
-2026-12-01 1:35AM Update and adding missing verses in TCB Esther.js
-
+2026-12-01 12:48AM Update and adding missing verses in Deuteronomy.js (Ronigan)
+2026-12-01 1:35AM Update and adding missing verses in TCB Esther.js (Ronigan)
+2026-12-01 5:00PM to 6:24PM Checking the missing verses on KJV Joshua, judges,1samuel,2samuel,1kings,2kings,1Chronicles,2Chornicles,Ezra and Nehemiah (Ronigan)
+1:18AM Checking missing verses on KJV Esther, Job, Pslams, Proverbs, Ecclesiastes, Song of Solomon (Ronigan)
 
 HOW TO ADD A NEW ENTRY
 ----------------------
