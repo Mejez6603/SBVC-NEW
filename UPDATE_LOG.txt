@@ -265,7 +265,7 @@ text. Parts keep their style on the projector and after a refresh. A new design 
 2026-12-01 1:35AM Update and adding missing verses in TCB Esther.js (Ronigan)
 2026-12-01 5:00PM to 6:24PM Checking the missing verses on KJV Joshua, judges,1samuel,2samuel,1kings,2kings,1Chronicles,2Chornicles,Ezra and Nehemiah (Ronigan)
 1:18AM Checking missing verses on KJV Esther, Job, Pslams, Proverbs, Ecclesiastes, Song of Solomon (Ronigan)
-2026-12-05 Checking missing Verses on KJV Isaiah, Jeremiah, Lamentation, Ezekiel (Ronigan)
+2026-12-05 3:41PM Checking missing Verses on KJV Isaiah, Jeremiah, Lamentation, Ezekiel (Ronigan)
 
 2026-12-03 19:17 TCB updated psalms.js missing chapters (Clod)
 
