@@ -1,5 +1,5 @@
-(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"] = {
-    "1": {
+(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"]={
+"1": {
         "1": "Paano ito nangyari sa lungsod na dating siksikan sa tao, ngayoʼy nag-iisa na lang. Ang dating tanyag sa lahat ng bansa ay tulad na ng isang biyuda. Ang dating reyna ng mga lalawigan ay isa na ngayong alipin.",
         "2": "Gabi-gabi siyang umiiyak, at halos mabasa na ng luha ang kanyang pisngi. Wala man lang isa sa mga minamahal niya ang umaliw sa kanya. Ipinagkanulo siya ng lahat ng kaibigan niya, at itinuring na kaaway.",
         "3": "Ipinatapon ang mga taga-Juda at doon silaʼy inalipin at labis na pinahirapan. Naninirahan sila sa piling ng ibang mga bansa, at wala man lang kapahingahan. Inabutan sila ng mga humahabol sa kanila sa lugar na wala silang matakasan.",
@@ -97,7 +97,7 @@
         "47": "Dinanas namin ang takot at hukay, ang pagkawasak at pagkasira.",
         "48": "Ang aking mga mataʼy umaagos ng mga ilog ng luha dahil sa pagkawasak ng aking mga kababayan.",
         "49": "Ang aking mga mataʼy dumadaloy nang walang tigil, walang pahinga,",
-        "50": "hanggang sa tumingin ang PANGINOON mula sa langit at makita.",
+        "50": "Hanggang sa tumingin ang PANGINOON mula sa langit at makita.",
         "51": "Ang aking mga mataʼy nagpapahirap sa aking kaluluwa dahil sa sinapit ng lahat ng babae sa aking lungsod.",
         "52": "Pinuntirya ako ng aking mga kaaway na parang ibon, nang walang dahilan.",
         "53": "Pinatahimik nila ako sa hukay at nagbato sa akin.",
@@ -113,7 +113,7 @@
         "63": "Masdan mo ang kanilang pag-upo at pagtayo; ako ang kanilang kanta.",
         "64": "Bigyan mo sila ng ganti, O PANGINOON, ayon sa gawa ng kanilang mga kamay.",
         "65": "Bigyan mo sila ng matigas na puso; ang iyong sumpa ay sumakanila.",
-        "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON.”
+        "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON.”"
     },
     "4": {
         "1": "Paano nangitim ang ginto! Paano nagbago ang pinakamainam na ginto! Ang mga banal na bato ay ikinalat sa bawat kanto ng lansangan.",
