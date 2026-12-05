@@ -1,5 +1,5 @@
-(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"] = {
-  "1": {
+(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"] = 
+{"1": {
         "1": "Paano ito nangyari sa lungsod na dating siksikan sa tao, ngayoʼy nag-iisa na lang. Ang dating tanyag sa lahat ng bansa ay tulad na ng isang biyuda. Ang dating reyna ng mga lalawigan ay isa na ngayong alipin.",
         "2": "Gabi-gabi siyang umiiyak, at halos mabasa na ng luha ang kanyang pisngi. Wala man lang isa sa mga minamahal niya ang umaliw sa kanya. Ipinagkanulo siya ng lahat ng kaibigan niya, at itinuring na kaaway.",
         "3": "Ipinatapon ang mga taga-Juda at doon silaʼy inalipin at labis na pinahirapan. Naninirahan sila sa piling ng ibang mga bansa, at wala man lang kapahingahan. Inabutan sila ng mga humahabol sa kanila sa lugar na wala silang matakasan.",
@@ -45,7 +45,7 @@
         "19": "Bumangon ka sa gabi at manangis. Ipagkatiwala mo sa Panginoon ang bigat ng iyong puso. Itaas mo ang iyong mga kamay sa kanya at manalangin para sa buhay ng iyong mga anak na namamatay sa gutom sa bawat lansangan.",
         "20": "Sabi mo, “O PANGINOON, tingnan nʼyo po kung sino ang ginawan nʼyo nito. Kailangan bang kainin ng mga ina ang kanilang sariling mga anak, ang mga batang kanilang inalagaan? Kailangan bang patayin ang mga pari at propeta sa inyong templo?",
         "21": "Ang mga kabataan at matatanda ay nakahandusay sa mga lansangan. Ang aking mga dalaga at kabataang lalaki ay napatay sa digmaan. Sa araw ng inyong galit, pinatay nʼyo sila; pinatay nʼyo sila nang walang awa.",
-        "22": "Parang nag-imbita kayo ng mga tao para sa pista; ipinadala nʼyo ang mga kaaway para takutin ako sa lahat ng dako. Sa araw ng galit ng PANGINOON, walang nakaligtas o nakatakas. Ang mga batang inalagaan ko at pinalaki ay pinatay ng aking mga kaaway.”
+        "22": "Parang nag-imbita kayo ng mga tao para sa pista; ipinadala nʼyo ang mga kaaway para takutin ako sa lahat ng dako. Sa araw ng galit ng PANGINOON, walang nakaligtas o nakatakas. Ang mga batang inalagaan ko at pinalaki ay pinatay ng aking mga kaaway."
     },
     "3": {
         "1": "Ako ang taong nakaranas ng paghihirap dahil sa parusa ng Dios.",
