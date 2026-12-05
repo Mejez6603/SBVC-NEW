@@ -135,7 +135,7 @@
         "17": "Ang aming mga mata ay pagod na sa paghahanap ng tulong na walang kabuluhan. Sa aming pagbabantay, nagbantay kami para sa isang bansa na hindi makapagliligtas.",
         "18": "Binabantayan nila ang aming mga hakbang kaya hindi kami makalakad sa aming mga lansangan. Malapit na ang aming wakas, tapos na ang aming mga araw; sapagkat dumating na ang aming wakas.",
         "19": "Ang aming mga mang-uusig ay mas mabilis kaysa sa mga agila sa langit. Hinabol nila kami sa mga bundok; inabangan nila kami sa disyerto.",
-        "20": "Ang pinahiran ng PANGINOON, ang hininga ng aming mga butas ng ilong, ay nahuli sa kanilang mga bitag, na tungkol sa kanya ay sinabi namin, “Sa ilalim ng kanyang lilim kami ay mabubuhay sa gitna ng mga bansa.”",
+        "20": "Ang pinahiran ng PANGINOON, ang hininga ng aming mga butas ng ilong, ay nahuli sa kanilang mga bitag, na tungkol sa kanya ay sinabi namin, “Sa ilalim ng kanyang lilim kami ay mabubuhay sa gitna ng mgabansa.”",
         "21": "Magalak at matuwa ka, O anak na babae ng Edom, na naninirahan sa lupain ng Uz. Ang saro ay daraan din sa iyo; ikaw ay malalasing at maghuhubad.",
         "22": "Tapos na ang iyong parusa, O anak na babae ng Zion; hindi ka na niya dadalhin pa sa pagkabihag. Parurusahan niya ang iyong kasamaan, O anak na babae ng Edom; ilalantad niya ang iyong mga kasalanan."
     },
@@ -163,4 +163,4 @@
         "21": "Ibalik mo kami sa iyo, O PANGINOON, at kami ay babalik. Ibalik mo ang aming mga araw tulad ng dati.",
         "22": "Maliban kung lubusan mo kaming itinakwil, at labis kang nagagalit sa amin."
     }
-}
+};
