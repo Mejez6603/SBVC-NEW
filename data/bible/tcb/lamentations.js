@@ -1,5 +1,5 @@
 (window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"] = {
-    "1": {
+  "1": {
         "1": "Paano ito nangyari sa lungsod na dating siksikan sa tao, ngayoʼy nag-iisa na lang. Ang dating tanyag sa lahat ng bansa ay tulad na ng isang biyuda. Ang dating reyna ng mga lalawigan ay isa na ngayong alipin.",
         "2": "Gabi-gabi siyang umiiyak, at halos mabasa na ng luha ang kanyang pisngi. Wala man lang isa sa mga minamahal niya ang umaliw sa kanya. Ipinagkanulo siya ng lahat ng kaibigan niya, at itinuring na kaaway.",
         "3": "Ipinatapon ang mga taga-Juda at doon silaʼy inalipin at labis na pinahirapan. Naninirahan sila sa piling ng ibang mga bansa, at wala man lang kapahingahan. Inabutan sila ng mga humahabol sa kanila sa lugar na wala silang matakasan.",
@@ -21,7 +21,7 @@
         "19": "Tinawag ko ang aking mga minamahal, ngunit ipinagkanulo nila ako. Namatay sa lungsod ang aking mga pari at mga pinuno habang naghahanap sila ng pagkain para mabuhay.",
         "20": "O PANGINOON, tingnan nʼyo po ako! Labis akong nababagabag. Ang puso koʼy gulong-gulo dahil sa aking paghihimagsik. Sa mga lansangan, pinapatay ng mga kaaway ang mga mamamayan ko. At sa loob ng mga bahay, kamatayan din ang sumasalubong.",
         "21": "Makinig kayo sa aking paghihinagpis. Walang sinumang umaliw sa akin. Tuwang-tuwa ang lahat ng aking kaaway dahil sa ginawa nʼyo sa akin. Nawaʼy paratingin nʼyo na ang araw na inyong itinakda, para maranasan din nila ang dinaranas ko.",
-        "22": "Hukuman nʼyo po sila ayon sa lahat ng kasamaan nila, at parusahan nʼyo sila gaya ng pagpaparusa nʼyo sa akin dahil sa lahat ng kasalanan ko. Labis akong naghihinagpis at nanghihina ang aking puso.”
+        "22": "Hukuman nʼyo po sila ayon sa lahat ng kasamaan nila, at parusahan nʼyo sila gaya ng pagpaparusa nʼyo sa akin dahil sa lahat ng kasalanan ko. Labis akong naghihinagpis at nanghihina ang aking puso."
     },
     "2": {
         "1": "Paano ito nangyari sa Zion na binalot ng ulap ng galit ng Panginoon. Itinapon niya mula sa langit ang karangalan ng Israel. Sa araw ng kanyang galit, kinalimutan niya pati ang kanyang tuntungan.",
@@ -113,7 +113,7 @@
         "63": "Masdan mo ang kanilang pag-upo at pagtayo; ako ang kanilang kanta.",
         "64": "Bigyan mo sila ng ganti, O PANGINOON, ayon sa gawa ng kanilang mga kamay.",
         "65": "Bigyan mo sila ng matigas na puso; ang iyong sumpa ay sumakanila.",
-        "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON.”
+        "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON."
     },
     "4": {
         "1": "Paano nangitim ang ginto! Paano nagbago ang pinakamainam na ginto! Ang mga banal na bato ay ikinalat sa bawat kanto ng lansangan.",
