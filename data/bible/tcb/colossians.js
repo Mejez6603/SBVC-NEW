@@ -1,4 +1,4 @@
-(window.SBVC_BIBLE=window.SBVC_BIBLE||{})["tcb/colossians"]={{
+(window.SBVC_BIBLE=window.SBVC_BIBLE||{})["tcb/colossians"]={
   "1": {
     "1": "Mula kay Pablo na apostol ni Cristo Jesus ayon sa kalooban ng Dios, at mula rin sa kapatid nating si Timoteo.",
     "2": "Para sa mga banal at mananampalatayang mga kapatid kay Cristo riyan sa Colosas. Sumainyo nawa ang biyaya at kapayapaang mula sa ating Dios Ama.",
