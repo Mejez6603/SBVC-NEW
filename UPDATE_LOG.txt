@@ -30,7 +30,7 @@ VERSION SUMMARY
   v0.6.2  2026-12-03  TCB Psalms: missing chapters added.
   v0.6.3  2026-12-05  KJV verse checks; TCB Lamentations fixed.
   v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
-  v0.6.5  2026-12-08  KJV verse checks, Matthew to 2 Corinthians.
+  v0.6.5  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix.
 
 
 v0.1.0  -  2026-11-24
@@ -268,6 +268,7 @@ v0.6.5  -  2026-12-08
   14:25  FIX      Both logs are used: UPDATE_LOG.txt keeps all entries again and the docs say to add every change to both files. Excel log: frozen rows fixed so the rows above can be scrolled to again (UPDATE_LOG.txt, UPDATE_LOG.xlsx, CONTRIBUTING.md, README.md, .github/pull_request_template.md)
   14:41  CHANGE   Excel log: the Files column is filled in for all 145 earlier entries, taken from the file names in each entry, the Git history (Bible text edits) and the page each feature belongs to. Check-only entries say "None (check only)" (UPDATE_LOG.xlsx, UPDATE_LOG.txt)
   15:10  CHANGE   Benjamin-Tan02's ADB1905 work added to both logs (10 entries). His report logs/adb logs PA1.txt has no dates, so the dates and times come from his Git commits. (UPDATE_LOG.txt, UPDATE_LOG.xlsx)
+  18:33  FIX      Bible chapter list: clicking a chapter no longer makes the list jump so the chosen chapter lands at the bottom edge (seen in Psalms past chapter 39). The list now stays where it was. (js/controller.js)
 
 
 HOW TO ADD A NEW ENTRY
