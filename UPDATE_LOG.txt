@@ -256,6 +256,7 @@ v0.6.5  -  2026-12-08
   14:09  CHANGE   The update log is now also in Excel (UPDATE_LOG.xlsx): one row per change, a Type list with colors, a Versions sheet that counts changes by itself, and a How to Add sheet (UPDATE_LOG.xlsx, CONTRIBUTING.md, README.md, .github/pull_request_template.md)
   14:18  CHANGE   Excel log made easier to read: new Overview sheet (purpose, current version, sheet links, version rules, type colors, rules), titles and descriptions on every sheet, column hints, each version's rows grouped by a blue line (UPDATE_LOG.xlsx)
   14:25  FIX      Both logs are used: UPDATE_LOG.txt keeps all entries again and the docs say to add every change to both files. Excel log: frozen rows fixed so the rows above can be scrolled to again (UPDATE_LOG.txt, UPDATE_LOG.xlsx, CONTRIBUTING.md, README.md, .github/pull_request_template.md)
+  14:41  CHANGE   Excel log: the Files column is filled in for all 145 earlier entries, taken from the file names in each entry, the Git history (Bible text edits) and the page each feature belongs to. Check-only entries say "None (check only)" (UPDATE_LOG.xlsx, UPDATE_LOG.txt)
 
 
 HOW TO ADD A NEW ENTRY
