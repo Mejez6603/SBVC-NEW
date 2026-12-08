@@ -1,276 +1,266 @@
-﻿SBVC STATIC - UPDATE LOG
-========================
-Every change to this folder is recorded here, newest at the BOTTOM.
-Format:  DATE | TIME | TYPE | DESCRIPTION
-Types:   NEW = something added, CHANGE = behavior changed, FIX = bug fixed, REMOVE = something removed
+﻿SBVC - UPDATE LOG AND VERSION HISTORY
+=====================================
+Current version: v0.6.5 (2026-12-08)
+
+Every change to SBVC is recorded here, oldest at the top and newest at the BOTTOM.
 (Times of the first entries are taken from the files' saved times, so they are approximate.)
 
-DATE        TIME   TYPE    DESCRIPTION
-----------  -----  ------  ---------------------------------------------------------------------------
-2026-11-24  05:50  NEW     Created this folder (SBVC_static) as a plain HTML / CSS / JavaScript copy of the
-                           Next.js SBVC project. The original project was NOT touched.
-2026-11-24  05:50  NEW     Bible data converted from JSON to JavaScript files: data/bible/{kjv,adb,tcb}/<book>.js
-                           (198 files, same text). Hymn data: data/hymns/hymns-english.js (308 hymns) and
-                           hymns-tagalog.js (79 hymns). Book names and chapter counts: data/books.js.
-2026-11-24  05:51  NEW     START.bat and tools/serve.ps1 - small local web server on port 8765
-                           (open http://localhost:8765/controller.html after starting it).
-2026-11-24  05:53  NEW     Controller page (controller.html + js/controller.js): book / chapter / verse lists,
-                           English (KJV) and Tagalog (ADB1905, TCB2015) columns, live preview with draggable
-                           title and text, show / clear / theme / reset-position / fullscreen buttons,
-                           customization panel (fonts, sizes, colors, alignment, padding), Bible search and notepad.
-2026-11-24  05:53  NEW     Presentation page (present.html + js/present.js): clean projector screen that updates
-                           by itself when the controller changes something.
-2026-11-24  05:54  NEW     Home page (index.html), About page (about.html), Preaching placeholder ("Soon") and
-                           Hymnals placeholder (hymnals.html). Shared style: css/style.css. Shared code: js/state.js, js/nav.js.
-2026-11-24  05:55  FIX     Search results: clicking a result now jumps to that verse (the original called a
-                           function that did not exist). The verse is outlined, not projected; click it to show it.
-2026-11-24  05:55  CHANGE  Theme button now switches the screen between black and white background immediately.
-2026-11-24  05:55  NEW     Notepad text is now remembered between sessions.
-2026-11-24  05:56  FIX     Opening a new chapter now starts at the top of the verse list.
-2026-11-24  06:09  CHANGE  Blank presentation screen now says "Show Bible Verse Controller"
-                           (was "Sabbath School and Bible Study").
-2026-11-24  06:09  CHANGE  Presentation screen: text can no longer be selected, copied, dragged or right-clicked
-                           by the audience. (Double-click and the F key still switch to fullscreen.)
-2026-11-24  06:12  CHANGE  A verse that is on the screen now STAYS when you click a different book or chapter.
-                           It only changes when a new verse is clicked, or when the Clear (X) button is pressed.
-2026-11-24  06:16  CHANGE  Text Alignment buttons in the controller now show icons (left, center, right, justify) instead of words.
-2026-11-24  06:22  NEW     Hymnals page (hymnals.html + js/hymnals.js): search 308 English and 79 Tagalog hymns, add up to 15 to a
-                           Preset (remembered), show the title or a single verse on the screen, background colors,
-                           own customization panel (separate from the Bible page), and a Video tab to drop in video or
-                           audio files, preview them, and play them with sound while the projector shows the picture.
-2026-11-24  06:22  NEW     Presentation window now switches to the hymnal styling when the Hymnals page is in use, and shows
-                           video (kept in step with the controller's player). Focus on a page re-selects its styling.
-2026-11-24  06:22  CHANGE  Preview and customization panel moved into shared files (js/preview.js, js/custompanel.js) so the
-                           Bible page and Hymnals page use the same code. Bible page behaves the same as before.
-2026-11-24  06:22  NEW     Added a Black choice to the hymnal background colors (the original had no way back to black).
-2026-11-24  06:22  CHANGE  Media list is not remembered after the page is reloaded (video files cannot be kept that way); add the files again.
-2026-11-24  06:25  CHANGE  Hymnals page: the right panel (preview, buttons, customization) now has the same size and layout as the
-                           Bible controller panel (350 px wide, same spacing and Customization title bar).
-2026-11-24  06:28  NEW     Hymnals background: a + button lets you add your own picture (up to 6, shrunk to screen size and
-                           remembered). Click a picture to use it on the projector, click a color to go back, and use
-                           the small x on a picture to remove it. Pictures apply to the Hymnals page only.
-2026-11-24  06:32  NEW     Bible controller: new Background category in the Customization panel - pick a background color or add
-                           your own picture with the + tile (same pictures as the Hymnals page; up to 6, remembered).
-2026-11-24  06:32  CHANGE  The chosen background now STAYS when you click a verse (before, every verse click reset it to black/white).
-                           The sun/moon button still switches to plain black or white and removes any picture.
-2026-11-24  06:32  CHANGE  Background colors and pictures are now shared by the Bible and Hymnals pages and always shown on the
-                           projector (shared code in js/background.js).
-2026-11-24  06:37  NEW     Bible controller: when you click a verse, the same verse in the OTHER translation scrolls into view
-                           and is marked with a soft blue bar, so you never have to scroll to find it. Works from
-                           English to Tagalog and the other way round, and when you switch ADB1905 / TCB2015.
-2026-11-24  06:37  FIX     Scrolling to a verse or book now moves only that list, never the whole page (the top menu could
-                           slide out of view before). App pages no longer scroll as a whole.
-2026-11-24  06:42  FIX     Hymnals > Video: the video now shows on the presentation window even when the pages are opened straight
-                           from the folder (file:///...). Before, the presentation window stayed blank because a browser
-                           will not let one window use a video link made by another. The controller now leaves the video
-                           file in the browser's storage (IndexedDB) and the presentation window reads it from there.
-                           The stored copy is deleted when you clear the screen, pick a hymn, or remove the video.
-2026-11-24  06:48  NEW     Your work is now kept when you refresh or close the tab:
-                           - Hymnals: the Media Library (video and audio files with thumbnails) is saved in browser storage
-                             and comes back after a refresh; removing a file removes the saved copy. Also remembered:
-                             search text, the open tab (Hymnal / Video), the selected hymn and the highlighted verse.
-                           - Bible controller: the Tagalog version (ADB1905 / TCB2015), the highlighted verse, the search
-                             box text and the open tab (Controls / Search).
-                           Already kept before: book and chapter, preset hymns, styling, background, pictures, notepad.
-2026-11-24  06:48  CHANGE  Replaces the earlier note that the media list is not remembered after a reload.
-
-2026-11-24  07:01  NEW FEATURE  Preaching page (PowerPoint-style): slide list with drag-to-reorder thumbnails, big main slide, + Text / + Verse boxes you can move, resize and type in, Duplicate/Delete slide, Format tab (font, size, color, bold/italic, alignment, line spacing, position, front/back, slide background colors + pictures, apply to all slides), and a Bible tab (quick reference like John 3:16-18, version/book/chapter/verses) to put verses straight on a slide or make a new slide with it. Present/Clear/Fullscreen buttons; the projector follows the slide you are on while LIVE. Saved on refresh.
-2026-11-24  07:01  CHANGE  present.html now shows Preaching slides (new js/slide.js); background picker can now save pictures for other pages (js/background.js).
-
-2026-11-24  07:07  CHANGE  Preaching: you now edit directly on the slide. One click on a box and you can type in it (verse text and reference too). A small bar floats above the selected box with font, size - / +, colors, bold, italic, alignment and delete. Drag the blue tab to move a box, the corner square to resize it. Click the empty area to deselect. The Format tab on the right is still there for exact position and slide background.
-
-2026-11-24  07:14  NEW FEATURE  Preaching slide list: Shift + click picks a range of slides, Ctrl + click adds or removes one (Ctrl+A picks all). Ctrl+C copies the picked slides (or the one you are on), Ctrl+V pastes them after it, Ctrl+X cuts, Ctrl+D duplicates, Delete removes them (asks first when more than one). The Duplicate and Delete buttons also work on all picked slides.
-
-2026-11-24  07:20  NEW FEATURE  Preaching design templates: new Design button (top of the slide) opens a gallery of 30 designs (Aa thumbnails with color dots, like PowerPoint). Click one to set the background (colors, gradients, stripes), heading font + color, body font + color and verse reference color. Choose to apply it to all slides, the picked slides, or this slide only. New slides and new boxes follow the last design chosen. Picking a plain background color or picture still works and replaces the design background.
-
-2026-11-24  07:24  NEW FEATURE  Preaching design COLORS: under the Design gallery there is now a Colors list (Office, Grayscale, Adjacency, Angles, Apex ... Grid - 21 color schemes with swatches). Pick one to recolor the chosen design (dark designs use the scheme's dark colors, light designs the light ones). Six color pickers (Background, Background 2, Heading, Body text, Accent, Accent 2) let you make your own colors, and a button goes back to the design's own colors. Works on all slides, picked slides or this slide only; new slides follow. Choosing a different design resets the colors to that design's own.
-
-2026-11-24  07:35  NEW FEATURE  Preaching shapes: new Shapes button (rectangle, rounded rectangle, oval, triangle, diamond, star, arrow, chevron, plus, heart, line). Move and resize like any box; the bar above the shape (and the Format tab) sets fill, outline color and thickness, opacity, front / back. Shapes on their automatic color follow the design's accent color.
-2026-11-24  07:35  NEW FEATURE  Preaching pictures: add with the Picture button, by dragging picture files onto the slide (drops where you let go), or by copying a picture and pressing Ctrl+V on the page. Pictures keep their shape when resized (hold Shift to stretch), have Fit to slide / Original shape / opacity / front / back, show on the projector, and are saved with the slides. Pictures no longer used are removed from storage automatically.
-
-2026-11-24  07:48  FIX  Preaching: the Tab key now works while typing in a text box (it adds an indent and keeps you in the box; Shift+Tab takes the indent back; also works in the Text field of the Format tab). Before, Tab jumped to the next button and ended the typing.
-2026-11-24  07:48  NEW FEATURE  Preaching: part of a text can now have its own style. Select some words in a box, then use the bar above it: size - / + (or type a number), font, color, bold, italic change ONLY the selected words. With nothing selected the change is for the whole box (and resets earlier part-changes of that kind). Pasting into a box now pastes plain 
-text. Parts keep their style on the projector and after a refresh. A new design recolors parts too (their sizes stay).
-2026-11-24 2:33 pm Ronigan clone Repo #s
-2026-11-24 8:26PM Update the code on the 1chronicles.js (Ronigan)#
-2026-11-24 10:52PM Update the code on the 1corinthains.js,1john.js,1Kings.js,1Peter.js,1samuel.js (Ronigan)#
-2026-11-25 2:00AM 1chronicles.js is updated 
-
-2026-11-25 2:08AM Clod clone repo
-2026-11-25 2:18AM Update TCB 1chronicles.js (Clod)
-2026-11-25 2:23AM Update kjv 1corinthians.js(Ronigan)
-2026-11-25 2:28AM Update 1john.js on the Brackets(Ronigan)
-2026-11-25 2:35AM Update kjv 1King.js on Brackets (Ronigan)
-2026-11-25 2:38AM Update kjv 1Peter.js on Brackets (Ronigan)
-2026-11-25 2:28AM Update kjv 1samuel.js on Brackets (Ronigan)
-2026-11-25 3:24AM Update kjv 1thessalonians.js, 1timothy.js, 2cronicles.js , 2john.js (Ronigan)
-2026-11-25 3:35AM Update kjv  2kings.js (Ronigan)
-2026-11-25 3:52AM Update kjv  2peter.js , 2samuel.js, 2thessalonians.js, 2timothy.js , 3john.js (Ronigan)
+VERSION NUMBERS: vMAJOR.MINOR.PATCH, for example v0.6.5
+  PATCH (last number)    raised for a day with only fixes, Bible or hymn text corrections or checks.
+  MINOR (middle number)  raised for a day that adds something new. PATCH goes back to 0.
+  MAJOR (first number)   stays 0 while SBVC is in development and testing. v1.0.0 = the team agrees
+                         SBVC is ready for church services.
+  One version per day of work: every change made on the same day shares that day's version.
+
+TYPES
+  NEW / ADD  something added            CHANGE    behavior changed       FIX    bug fixed
+  REMOVE     something removed          SECURITY  security change        TEXT   Bible or hymn text corrected
+  CHECK      text checked               NOTE      other notes (setup, cloning the project)
+
+VERSION SUMMARY
+  v0.1.0  2026-11-24  First plain HTML version: Bible controller, Presentation window, Hymnals with video, Preaching editor; first Bible text fixes.
+  v0.2.0  2026-11-25  Designs on every page, undo / redo, picture editing, Presenter View, PowerPoint tab, Live mode with chat, import / export with .pptx, project documents; Bible text fixes.
+  v0.2.1  2026-11-26  The projector keeps its content when changing pages; previews match the projector; Bible text fixes.
+  v0.3.0  2026-11-27  Fonts saved in the project, Backup, keyboard / clicker, video player on every page, splash, tab icon, link preview, security headers, new About page with Report / Message; Bible text fixes.
+  v0.4.0  2026-11-28  Addresses without .html, README with pictures, CONTRIBUTING.md; Bible text checks and fixes.
+  v0.5.0  2026-11-29  Live mode relay, smoother large videos, Media Library status, online preaching lessons with sorting.
+  v0.6.0  2026-11-30  API key restrictions, GitHub Wiki, issue forms, SUPPORT.md, third-party notices.
+  v0.6.1  2026-12-01  Missing verses added in Deuteronomy and TCB Esther; KJV verse checks.
+  v0.6.2  2026-12-03  TCB Psalms: missing chapters added.
+  v0.6.3  2026-12-05  KJV verse checks; TCB Lamentations fixed.
+  v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
+  v0.6.5  2026-12-08  KJV verse checks, Matthew to 2 Corinthians.
+
+
+v0.1.0  -  2026-11-24
+---------------------
+  05:50  NEW      Created this folder (SBVC_static) as a plain HTML / CSS / JavaScript copy of the
+                  Next.js SBVC project. The original project was NOT touched.
+  05:50  NEW      Bible data converted from JSON to JavaScript files: data/bible/{kjv,adb,tcb}/<book>.js
+                  (198 files, same text). Hymn data: data/hymns/hymns-english.js (308 hymns) and
+                  hymns-tagalog.js (79 hymns). Book names and chapter counts: data/books.js.
+  05:51  NEW      START.bat and tools/serve.ps1 - small local web server on port 8765
+                  (open http://localhost:8765/controller.html after starting it).
+  05:53  NEW      Controller page (controller.html + js/controller.js): book / chapter / verse lists,
+                  English (KJV) and Tagalog (ADB1905, TCB2015) columns, live preview with draggable
+                  title and text, show / clear / theme / reset-position / fullscreen buttons,
+                  customization panel (fonts, sizes, colors, alignment, padding), Bible search and notepad.
+  05:53  NEW      Presentation page (present.html + js/present.js): clean projector screen that updates
+                  by itself when the controller changes something.
+  05:54  NEW      Home page (index.html), About page (about.html), Preaching placeholder ("Soon") and
+                  Hymnals placeholder (hymnals.html). Shared style: css/style.css. Shared code: js/state.js, js/nav.js.
+  05:55  FIX      Search results: clicking a result now jumps to that verse (the original called a
+                  function that did not exist). The verse is outlined, not projected; click it to show it.
+  05:55  CHANGE   Theme button now switches the screen between black and white background immediately.
+  05:55  NEW      Notepad text is now remembered between sessions.
+  05:56  FIX      Opening a new chapter now starts at the top of the verse list.
+  06:09  CHANGE   Blank presentation screen now says "Show Bible Verse Controller"
+                  (was "Sabbath School and Bible Study").
+  06:09  CHANGE   Presentation screen: text can no longer be selected, copied, dragged or right-clicked
+                  by the audience. (Double-click and the F key still switch to fullscreen.)
+  06:12  CHANGE   A verse that is on the screen now STAYS when you click a different book or chapter.
+                  It only changes when a new verse is clicked, or when the Clear (X) button is pressed.
+  06:16  CHANGE   Text Alignment buttons in the controller now show icons (left, center, right, justify) instead of words.
+  06:22  NEW      Hymnals page (hymnals.html + js/hymnals.js): search 308 English and 79 Tagalog hymns, add up to 15 to a
+                  Preset (remembered), show the title or a single verse on the screen, background colors,
+                  own customization panel (separate from the Bible page), and a Video tab to drop in video or
+                  audio files, preview them, and play them with sound while the projector shows the picture.
+  06:22  NEW      Presentation window now switches to the hymnal styling when the Hymnals page is in use, and shows
+                  video (kept in step with the controller's player). Focus on a page re-selects its styling.
+  06:22  CHANGE   Preview and customization panel moved into shared files (js/preview.js, js/custompanel.js) so the
+                  Bible page and Hymnals page use the same code. Bible page behaves the same as before.
+  06:22  NEW      Added a Black choice to the hymnal background colors (the original had no way back to black).
+  06:22  CHANGE   Media list is not remembered after the page is reloaded (video files cannot be kept that way); add the files again.
+  06:25  CHANGE   Hymnals page: the right panel (preview, buttons, customization) now has the same size and layout as the
+                  Bible controller panel (350 px wide, same spacing and Customization title bar).
+  06:28  NEW      Hymnals background: a + button lets you add your own picture (up to 6, shrunk to screen size and
+                  remembered). Click a picture to use it on the projector, click a color to go back, and use
+                  the small x on a picture to remove it. Pictures apply to the Hymnals page only.
+  06:32  NEW      Bible controller: new Background category in the Customization panel - pick a background color or add
+                  your own picture with the + tile (same pictures as the Hymnals page; up to 6, remembered).
+  06:32  CHANGE   The chosen background now STAYS when you click a verse (before, every verse click reset it to black/white).
+                  The sun/moon button still switches to plain black or white and removes any picture.
+  06:32  CHANGE   Background colors and pictures are now shared by the Bible and Hymnals pages and always shown on the
+                  projector (shared code in js/background.js).
+  06:37  NEW      Bible controller: when you click a verse, the same verse in the OTHER translation scrolls into view
+                  and is marked with a soft blue bar, so you never have to scroll to find it. Works from
+                  English to Tagalog and the other way round, and when you switch ADB1905 / TCB2015.
+  06:37  FIX      Scrolling to a verse or book now moves only that list, never the whole page (the top menu could
+                  slide out of view before). App pages no longer scroll as a whole.
+  06:42  FIX      Hymnals > Video: the video now shows on the presentation window even when the pages are opened straight
+                  from the folder (file:///...). Before, the presentation window stayed blank because a browser
+                  will not let one window use a video link made by another. The controller now leaves the video
+                  file in the browser's storage (IndexedDB) and the presentation window reads it from there.
+                  The stored copy is deleted when you clear the screen, pick a hymn, or remove the video.
+  06:48  NEW      Your work is now kept when you refresh or close the tab:
+                  - Hymnals: the Media Library (video and audio files with thumbnails) is saved in browser storage
+                  and comes back after a refresh; removing a file removes the saved copy. Also remembered:
+                  search text, the open tab (Hymnal / Video), the selected hymn and the highlighted verse.
+                  - Bible controller: the Tagalog version (ADB1905 / TCB2015), the highlighted verse, the search
+                  box text and the open tab (Controls / Search).
+                  Already kept before: book and chapter, preset hymns, styling, background, pictures, notepad.
+  06:48  CHANGE   Replaces the earlier note that the media list is not remembered after a reload.
+  07:01  NEW      Preaching page (PowerPoint-style): slide list with drag-to-reorder thumbnails, big main slide, + Text / + Verse boxes you can move, resize and type in, Duplicate/Delete slide, Format tab (font, size, color, bold/italic, alignment, line spacing, position, front/back, slide background colors + pictures, apply to all slides), and a Bible tab (quick reference like John 3:16-18, version/book/chapter/verses) to put verses straight on a slide or make a new slide with it. Present/Clear/Fullscreen buttons; the projector follows the slide you are on while LIVE. Saved on refresh.
+  07:01  CHANGE   present.html now shows Preaching slides (new js/slide.js); background picker can now save pictures for other pages (js/background.js).
+  07:07  CHANGE   Preaching: you now edit directly on the slide. One click on a box and you can type in it (verse text and reference too). A small bar floats above the selected box with font, size - / +, colors, bold, italic, alignment and delete. Drag the blue tab to move a box, the corner square to resize it. Click the empty area to deselect. The Format tab on the right is still there for exact position and slide background.
+  07:14  NEW      Preaching slide list: Shift + click picks a range of slides, Ctrl + click adds or removes one (Ctrl+A picks all). Ctrl+C copies the picked slides (or the one you are on), Ctrl+V pastes them after it, Ctrl+X cuts, Ctrl+D duplicates, Delete removes them (asks first when more than one). The Duplicate and Delete buttons also work on all picked slides.
+  07:20  NEW      Preaching design templates: new Design button (top of the slide) opens a gallery of 30 designs (Aa thumbnails with color dots, like PowerPoint). Click one to set the background (colors, gradients, stripes), heading font + color, body font + color and verse reference color. Choose to apply it to all slides, the picked slides, or this slide only. New slides and new boxes follow the last design chosen. Picking a plain background color or picture still works and replaces the design background.
+  07:24  NEW      Preaching design COLORS: under the Design gallery there is now a Colors list (Office, Grayscale, Adjacency, Angles, Apex ... Grid - 21 color schemes with swatches). Pick one to recolor the chosen design (dark designs use the scheme's dark colors, light designs the light ones). Six color pickers (Background, Background 2, Heading, Body text, Accent, Accent 2) let you make your own colors, and a button goes back to the design's own colors. Works on all slides, picked slides or this slide only; new slides follow. Choosing a different design resets the colors to that design's own.
+  07:35  NEW      Preaching shapes: new Shapes button (rectangle, rounded rectangle, oval, triangle, diamond, star, arrow, chevron, plus, heart, line). Move and resize like any box; the bar above the shape (and the Format tab) sets fill, outline color and thickness, opacity, front / back. Shapes on their automatic color follow the design's accent color.
+  07:35  NEW      Preaching pictures: add with the Picture button, by dragging picture files onto the slide (drops where you let go), or by copying a picture and pressing Ctrl+V on the page. Pictures keep their shape when resized (hold Shift to stretch), have Fit to slide / Original shape / opacity / front / back, show on the projector, and are saved with the slides. Pictures no longer used are removed from storage automatically.
+  07:48  FIX      Preaching: the Tab key now works while typing in a text box (it adds an indent and keeps you in the box; Shift+Tab takes the indent back; also works in the Text field of the Format tab). Before, Tab jumped to the next button and ended the typing.
+  07:48  NEW      Preaching: part of a text can now have its own style. Select some words in a box, then use the bar above it: size - / + (or type a number), font, color, bold, italic change ONLY the selected words. With nothing selected the change is for the whole box (and resets earlier part-changes of that kind). Pasting into a box now pastes plain
+                  text. Parts keep their style on the projector and after a refresh. A new design recolors parts too (their sizes stay).
+  14:33  NOTE     Ronigan clone Repo #s
+  20:26  TEXT     Update the code on the 1chronicles.js (Ronigan)#
+  22:52  TEXT     Update the code on the 1corinthains.js,1john.js,1Kings.js,1Peter.js,1samuel.js (Ronigan)#
+
+v0.2.0  -  2026-11-25
+---------------------
+  02:00  TEXT     1chronicles.js is updated
+  02:08  NOTE     Clod clone repo
+  02:18  TEXT     Update TCB 1chronicles.js (Clod)
+  02:23  TEXT     Update kjv 1corinthians.js(Ronigan)
+  02:28  TEXT     Update 1john.js on the Brackets(Ronigan)
+  02:28  TEXT     Update kjv 1samuel.js on Brackets (Ronigan)
+  02:35  TEXT     Update kjv 1King.js on Brackets (Ronigan)
+  02:38  TEXT     Update kjv 1Peter.js on Brackets (Ronigan)
+  03:24  TEXT     Update kjv 1thessalonians.js, 1timothy.js, 2cronicles.js , 2john.js (Ronigan)
+  03:35  TEXT     Update kjv  2kings.js (Ronigan)
+  03:52  TEXT     Update kjv  2peter.js , 2samuel.js, 2thessalonians.js, 2timothy.js , 3john.js (Ronigan)
+  12:00  NEW      Preaching: presenter view strip while a slide is live - shows what is on the screen and the next slide (updates as you edit), with Screen back / Screen forward buttons; the Screen arrows moved from the toolbar into this strip (preaching.html, js/preaching.js, css/style.css)
+  12:40  CHANGE   Preaching: the presenter strip above the slide is replaced by a new 'Presenter View' tab in the right panel - all slides shown 2 per row, click a slide to show it on present.html (the one on screen is marked red); Screen back/forward buttons removed (Alt+Left/Right still step the screen) (preaching.html, js/preaching.js, css/style.css)
+  13:28  CHANGE   Bible controller > Search: results are now shown a page at a time so the browser uses less memory (before, up to 1000 results were drawn at once). New 'Per page' box (1 to 50, default 20, remembered), and a pager with first / previous / page number you can type / next / last, plus a '21-40 of 2720' counter. Changing 'Per page' keeps the first result you were looking at on screen. Each version tab (KJV / ADB / TCB) keeps its own page.
+  13:30  NEW      New 'PowerPoint' tab in the top menu (powerpoint.html): the same slide editor as Preaching but with its own separate slides, for other presentations (details, introduction, announcements ...). Shows on present.html the same way; pictures are shared with Preaching. js/preaching.js now runs both pages (window.SBVC_DECK), js/present.js, js/state.js (pptDeck/pptLive keys) and js/nav.js updated
+  13:32  CHANGE   Project moved to the GitHub folder SBVC-NEW: the Bible search paging (css/style.css, js/controller.js) was merged in from SBVC_static. The Bible data files were NOT overwritten (the newer edited ones in SBVC-NEW were kept).
+  13:39  NEW      Hymnals: Design templates and Colors, the same 30 designs and 21 color schemes as the Preaching page (plus your own color pickers), at the top of the right-hand panel. A design sets the screen background (color, gradient or bands) and the hymn title and lyrics fonts and colors; sizes, spacing and alignment stay as you set them. Picking a plain background color or picture afterwards replaces the design background. The designs now live in one shared file, js/designs.js, used by both pages (new: js/designs.js, js/hymndesign.js).
+  13:39  FIX      Bible controller: the new search-paging code accidentally reused the name 'pv' and broke the live preview box on the controller page (console error 'pv.render is not a function'). Renamed, preview works again.
+  13:42  CHANGE   Hymnals right panel: every section (Design, Colors, Title, Text, Layout) now has a small arrow button on its heading to minimize or expand it. Click the heading or the arrow; which sections you closed is remembered. (New helper SBVC.makeCollapsible in js/custompanel.js.)
+  13:46  NEW      Bible controller: the same Design (30 designs) and Colors (21 schemes + your own pickers) as Hymnals/Preaching, at the top of the right panel, and every section (Design, Colors, Title, Text, Layout, Background) can be minimized/expanded with its arrow. A design sets the screen background and the verse reference / verse text fonts and colors; sizes and alignment stay. The screen background is shared between the Bible and Hymnals pages, so a design's background shows on both (their fonts/colors stay separate). The design panel code is now js/designpanel.js (was js/hymndesign.js).
+  13:50  CHANGE   Preaching: every section of the Format panel (Design, Colors, Slide background, Text box, Position & size, Picture ...) and the Bible tab now has an arrow on its heading to minimize or expand it; closed sections are remembered. 'Slide 2 background' and 'Slide 3 background' count as the same section.
+  13:51  FIX      Design > Colors: the color boxes in 'Or make your own colors' now line up on one row even when a label (like 'Accent (verse reference)') wraps to two lines (css/style.css).
+  13:54  FIX      Design > Colors list (Preaching, Hymnals, Bible controller): choosing a color scheme further down the list (Black Tie, Foundry...) no longer jumps the list back to the top; the list and the panel stay where you scrolled.
+  13:58  CHANGE   Preaching: every box on the slide now shows its blue resize corner all the time, so you can resize any box without clicking it first (dragging the corner also selects that box). The move tab and outline still appear only on the selected box. The corner is hidden while you type in that box.
+  13:59  CHANGE   Preaching: the blue resize corner now stays visible while you type in a box too (before, it was hidden during typing). Dragging it while typing saves the text and resizes the box.
+  14:01  CHANGE   Preaching: the blue resize corners are hidden when no box is selected (a clean slide). As soon as a box is selected or being typed in, every box shows its resize corner.
+  14:04  NEW      Preaching: overall Undo / Redo. Ctrl+Z undoes and Ctrl+Y (or Ctrl+Shift+Z) redoes the last change on the slides: typed text (even after you clicked away from the box), moving and resizing, adding or deleting boxes and slides, pasting, designs and colors. Quick changes in a row (typing, dragging) count as one step; up to 50 steps are kept. While you are typing inside a box, Ctrl+Z still undoes the typing itself, as before. New Undo / Redo buttons in the toolbar. Pictures stay in storage while an undo step can bring them back.
+  14:10  NEW      Preaching: every shape (except the line) has its own text inside, so you do not need an extra text box. Select a shape and just start typing, or click an already selected shape again (a first click only selects it). While typing, the bar above becomes the text bar (font, size, color, bold, italic, alignment; select some words to style only those). The text color is automatic (white on a dark fill, dark on a light fill) until you pick one. A 'Text inside the shape' box also appears in the Format panel. Text in shapes follows the design font, shows on the projector and thumbnails, and works with Undo, copy and paste. (js/slide.js, js/preaching.js)
+  14:16  NEW      Preaching: edit a picture on the slide. Select a picture and use the bar above it or the Format panel: Crop (a frame with 8 handles appears over the whole picture; drag the edges or move the frame, then Done / Enter, or Esc to cancel), Turn left / right, Flip left-right / up-down, cut to a shape (rounded corners or oval / circle), and Reset picture to get the whole original back. The original picture is never changed (crop, turn, flip and shape are only remembered on the slide), so you can crop again later; works with Undo, copy/paste, thumbnails and the projector. (js/slide.js, js/preaching.js, css/style.css)
+  14:20  FIX      Preaching copy / paste: with a picture, text box or shape selected, Ctrl+C / Ctrl+X / Ctrl+V / Ctrl+D now copy, cut, paste and duplicate THAT box (before, they copied the whole slide). A pasted box lands on the current slide, a little off the original when it would sit exactly on top. With no box selected they still copy / paste whole slides. The clipboard is now kept in browser storage, so it also works after a refresh and between tabs, and a copied or cut picture is kept even if its slide is deleted.
+  14:25  FIX      Preaching copy / paste: a picture copied earlier in another program (still on the system clipboard) was pasted instead of the slide or picture you had just copied inside the app, so duplicating a slide or copying a picture to another slide pasted the wrong picture. Copy / Cut inside the slides now also replace the system clipboard (with a small marker), so Ctrl+V always pastes what you copied last. A picture copied from outside still pastes normally when it is the last thing you copied.
+  14:30  CHANGE   Preaching, presenting like PowerPoint's presenter view: while the screen is live it now STAYS on its own slide while you edit or click other slides (before, it followed whatever slide you selected, so the audience saw your editing). The screen changes only when you press 'Show this slide' (the Present button while live), double-click a slide in the left list, or use the new Screen arrows in the toolbar (Alt + Left / Alt + Right). The toolbar says 'LIVE: slide N' and the slide on the screen has a red outline and dot in the list. Editing the slide that is on the screen still updates it live. Clear stops the screen as before.
+  15:10  NEW      Live mode: new Local / Live button at the top right of every page (js/live.js, css/style.css, js/nav.js). Local = nothing leaves the computer. Live = Share my session behind a key, or Join with that key; the helper can edit and control everything (Bible, Hymnals, Preaching, PowerPoint) and the host's projector follows. Direct browser-to-browser link (PeerJS 1.5.4 loaded from unpkg, free PeerJS broker only introduces the two computers); needs internet on both; Hymnals library videos are not sent. A helper's own data is backed up when joining and restored on Leave. js/state.js: applyRemote + live hook; js/preaching.js: reloads slides when a remote change arrives. Tested with two origins (localhost and 127.0.0.1): join, edit both ways, live slide, leave+restore all worked
+  15:40  NEW      Live chat: while Local/Live is set to Live, a chat button appears bottom-right on every page (unread badge). Everyone in the session can send text, pictures (shrunk to 900 px) and small files up to 1.5 MB (attach button, paste or drag onto the window); each person can set a display name. Chat history is kept only in this browser while Live and is cleared when going Local (js/live.js, css/style.css). Tested host <-> helper with text + picture
+  16:52  TEXT     Update TCB 1chronicles.js (Clod)
+  16:52  TEXT     Update TCB 1chronicles.js (Clod)
+  16:56  TEXT     Update TCB 1corinthians.js (Clod)
+  16:59  TEXT     Update TCB 1john.js (Clod)
+  17:00  SECURITY Live mode hardened (js/live.js, css/style.css, js/vendor/peerjs.min.js + README.txt): (1) host must ALLOW every helper (name shown; Deny / Block); (2) roles per helper - View only / Control only (screen only) / Full edit, changeable live, tampered clients are refused and put back; (3) host panel: helper list with Remove / Block, Lock session, clear blocked list, idle helpers dropped, rate limits; (4) everything that arrives is checked - known keys only, size limits, no scripts or outside web links in styles, only png/jpg/webp/gif pictures, chat files limited to documents up to 1 MB, host stamps chat names; (5) restore point saved when the first helper joins ('Put them back'); (6) PeerJS 1.5.4 now kept in js/vendor (92,865 bytes, SHA-256 in README) instead of loading from unpkg; (7) activity log (joins, changes, refused attempts). Keys are now 12+ characters. Moving between pages needs no new approval (pass kept in the helper's browser)
+  17:02  TEXT     Update TCB 1king.js (Clod)
+  17:04  TEXT     Update TCB 1peter.js (Clod)
+  17:06  TEXT     Update TCB 1samuel.js (Clod)
+  17:08  TEXT     Update TCB 1thessalonians.js (Clod)
+  17:11  TEXT     Update TCB 1timothy.js (Clod)
+  17:40  NEW      Preaching and PowerPoint: preview screen at the top of the right panel (same look as the Bible controller and Hymnals) showing what is on the projector, with buttons Show this slide, Clear, Refresh and Fullscreen; it follows edits of the live slide (preaching.html, powerpoint.html, js/preaching.js)
+  18:10  NEW      Preaching and PowerPoint: Export and Import buttons in the toolbar. Export saves all slides (with their pictures, design and colors) to one file, SBVC-Preaching-DATE.sbvc.json / SBVC-PowerPoint-DATE.sbvc.json. Import asks 'Add after my slides' or 'Replace all my slides' (Ctrl+Z undoes a replace); files are checked first (SBVC slides only, max 300 slides / 25 MB, no scripts or outside web links, only png/jpg/webp/gif pictures). A file from one page can be imported into the other (preaching.html, powerpoint.html, js/preaching.js, css/style.css)
+  18:12  TEXT     Update  kjv acts.js (Ronigan)
+  18:37  TEXT     Update kjv amos.js , colossains.js , Deuteronomy.js, Daniel.js, ecclesiastes.js (Ronigan)
+  18:40  NEW      Preaching and PowerPoint: Export now offers a real PowerPoint file (.pptx) as well as the SBVC file, and Import opens .pptx files (new js/pptx.js; PptxGenJS 3.12.0 and JSZip 3.10.1 saved in js/vendor, loaded only when used). Import is best effort: text, shapes, pictures and backgrounds come across; animations, charts, SmartArt, videos and gradient shapes do not, tables become text. Gradient designs export as a picture background. Checked: round trip keeps positions and sizes, import dialog works (preaching.html, powerpoint.html, js/pptx.js, js/preaching.js, js/vendor)
+  19:10  NEW      Project documents for GitHub: README.md (overview, features, technologies, getting started, usage, structure, packaging, future enhancements, changelog, requirements, troubleshooting, acknowledgment), LICENSE (MIT), CODE_OF_CONDUCT.md and SECURITY.md (new files, no program change)
+
+v0.2.1  -  2026-11-26
+---------------------
+  01:07  TEXT     Update kjv ephesisans.js, esther.js , exodus.js, ezekiel.js, ezra.js, galatains.js, genesis.js, Habakkuk.js, hanggai.js (Ronigan)
+  09:30  FIX      The projector now keeps what it is showing when you open or switch between the Bible, Hymnals, Preaching and PowerPoint pages; it only changes when you click a verse, a hymn line, a video or Present a slide (or press Clear). Picking or removing a hymn no longer blanks the screen, a playing video is no longer stopped by opening Hymnals, editing on another page does not redraw the screen, and every preview screen shows what is really on the projector. Live mode helpers no longer change the screen just by joining (js/present.js, js/preview.js, js/controller.js, js/hymnals.js, js/preaching.js, js/live.js, 4 html pages)
+  10:20  FIX      Bible and Hymnals previews now match the projector: verse and hymn text is drawn on the same fixed 1280x720 stage as the slides and scaled as a whole (same size, line breaks and dragged positions on any screen; titles wrap in the preview too). On screens wider than 1280 the text now looks bigger than before. A verse too long to fit is made smaller automatically (the chosen font size is not changed) (js/state.js, js/present.js, js/preview.js, css/style.css)
+  12:49  TEXT     Update KJV Hebrews.js, hosea.js, Isaiah.js, james.js, Jeremiah.js, job.js, joel.js, john.js, Jonah.js, Joshua.js, jude.js, judges.js (Ronigan)
+  17:00  TEXT     Updated first words with capital letters, and missing verse on TCB2015 1Samuel 19 verse 3 (Clod)
+  18:10  TEXT     update TCB 2corinthians.js, 2john.js, 2kings.js, 2peter.js, 2samuel.js, 2 thessalonians.js, 2timothy.js, 3johns.js, acts.js, amos.js (Clod)
+
+v0.3.0  -  2026-11-27
+---------------------
+  07:11  ADD      More fonts: 27 new free families in fonts/ (62 files, about 1.7 MB, from Google Fonts) plus a 'Futura' choice (uses an installed Futura, otherwise Jost). All font menus now share one grouped list (FONT_GROUPS in js/state.js): Futura style, sans serif, slab serif, rounded, serif, headline, script, monospaced. README and fonts/README.txt updated.
+  07:19  CHANGE   Font menus are one A-Z list (no more group headings, which were unreadable) and show each name with a sample in that font (own font picker in js/state.js, works with mouse and keyboard). Also fixed: choosing a font from the right panel while still typing in a slide box now applies it.
+  07:45  FIX      Video no longer pauses when changing pages: the Presentation window (which never reloads) now plays the sound and the Now Playing box is its remote control with its own play / pause, position, mute and volume buttons. If the browser wants a click first, the Presentation window says so. Without a Presentation window the controller page plays the sound as before (js/player.js, js/present.js, js/state.js, js/preview.js, css/style.css)
+  09:00  NEW      Fonts saved inside the project (new fonts/ folder: 32 .woff2 files from Google Fonts, Latin + Latin-extended, 1.48 MB, fonts.css, README.txt); pages no longer load anything from Google, so they look the same without internet (5 html pages, tools/serve.ps1 sends the font type)
+  09:30  NEW      Backup button (top right): 'Back up everything' saves slides, pictures, styles, hymn list, notes, settings and Hymnals videos to one .sbvc-backup.zip; 'Restore from a file' checks it, asks first, replaces what is there and clears the projector (new js/backup.js, js/nav.js)
+  10:00  NEW      Keyboard / clicker: arrow keys and Page Up / Down go to the next or previous Bible verse (also into the next chapter or book) or hymn part; Page Up / Down move the Preaching / PowerPoint slide on the screen; keys pressed on the projector window are passed to the open controller page
+  10:30  CHANGE   Video controls on every controller page: the Now Playing player (sound, play / pause, Stop) follows you between pages and keeps its place; only the tab you are using plays the sound; if the browser blocks sound a button turns it back on (new js/player.js, js/hymnals.js)
+  10:45  CHANGE   README.md and SECURITY.md updated for the above (the README had wrongly said only Live mode needed the internet before the fonts were saved locally)
+  14:00  TEXT     Update KJV lamentations.js, Leviticus.js, luke.js, malachi.js, mark.js, matthew.js, micah.js, Nahum.js, Nehemiah.js, Obadiah.js, philemon.js, proverbs.js, psalm.js, revelation.js, romans.js, ruth.js, songofsolomon.js, titus.js, zechariah.js, Zephaniah.js (Ronigan)
+  16:14  TEXT     Update TCB colossians.js, daniel.js, deuteromy.js, ecclesiastes.js, ephesians.js, esther.js, exodus.js, Ezekiel.js, ezra.js, galatians.js (Clod)
+  19:51  TEXT     Update TCB genesis.js, Habakkuk.js, hanggai.js, hebrews.js, hosea.js, Isaiah.js, jeremiah.js, job.js, joel.js, joel.js, john.js, Jonah.js, Joshua.js, jude.js, judges.js, lamentations.js, Leviticus.js, luke.js, malachi.js (Clod)
+  20:06  ADD      Splash screen on the home page: the Mejez Studio logo animation plays once (about 6 seconds, click or press a key to skip), then the Open Control Panel screen shows (assets/splash.gif, js/splash.js, index.html, css/style.css; tools/serve.ps1 now knows the .gif type)
+  20:12  CHANGE   Browser tab icon is now the white Mejez Studio signature with a clear background, on every page (assets/favicon.ico, assets/icon-192.png, all .html files)
+  20:16  ADD      Link preview (title, description, 1200x630 picture) for https://sbvc-new.vercel.app on all pages except the Presentation window (assets/preview.png, index/controller/hymnals/preaching/powerpoint/about .html, README.md)
+  20:18  CHANGE   Link preview picture is now a screenshot of the Bible controller (assets/preview.png, 1200x630)
+  20:39  ADD      Security headers for the online site (new vercel.json): Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. The two bits of code written inside pages moved to script files so the policy can stay strict (index.html, powerpoint.html, js/splash.js, js/preaching.js; README.md, SECURITY.md)
+  20:42  ADD      sitemap.xml (6 pages, not the Presentation window) and robots.txt for search engines; addresses use https://sbvc-new.vercel.app (README.md)
+  21:06  CHANGE   About page redesigned: icon cards for the pages, start steps, features and keys, with short text; developer details removed (about.html, css/style.css)
+  21:10  ADD      About page: Mission & Vision section below Keys / Clicker, with Free to use, Easy access, Less hassle (about.html, css/style.css)
+  21:14  ADD      About page: Report / Message form (Bug, Suggestion, Message) sent through Web3Forms; needs its access key in about.html before it can send (js/feedback.js, about.html, css/style.css, vercel.json, README.md, SECURITY.md)
+  21:16  CHANGE   Report / Message form: Web3Forms access key added, so the form can send (about.html). Real delivery not tested yet
+  21:20  CHANGE   About page uses two columns on wide screens (1100px and up): Pages / Start / Features / Keys on the left, Mission & Vision and Report / Message on the right; one column on smaller screens (about.html, css/style.css)
+
+v0.4.0  -  2026-11-28
+---------------------
+  07:20  CHANGE   Online addresses no longer show .html (cleanUrls in vercel.json); the current tab stays highlighted, link previews and sitemap use the new addresses (vercel.json, js/nav.js, sitemap.xml, about/controller/hymnals/preaching/powerpoint .html, README.md)
+  07:45  CHANGE   README.md updated with everything done so far and 8 screenshots (README.md, docs/images/)
+  07:59  ADD      CONTRIBUTING.md: how to report bugs, set up, make changes, edit Bible and hymn text, test and log changes; linked from the README (CONTRIBUTING.md, README.md)
+  17:10  TEXT     Update TCB mark.js, matthew.js, micah.js, Nahum.js, Nehemiah.js, Obadiah.js, philemon.js, proverbs.js, psalm.js, revelation.js, romans.js, ruth.js, songofsolomon.js, titus.js, zechariah.js, Zephaniah.js (Clod)
+  19:20-20:57
+         CHECK    Checking the verse missing KJV Genesis , Exodus , Leviticus , Numbers, Ruth has no missing verses (Ronigan)
+
+v0.5.0  -  2026-11-29
+---------------------
+  09:05  FIX      Live mode on different networks: PeerJS's built-in relay addresses no longer exist, so relay support for a Metered account was added (RELAY in js/live.js, not filled in yet); clearer message when no connection can be made; new Test connection button (js/live.js, css/style.css, vercel.json, README.md, SECURITY.md)
+  09:16  CHANGE   Live mode relay switched on with the Metered account sbvc-new; the security rule allows only that address. Tested here: Test connection says Relay working, and a relay-only host and helper connected and received a verse. Not yet tested between two PCs on different networks (js/live.js, vercel.json, README.md)
+  09:52  FIX      Big or long Hymnals videos: (1) clicking a saved video no longer copies the whole file again before playing; (2) a jump that is still loading is no longer cut off by the next one, which could freeze the video on a slow computer; (3) the small Now Playing picture rests while the Presentation window plays, so the computer decodes one video less (js/state.js, js/hymnals.js, js/player.js, README.md)
+  10:14  ADD      Hymnals Media Library shows what each file is doing: spinning circle with Loading / Saving and a seconds counter, then length, size and Ready; red message for a file the browser cannot open; 'only the sound can play' for a video format it cannot show. A file clicked while loading plays when done (Clear or another pick cancels that), and the browser warns before leaving while a new file is saving (js/hymnals.js, css/style.css, README.md)
+  10:54  FIX      Hymnals video pausing when you change pages: since the loading state was added, every visit to the Hymnals page opened ALL saved videos again to check them, right while the playing video was restarting. A video is now checked only when you add it; its length and warnings are remembered (videos saved earlier are read once, only while nothing is playing).
+  13:10  ADD      Online preaching lessons (Firebase): Preaching page has Save online (title, preacher, church, abbreviation, optional date) and Online lessons (search, open, follow). Changing a saved lesson needs its edit code; every change is kept in a history with who changed it, and older versions can be restored. The writer's browser shows a notice when the lesson is edited. firestore.rules must be published in the Firebase console (js/lessons.js, js/preaching.js, js/nav.js, preaching.html, css/style.css, vercel.json, firestore.rules, README.md, SECURITY.md)
+  14:04  ADD      Online lessons list can be sorted: recently changed (default), newest or oldest saved, date preached (newest or oldest, lessons without a date last), title, preacher or church A to Z. The choice is remembered (js/lessons.js, css/style.css, README.md)
+
+v0.6.0  -  2026-11-30
+---------------------
+  07:51  FIX      API key concern (Firebase / Google Cloud settings only, no code changed). PROBLEM: GitHub sent a 'Secrets detected' alert for the Google API key in js/lessons.js (commit 2ffee7b). CHECKED: it is the Firebase web key of project sbvc-new, which the browser needs and which is public by design; it is the only Google key found in the code and Git history; Gemini refused it. DONE in Google Cloud Console > project sbvc-new > APIs & Services > Credentials > this key: (1) API restrictions reduced from the default 25 APIs to the ones for Firestore (recommended: Cloud Firestore, Cloud Datastore, Firebase Management, Cloud Logging); Firebase AI Logic is not needed. (2) Website restriction added: https://sbvc-new.vercel.app. TESTED: the sign-in service is now blocked by the key; it also refused a request from another website; Gemini is still refused; Online lessons loaded on the live site. NOTE: Firestore still accepts requests from any website, so the lessons are protected by firestore.rules, not by the key; adding spam lessons is still possible (Firebase App Check could reduce it, not set up). The key was not replaced or hidden (encoding it would not protect it). If the app later uses another Firebase service, allow its API on the key. Never put a Gemini key, service account key or password in the site files. The GitHub alert can be closed as 'Won't fix'.
+  07:58  ADD      GitHub Wiki published (https://github.com/Mejez6603/SBVC-NEW/wiki): Home, 9 user guide pages, a Developer Guide and a Site Owner Guide, with a side menu and footer. The wiki is kept apart from the code (its own Git repository, SBVC-NEW.wiki.git), so update it too when a feature changes.
+  08:13  ADD      GitHub project files: issue forms (bug, Bible or hymn text correction, idea) and a pull request checklist (.github/), SUPPORT.md, THIRD_PARTY_NOTICES.md (libraries, fonts, Bible translations, hymns, services; NOTE: permission for TCB2015 and the hymns is NOT confirmed). README: links to the wiki, help and notices, Firebase added, outdated lines about online use corrected. SECURITY.md: direct private report link and the About form as the other way. CONTRIBUTING.md: links to the forms and notices
+
+v0.6.1  -  2026-12-01
+---------------------
+  00:48  TEXT     Update and adding missing verses in Deuteronomy.js (Ronigan)
+  01:18  CHECK    Checking missing verses on KJV Esther, Job, Pslams, Proverbs, Ecclesiastes, Song of Solomon (Ronigan) [date was not written]
+  01:35  TEXT     Update and adding missing verses in TCB Esther.js (Ronigan)
+  17:00-18:24
+         CHECK    Checking the missing verses on KJV Joshua, judges,1samuel,2samuel,1kings,2kings,1Chronicles,2Chornicles,Ezra and Nehemiah (Ronigan)
+
+v0.6.2  -  2026-12-03
+---------------------
+  19:17  TEXT     TCB updated psalms.js missing chapters (Clod)
+
+v0.6.3  -  2026-12-05
+---------------------
+  15:41  CHECK    Checking missing Verses on KJV Isaiah, Jeremiah, Lamentation, Ezekiel (Ronigan)
+  16:01  TEXT     Fixing Error on TCB Lamentation.js(Ronigan)
+
+v0.6.4  -  2026-12-07
+---------------------
+  13:55  CHECK    Checking missing Verses on KJV Daniel, Hosea, Joel , Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi (Ronigan)
+
+v0.6.5  -  2026-12-08
+---------------------
+  13:20  CHECK    Checking missing Verses on KJV Matthew, Mark, Luke, John, Acts, Romans, 1Corinthians, 2Corinthains (Ronigan)
+  13:48  CHANGE   UPDATE_LOG.txt now has version numbers (vMAJOR.MINOR.PATCH, one version per day of work), a version summary at the top, one type per line (new types TEXT, CHECK, NOTE) and 24-hour times. All earlier entries kept; times put in order; leftover merge markers removed (UPDATE_LOG.txt, CONTRIBUTING.md, README.md)
 
-2026-11-25  13:28  CHANGE  Bible controller > Search: results are now shown a page at a time so the browser uses less memory (before, up to 1000 results were drawn at once). New 'Per page' box (1 to 50, default 20, remembered), and a pager with first / previous / page number you can type / next / last, plus a '21-40 of 2720' counter. Changing 'Per page' keeps the first result you were looking at on screen. Each version tab (KJV / ADB / TCB) keeps its own page.
 
-2026-11-25  13:32  CHANGE  Project moved to the GitHub folder SBVC-NEW: the Bible search paging (css/style.css, js/controller.js) was merged in from SBVC_static. The Bible data files were NOT overwritten (the newer edited ones in SBVC-NEW were kept).
-
-2026-11-25  13:39  NEW FEATURE  Hymnals: Design templates and Colors, the same 30 designs and 21 color schemes as the Preaching page (plus your own color pickers), at the top of the right-hand panel. A design sets the screen background (color, gradient or bands) and the hymn title and lyrics fonts and colors; sizes, spacing and alignment stay as you set them. Picking a plain background color or picture afterwards replaces the design background. The designs now live in one shared file, js/designs.js, used by both pages (new: js/designs.js, js/hymndesign.js).
-
-2026-11-25  13:39  FIX  Bible controller: the new search-paging code accidentally reused the name 'pv' and broke the live preview box on the controller page (console error 'pv.render is not a function'). Renamed, preview works again.
-
-2026-11-25  13:42  CHANGE  Hymnals right panel: every section (Design, Colors, Title, Text, Layout) now has a small arrow button on its heading to minimize or expand it. Click the heading or the arrow; which sections you closed is remembered. (New helper SBVC.makeCollapsible in js/custompanel.js.)
-
-2026-11-25  13:46  NEW FEATURE  Bible controller: the same Design (30 designs) and Colors (21 schemes + your own pickers) as Hymnals/Preaching, at the top of the right panel, and every section (Design, Colors, Title, Text, Layout, Background) can be minimized/expanded with its arrow. A design sets the screen background and the verse reference / verse text fonts and colors; sizes and alignment stay. The screen background is shared between the Bible and Hymnals pages, so a design's background shows on both (their fonts/colors stay separate). The design panel code is now js/designpanel.js (was js/hymndesign.js).
-
-2026-11-25  13:50  CHANGE  Preaching: every section of the Format panel (Design, Colors, Slide background, Text box, Position & size, Picture ...) and the Bible tab now has an arrow on its heading to minimize or expand it; closed sections are remembered. 'Slide 2 background' and 'Slide 3 background' count as the same section.
-
-2026-11-25  13:51  FIX  Design > Colors: the color boxes in 'Or make your own colors' now line up on one row even when a label (like 'Accent (verse reference)') wraps to two lines (css/style.css).
-
-2026-11-25  13:54  FIX  Design > Colors list (Preaching, Hymnals, Bible controller): choosing a color scheme further down the list (Black Tie, Foundry...) no longer jumps the list back to the top; the list and the panel stay where you scrolled.
-
-2026-11-25  13:58  CHANGE  Preaching: every box on the slide now shows its blue resize corner all the time, so you can resize any box without clicking it first (dragging the corner also selects that box). The move tab and outline still appear only on the selected box. The corner is hidden while you type in that box.
-
-2026-11-25  13:59  CHANGE  Preaching: the blue resize corner now stays visible while you type in a box too (before, it was hidden during typing). Dragging it while typing saves the text and resizes the box.
-
-2026-11-25  14:01  CHANGE  Preaching: the blue resize corners are hidden when no box is selected (a clean slide). As soon as a box is selected or being typed in, every box shows its resize corner.
-
-2026-11-25  14:04  NEW FEATURE  Preaching: overall Undo / Redo. Ctrl+Z undoes and Ctrl+Y (or Ctrl+Shift+Z) redoes the last change on the slides: typed text (even after you clicked away from the box), moving and resizing, adding or deleting boxes and slides, pasting, designs and colors. Quick changes in a row (typing, dragging) count as one step; up to 50 steps are kept. While you are typing inside a box, Ctrl+Z still undoes the typing itself, as before. New Undo / Redo buttons in the toolbar. Pictures stay in storage while an undo step can bring them back.
-
-2026-11-25  14:10  NEW FEATURE  Preaching: every shape (except the line) has its own text inside, so you do not need an extra text box. Select a shape and just start typing, or click an already selected shape again (a first click only selects it). While typing, the bar above becomes the text bar (font, size, color, bold, italic, alignment; select some words to style only those). The text color is automatic (white on a dark fill, dark on a light fill) until you pick one. A 'Text inside the shape' box also appears in the Format panel. Text in shapes follows the design font, shows on the projector and thumbnails, and works with Undo, copy and paste. (js/slide.js, js/preaching.js)
-
-2026-11-25  14:16  NEW FEATURE  Preaching: edit a picture on the slide. Select a picture and use the bar above it or the Format panel: Crop (a frame with 8 handles appears over the whole picture; drag the edges or move the frame, then Done / Enter, or Esc to cancel), Turn left / right, Flip left-right / up-down, cut to a shape (rounded corners or oval / circle), and Reset picture to get the whole original back. The original picture is never changed (crop, turn, flip and shape are only remembered on the slide), so you can crop again later; works with Undo, copy/paste, thumbnails and the projector. (js/slide.js, js/preaching.js, css/style.css)
-
-2026-11-25  14:20  FIX  Preaching copy / paste: with a picture, text box or shape selected, Ctrl+C / Ctrl+X / Ctrl+V / Ctrl+D now copy, cut, paste and duplicate THAT box (before, they copied the whole slide). A pasted box lands on the current slide, a little off the original when it would sit exactly on top. With no box selected they still copy / paste whole slides. The clipboard is now kept in browser storage, so it also works after a refresh and between tabs, and a copied or cut picture is kept even if its slide is deleted.
-
-2026-11-25  14:25  FIX  Preaching copy / paste: a picture copied earlier in another program (still on the system clipboard) was pasted instead of the slide or picture you had just copied inside the app, so duplicating a slide or copying a picture to another slide pasted the wrong picture. Copy / Cut inside the slides now also replace the system clipboard (with a small marker), so Ctrl+V always pastes what you copied last. A picture copied from outside still pastes normally when it is the last thing you copied.
-
-2026-11-25  14:30  CHANGE  Preaching, presenting like PowerPoint's presenter view: while the screen is live it now STAYS on its own slide while you edit or click other slides (before, it followed whatever slide you selected, so the audience saw your editing). The screen changes only when you press 'Show this slide' (the Present button while live), double-click a slide in the left list, or use the new Screen arrows in the toolbar (Alt + Left / Alt + Right). The toolbar says 'LIVE: slide N' and the slide on the screen has a red outline and dot in the list. Editing the slide that is on the screen still updates it live. Clear stops the screen as before.
-
-2026-11-25  12:00  NEW FEATURE  Preaching: presenter view strip while a slide is live - shows what is on the screen and the next slide (updates as you edit), with Screen back / Screen forward buttons; the Screen arrows moved from the toolbar into this strip (preaching.html, js/preaching.js, css/style.css)
-
-2026-11-25  12:40  CHANGE  Preaching: the presenter strip above the slide is replaced by a new 'Presenter View' tab in the right panel - all slides shown 2 per row, click a slide to show it on present.html (the one on screen is marked red); Screen back/forward buttons removed (Alt+Left/Right still step the screen) (preaching.html, js/preaching.js, css/style.css)
-
-2026-11-25  13:30  NEW FEATURE  New 'PowerPoint' tab in the top menu (powerpoint.html): the same slide editor as Preaching but with its own separate slides, for other presentations (details, introduction, announcements ...). Shows on present.html the same way; pictures are shared with Preaching. js/preaching.js now runs both pages (window.SBVC_DECK), js/present.js, js/state.js (pptDeck/pptLive keys) and js/nav.js updated
-
-2026-11-25  15:10  NEW FEATURE  Live mode: new Local / Live button at the top right of every page (js/live.js, css/style.css, js/nav.js). Local = nothing leaves the computer. Live = Share my session behind a key, or Join with that key; the helper can edit and control everything (Bible, Hymnals, Preaching, PowerPoint) and the host's projector follows. Direct browser-to-browser link (PeerJS 1.5.4 loaded from unpkg, free PeerJS broker only introduces the two computers); needs internet on both; Hymnals library videos are not sent. A helper's own data is backed up when joining and restored on Leave. js/state.js: applyRemote + live hook; js/preaching.js: reloads slides when a remote change arrives. Tested with two origins (localhost and 127.0.0.1): join, edit both ways, live slide, leave+restore all worked
-
-2026-11-25  15:40  NEW FEATURE  Live chat: while Local/Live is set to Live, a chat button appears bottom-right on every page (unread badge). Everyone in the session can send text, pictures (shrunk to 900 px) and small files up to 1.5 MB (attach button, paste or drag onto the window); each person can set a display name. Chat history is kept only in this browser while Live and is cleared when going Local (js/live.js, css/style.css). Tested host <-> helper with text + picture
-
-2026-11-25  17:00  SECURITY  Live mode hardened (js/live.js, css/style.css, js/vendor/peerjs.min.js + README.txt): (1) host must ALLOW every helper (name shown; Deny / Block); (2) roles per helper - View only / Control only (screen only) / Full edit, changeable live, tampered clients are refused and put back; (3) host panel: helper list with Remove / Block, Lock session, clear blocked list, idle helpers dropped, rate limits; (4) everything that arrives is checked - known keys only, size limits, no scripts or outside web links in styles, only png/jpg/webp/gif pictures, chat files limited to documents up to 1 MB, host stamps chat names; (5) restore point saved when the first helper joins ('Put them back'); (6) PeerJS 1.5.4 now kept in js/vendor (92,865 bytes, SHA-256 in README) instead of loading from unpkg; (7) activity log (joins, changes, refused attempts). Keys are now 12+ characters. Moving between pages needs no new approval (pass kept in the helper's browser)
-
-2026-11-25  17:40  NEW FEATURE  Preaching and PowerPoint: preview screen at the top of the right panel (same look as the Bible controller and Hymnals) showing what is on the projector, with buttons Show this slide, Clear, Refresh and Fullscreen; it follows edits of the live slide (preaching.html, powerpoint.html, js/preaching.js)
-
-2026-11-25  18:10  NEW FEATURE  Preaching and PowerPoint: Export and Import buttons in the toolbar. Export saves all slides (with their pictures, design and colors) to one file, SBVC-Preaching-DATE.sbvc.json / SBVC-PowerPoint-DATE.sbvc.json. Import asks 'Add after my slides' or 'Replace all my slides' (Ctrl+Z undoes a replace); files are checked first (SBVC slides only, max 300 slides / 25 MB, no scripts or outside web links, only png/jpg/webp/gif pictures). A file from one page can be imported into the other (preaching.html, powerpoint.html, js/preaching.js, css/style.css)
-
-2026-11-25  18:40  NEW FEATURE  Preaching and PowerPoint: Export now offers a real PowerPoint file (.pptx) as well as the SBVC file, and Import opens .pptx files (new js/pptx.js; PptxGenJS 3.12.0 and JSZip 3.10.1 saved in js/vendor, loaded only when used). Import is best effort: text, shapes, pictures and backgrounds come across; animations, charts, SmartArt, videos and gradient shapes do not, tables become text. Gradient designs export as a picture background. Checked: round trip keeps positions and sizes, import dialog works (preaching.html, powerpoint.html, js/pptx.js, js/preaching.js, js/vendor)
-
-2026-11-25  19:10  NEW  Project documents for GitHub: README.md (overview, features, technologies, getting started, usage, structure, packaging, future enhancements, changelog, requirements, troubleshooting, acknowledgment), LICENSE (MIT), CODE_OF_CONDUCT.md and SECURITY.md (new files, no program change)
-
-<<<<<<< HEAD
-=======
-2026-11-25 6:12PM Update  kjv acts.js (Ronigan)
-2026-11-25 16:52 Update TCB 1chronicles.js (Clod)
-2026-11-25 16:52 Update TCB 1chronicles.js (Clod)
-2026-11-25 16:56 Update TCB 1corinthians.js (Clod)
-2026-11-25 16:59 Update TCB 1john.js (Clod)
-2026-11-25 17:02 Update TCB 1king.js (Clod)
-2026-11-25 17:04 Update TCB 1peter.js (Clod)
-2026-11-25 17:06 Update TCB 1samuel.js (Clod)
-2026-11-25 17:08 Update TCB 1thessalonians.js (Clod)
-2026-11-25 17:11 Update TCB 1timothy.js (Clod)
-2026-11-25 6:37PM Update kjv amos.js , colossains.js , Deuteronomy.js, Daniel.js, ecclesiastes.js (Ronigan)
-2026-11-26 1:07AM Update kjv ephesisans.js, esther.js , exodus.js, ezekiel.js, ezra.js, galatains.js, genesis.js, Habakkuk.js, hanggai.js (Ronigan)
-
-2026-11-26  09:30  FIX  The projector now keeps what it is showing when you open or switch between the Bible, Hymnals, Preaching and PowerPoint pages; it only changes when you click a verse, a hymn line, a video or Present a slide (or press Clear). Picking or removing a hymn no longer blanks the screen, a playing video is no longer stopped by opening Hymnals, editing on another page does not redraw the screen, and every preview screen shows what is really on the projector. Live mode helpers no longer change the screen just by joining (js/present.js, js/preview.js, js/controller.js, js/hymnals.js, js/preaching.js, js/live.js, 4 html pages)
-
-2026-11-26  10:20  FIX  Bible and Hymnals previews now match the projector: verse and hymn text is drawn on the same fixed 1280x720 stage as the slides and scaled as a whole (same size, line breaks and dragged positions on any screen; titles wrap in the preview too). On screens wider than 1280 the text now looks bigger than before. A verse too long to fit is made smaller automatically (the chosen font size is not changed) (js/state.js, js/present.js, js/preview.js, css/style.css)
-
-2026-11-26 12:49PM Update KJV Hebrews.js, hosea.js, Isaiah.js, james.js, Jeremiah.js, job.js, joel.js, john.js, Jonah.js, Joshua.js, jude.js, judges.js (Ronigan)
-
-2026-11-26 17:00 Updated first words with capital letters, and missing verse on TCB2015 1Samuel 19 verse 3 (Clod)
-2026-11-26 18:10 update TCB 2corinthians.js, 2john.js, 2kings.js, 2peter.js, 2samuel.js, 2 thessalonians.js, 2timothy.js, 3johns.js, acts.js, amos.js (Clod)
-
-
-
-2026-11-27  09:00  NEW  Fonts saved inside the project (new fonts/ folder: 32 .woff2 files from Google Fonts, Latin + Latin-extended, 1.48 MB, fonts.css, README.txt); pages no longer load anything from Google, so they look the same without internet (5 html pages, tools/serve.ps1 sends the font type)
-
-2026-11-27  09:30  NEW FEATURE  Backup button (top right): 'Back up everything' saves slides, pictures, styles, hymn list, notes, settings and Hymnals videos to one .sbvc-backup.zip; 'Restore from a file' checks it, asks first, replaces what is there and clears the projector (new js/backup.js, js/nav.js)
-
-2026-11-27  10:00  NEW FEATURE  Keyboard / clicker: arrow keys and Page Up / Down go to the next or previous Bible verse (also into the next chapter or book) or hymn part; Page Up / Down move the Preaching / PowerPoint slide on the screen; keys pressed on the projector window are passed to the open controller page
-
-2026-11-27  10:30  CHANGE  Video controls on every controller page: the Now Playing player (sound, play / pause, Stop) follows you between pages and keeps its place; only the tab you are using plays the sound; if the browser blocks sound a button turns it back on (new js/player.js, js/hymnals.js)
-
-2026-11-27  10:45  CHANGE  README.md and SECURITY.md updated for the above (the README had wrongly said only Live mode needed the internet before the fonts were saved locally)
-
-2026-11-27  07:11  ADD  More fonts: 27 new free families in fonts/ (62 files, about 1.7 MB, from Google Fonts) plus a 'Futura' choice (uses an installed Futura, otherwise Jost). All font menus now share one grouped list (FONT_GROUPS in js/state.js): Futura style, sans serif, slab serif, rounded, serif, headline, script, monospaced. README and fonts/README.txt updated.
-
-2026-11-27  07:19  CHANGE  Font menus are one A-Z list (no more group headings, which were unreadable) and show each name with a sample in that font (own font picker in js/state.js, works with mouse and keyboard). Also fixed: choosing a font from the right panel while still typing in a slide box now applies it.
-
-2026-11-27  07:45  FIX  Video no longer pauses when changing pages: the Presentation window (which never reloads) now plays the sound and the Now Playing box is its remote control with its own play / pause, position, mute and volume buttons. If the browser wants a click first, the Presentation window says so. Without a Presentation window the controller page plays the sound as before (js/player.js, js/present.js, js/state.js, js/preview.js, css/style.css)
-
-2026-11-27 2:00PM Update KJV lamentations.js, Leviticus.js, luke.js, malachi.js, mark.js, matthew.js, micah.js, Nahum.js, Nehemiah.js, Obadiah.js, philemon.js, proverbs.js, psalm.js, revelation.js, romans.js, ruth.js, songofsolomon.js, titus.js, zechariah.js, Zephaniah.js (Ronigan)
-
-2026-11-27 16:14 Update TCB colossians.js, daniel.js, deuteromy.js, ecclesiastes.js, ephesians.js, esther.js, exodus.js, Ezekiel.js, ezra.js, galatians.js (Clod)
-2026-11-27 19:51 Update TCB genesis.js, Habakkuk.js, hanggai.js, hebrews.js, hosea.js, Isaiah.js, jeremiah.js, job.js, joel.js, joel.js, john.js, Jonah.js, Joshua.js, jude.js, judges.js, lamentations.js, Leviticus.js, luke.js, malachi.js (Clod)
-
-2026-11-27  20:06  ADD  Splash screen on the home page: the Mejez Studio logo animation plays once (about 6 seconds, click or press a key to skip), then the Open Control Panel screen shows (assets/splash.gif, js/splash.js, index.html, css/style.css; tools/serve.ps1 now knows the .gif type)
-
-2026-11-27  20:12  CHANGE  Browser tab icon is now the white Mejez Studio signature with a clear background, on every page (assets/favicon.ico, assets/icon-192.png, all .html files)
-
-2026-11-27  20:16  ADD  Link preview (title, description, 1200x630 picture) for https://sbvc-new.vercel.app on all pages except the Presentation window (assets/preview.png, index/controller/hymnals/preaching/powerpoint/about .html, README.md)
-
-2026-11-27  20:18  CHANGE  Link preview picture is now a screenshot of the Bible controller (assets/preview.png, 1200x630)
-
-2026-11-27  20:39  ADD  Security headers for the online site (new vercel.json): Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. The two bits of code written inside pages moved to script files so the policy can stay strict (index.html, powerpoint.html, js/splash.js, js/preaching.js; README.md, SECURITY.md)
-
-2026-11-27  20:42  ADD  sitemap.xml (6 pages, not the Presentation window) and robots.txt for search engines; addresses use https://sbvc-new.vercel.app (README.md)
-
-2026-11-27  21:06  CHANGE  About page redesigned: icon cards for the pages, start steps, features and keys, with short text; developer details removed (about.html, css/style.css)
-
-2026-11-27  21:10  ADD  About page: Mission & Vision section below Keys / Clicker, with Free to use, Easy access, Less hassle (about.html, css/style.css)
-
-2026-11-27  21:14  ADD  About page: Report / Message form (Bug, Suggestion, Message) sent through Web3Forms; needs its access key in about.html before it can send (js/feedback.js, about.html, css/style.css, vercel.json, README.md, SECURITY.md)
-
-2026-11-27  21:16  CHANGE  Report / Message form: Web3Forms access key added, so the form can send (about.html). Real delivery not tested yet
-
-2026-11-27  21:20  CHANGE  About page uses two columns on wide screens (1100px and up): Pages / Start / Features / Keys on the left, Mission & Vision and Report / Message on the right; one column on smaller screens (about.html, css/style.css)
-
-2026-11-28  07:20  CHANGE  Online addresses no longer show .html (cleanUrls in vercel.json); the current tab stays highlighted, link previews and sitemap use the new addresses (vercel.json, js/nav.js, sitemap.xml, about/controller/hymnals/preaching/powerpoint .html, README.md)
-
-2026-11-28  07:45  CHANGE  README.md updated with everything done so far and 8 screenshots (README.md, docs/images/)
-
-2026-11-28  07:59  ADD  CONTRIBUTING.md: how to report bugs, set up, make changes, edit Bible and hymn text, test and log changes; linked from the README (CONTRIBUTING.md, README.md)
-
-2026-11-28 7:20PM - 8:57PM Checking the verse missing KJV Genesis , Exodus , Leviticus , Numbers, Ruth has no missing verses (Ronigan)
-
-2026-11-28 17:10 Update TCB mark.js, matthew.js, micah.js, Nahum.js, Nehemiah.js, Obadiah.js, philemon.js, proverbs.js, psalm.js, revelation.js, romans.js, ruth.js, songofsolomon.js, titus.js, zechariah.js, Zephaniah.js (Clod)
-2026-11-29  09:05  FIX  Live mode on different networks: PeerJS's built-in relay addresses no longer exist, so relay support for a Metered account was added (RELAY in js/live.js, not filled in yet); clearer message when no connection can be made; new Test connection button (js/live.js, css/style.css, vercel.json, README.md, SECURITY.md)
-
-2026-11-29  09:16  CHANGE  Live mode relay switched on with the Metered account sbvc-new; the security rule allows only that address. Tested here: Test connection says Relay working, and a relay-only host and helper connected and received a verse. Not yet tested between two PCs on different networks (js/live.js, vercel.json, README.md)
-
-2026-11-29  09:52  FIX  Big or long Hymnals videos: (1) clicking a saved video no longer copies the whole file again before playing; (2) a jump that is still loading is no longer cut off by the next one, which could freeze the video on a slow computer; (3) the small Now Playing picture rests while the Presentation window plays, so the computer decodes one video less (js/state.js, js/hymnals.js, js/player.js, README.md)
-
-2026-11-29  10:14  ADD  Hymnals Media Library shows what each file is doing: spinning circle with Loading / Saving and a seconds counter, then length, size and Ready; red message for a file the browser cannot open; 'only the sound can play' for a video format it cannot show. A file clicked while loading plays when done (Clear or another pick cancels that), and the browser warns before leaving while a new file is saving (js/hymnals.js, css/style.css, README.md)
-
-2026-11-29  10:54  FIX     Hymnals video pausing when you change pages: since the loading state was added, every visit to the Hymnals page opened ALL saved videos again to check them, right while the playing video was restarting. A video is now checked only when you add it; its length and warnings are remembered (videos saved earlier are read once, only while nothing is playing).
-
-2026-11-29  13:10  ADD  Online preaching lessons (Firebase): Preaching page has Save online (title, preacher, church, abbreviation, optional date) and Online lessons (search, open, follow). Changing a saved lesson needs its edit code; every change is kept in a history with who changed it, and older versions can be restored. The writer's browser shows a notice when the lesson is edited. firestore.rules must be published in the Firebase console (js/lessons.js, js/preaching.js, js/nav.js, preaching.html, css/style.css, vercel.json, firestore.rules, README.md, SECURITY.md)
-
-2026-11-29  14:04  ADD  Online lessons list can be sorted: recently changed (default), newest or oldest saved, date preached (newest or oldest, lessons without a date last), title, preacher or church A to Z. The choice is remembered (js/lessons.js, css/style.css, README.md)
-
-2026-11-30  07:51  FIX  API key concern (Firebase / Google Cloud settings only, no code changed). PROBLEM: GitHub sent a 'Secrets detected' alert for the Google API key in js/lessons.js (commit 2ffee7b). CHECKED: it is the Firebase web key of project sbvc-new, which the browser needs and which is public by design; it is the only Google key found in the code and Git history; Gemini refused it. DONE in Google Cloud Console > project sbvc-new > APIs & Services > Credentials > this key: (1) API restrictions reduced from the default 25 APIs to the ones for Firestore (recommended: Cloud Firestore, Cloud Datastore, Firebase Management, Cloud Logging); Firebase AI Logic is not needed. (2) Website restriction added: https://sbvc-new.vercel.app. TESTED: the sign-in service is now blocked by the key; it also refused a request from another website; Gemini is still refused; Online lessons loaded on the live site. NOTE: Firestore still accepts requests from any website, so the lessons are protected by firestore.rules, not by the key; adding spam lessons is still possible (Firebase App Check could reduce it, not set up). The key was not replaced or hidden (encoding it would not protect it). If the app later uses another Firebase service, allow its API on the key. Never put a Gemini key, service account key or password in the site files. The GitHub alert can be closed as 'Won't fix'.
-
-2026-11-30  07:58  ADD  GitHub Wiki published (https://github.com/Mejez6603/SBVC-NEW/wiki): Home, 9 user guide pages, a Developer Guide and a Site Owner Guide, with a side menu and footer. The wiki is kept apart from the code (its own Git repository, SBVC-NEW.wiki.git), so update it too when a feature changes.
-
-2026-11-30  08:13  ADD  GitHub project files: issue forms (bug, Bible or hymn text correction, idea) and a pull request checklist (.github/), SUPPORT.md, THIRD_PARTY_NOTICES.md (libraries, fonts, Bible translations, hymns, services; NOTE: permission for TCB2015 and the hymns is NOT confirmed). README: links to the wiki, help and notices, Firebase added, outdated lines about online use corrected. SECURITY.md: direct private report link and the About form as the other way. CONTRIBUTING.md: links to the forms and notices
-
-2026-12-01 12:48AM Update and adding missing verses in Deuteronomy.js (Ronigan)
-2026-12-01 1:35AM Update and adding missing verses in TCB Esther.js (Ronigan)
-2026-12-01 5:00PM to 6:24PM Checking the missing verses on KJV Joshua, judges,1samuel,2samuel,1kings,2kings,1Chronicles,2Chornicles,Ezra and Nehemiah (Ronigan)
-1:18AM Checking missing verses on KJV Esther, Job, Pslams, Proverbs, Ecclesiastes, Song of Solomon (Ronigan)
-2026-12-05 3:41PM Checking missing Verses on KJV Isaiah, Jeremiah, Lamentation, Ezekiel (Ronigan)
-2026-12-05 4:01PM Fixing Error on TCB Lamentation.js(Ronigan)
-2026-12-03 19:17 TCB updated psalms.js missing chapters (Clod)
-2026-12-07 1:55PM Checking missing Verses on KJV Daniel, Hosea, Joel , Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi (Ronigan)
-2026-12-08 1:20PM Checking missing Verses on KJV Matthew, Mark, Luke, John, Acts, Romans, 1Corinthians, 2Corinthains (Ronigan)
 HOW TO ADD A NEW ENTRY
 ----------------------
-Add one new line at the bottom with today's date, the time, a type, and a short description of what changed
-and why. Keep it in plain words.
+1. Pull first (git pull), so you have the newest log.
+2. Today's heading already at the bottom?  Add your line under it.
+   No heading for today yet?  Add one with the next version (see VERSION NUMBERS), then change
+   "Current version" at the top and add a line to VERSION SUMMARY.
+3. If you add something NEW on a day that so far had only fixes, raise today's MINOR number instead
+   (for example v0.6.1 becomes v0.7.0), in the heading, at the top and in the summary.
+4. One line per change: time (24-hour), type, what changed in plain words, the files, and your name:
+     14:30  TEXT     Corrected spelling in Genesis chapter 3 (data/bible/tcb/genesis.js) (Your name)

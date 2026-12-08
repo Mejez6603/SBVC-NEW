@@ -98,13 +98,23 @@ Use **Backup** first if your browser has slides you want to keep.
 
 ## Update log
 
-Every change gets a line in [`UPDATE_LOG.txt`](UPDATE_LOG.txt). Add it **above** the heading `HOW TO ADD A NEW ENTRY`, with a blank line between entries:
+Every change gets a line in [`UPDATE_LOG.txt`](UPDATE_LOG.txt). Pull first, so you have the newest log.
+
+The log has **one version per day of work**, written `vMAJOR.MINOR.PATCH` (for example `v0.6.5`):
+
+- **Today's heading is already at the bottom:** add your line under it.
+- **No heading for today yet:** add one with the next version, then update **Current version** at the top and the **VERSION SUMMARY**.
+  - Only fixes, Bible or hymn text corrections or checks: raise the last number (`v0.6.5` → `v0.6.6`).
+  - Something new added: raise the middle number and set the last to 0 (`v0.6.5` → `v0.7.0`).
+  - The first number stays 0 until the team agrees SBVC is ready for church services (`v1.0.0`).
+
+Write one line per change, under today's heading, **above** `HOW TO ADD A NEW ENTRY`:
 
 ```
-2026-11-28  14:30  FIX  Corrected spelling in Genesis chapter 3 (data/bible/tcb/genesis.js) (Your name)
+  14:30  TEXT     Corrected spelling in Genesis chapter 3 (data/bible/tcb/genesis.js) (Your name)
 ```
 
-That is the date, time, type (`NEW`, `ADD`, `CHANGE`, `FIX`, `REMOVE` or `SECURITY`), what changed in plain words, the files, and your name.
+That is the time (24-hour), the type (`NEW`, `ADD`, `CHANGE`, `FIX`, `REMOVE`, `SECURITY`, `TEXT` for Bible or hymn text, `CHECK` for text checks, or `NOTE`), what changed in plain words, the files, and your name.
 
 If your change adds or changes a feature, update the [README](README.md) too.
 
