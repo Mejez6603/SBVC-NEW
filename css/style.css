@@ -494,6 +494,16 @@ body.pvw { margin: 0; height: 100vh; display: flex; flex-direction: column; over
 .pvw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .pvw-grid .pv-num { font-size: 14px; }
 .pvw-empty { display: flex; align-items: center; justify-content: center; height: 100%; padding: 10px; text-align: center; color: var(--muted-foreground); font-size: 15px; }
+.pvw-help { margin-top: 16px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: hsl(222 40% 8%); font-size: 13px; line-height: 1.5; color: var(--muted-foreground); }
+.pvw-help summary { cursor: pointer; font-weight: 600; color: var(--foreground); font-size: 14px; }
+.pvw-help p { margin: 8px 0; }
+.pvw-help b { color: var(--foreground); }
+.pvw-help ul { margin: 4px 0 10px; padding-left: 18px; }
+.pvw-help li { margin: 2px 0; }
+.pvw-keys { border-collapse: collapse; margin: 6px 0 4px; }
+.pvw-keys td { padding: 3px 12px 3px 0; vertical-align: top; }
+.pvw-help kbd { display: inline-block; min-width: 18px; padding: 1px 6px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: hsl(217 33% 14%); color: var(--foreground); font-family: inherit; font-size: 12px; line-height: 1.4; text-align: center; }
+.pvw-tip { font-size: 12px; }
 
 /* ---------- Live button (top right) + panel ---------- */
 .livebtn { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border-radius: 14px; cursor: pointer; font: inherit; font-size: 13px; color: var(--muted-foreground); background: transparent; border: 1px solid var(--border); }

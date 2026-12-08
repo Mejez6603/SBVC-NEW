@@ -126,8 +126,16 @@
     var k = e.key, d = 0;
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') d = 1;
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') d = -1;
+    else if (k === 'Home') d = -100000; // step() stops at the first / last slide
+    else if (k === 'End') d = 100000;
+    else if (k === 'f' || k === 'F') { e.preventDefault(); S.setRaw(K.fullscreen, String(Date.now())); return; } // the presentation window goes fullscreen
     if (d) { e.preventDefault(); step(d); }
   });
+
+  // the "About this page" box: open or folded, remembered
+  var HELP = 'sbvc-presenter-help';
+  if (S.getRaw(HELP) === 'closed') $('pvwHelp').open = false;
+  $('pvwHelp').addEventListener('toggle', function () { S.setRaw(HELP, $('pvwHelp').open ? 'open' : 'closed'); });
 
   // slide size on the right (remembered)
   var size = parseInt(S.getRaw(SIZE), 10) || 260;

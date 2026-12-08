@@ -30,7 +30,7 @@ VERSION SUMMARY
   v0.6.2  2026-12-03  TCB Psalms: missing chapters added.
   v0.6.3  2026-12-05  KJV verse checks; TCB Lamentations fixed.
   v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
-  v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page.
+  v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page with help.
 
 
 v0.1.0  -  2026-11-24
@@ -271,6 +271,7 @@ v0.7.0  -  2026-12-08
   18:33  FIX      Bible chapter list: clicking a chapter no longer makes the list jump so the chosen chapter lands at the bottom edge (seen in Psalms past chapter 39). The list now stays where it was. (js/controller.js)
   18:56  NEW      Presenter View pop-out: a new icon button next to "Presenter View" (Preaching and PowerPoint pages) opens it in its own window with a big "On screen" slide, the next slide, and every slide at a size you choose (slider). Click a slide to show it; Prev / Next and the arrow keys move the screen; drag the line in the middle to resize. (presenter.html, js/presenter.js, js/preaching.js, js/state.js, js/live.js, css/style.css, preaching.html, powerpoint.html, about.html)
   19:07  CHANGE   Presenter View is now an ordinary page in the top menu (after PowerPoint) instead of a separate pop-up window. It works on its own: clicking a slide, Prev / Next and the arrow keys put slides on the screen even when the Preaching page is closed (an open Preaching / PowerPoint page follows along). A Preaching / PowerPoint switch picks the slides; by default it shows the ones on the screen. The pop-out icon now opens it in a new tab. (js/nav.js, presenter.html, js/presenter.js, js/preaching.js, js/state.js, js/live.js, css/style.css, preaching.html, powerpoint.html, about.html)
+  19:14  ADD      Presenter View: an "About this page" box under the Next slide with what the page is for, how to use it and the keyboard shortcuts (it can be folded away and remembers that). New keys: Home / End for the first / last slide, F to make the presentation window fullscreen. (presenter.html, js/presenter.js, css/style.css)
 
 
 HOW TO ADD A NEW ENTRY
