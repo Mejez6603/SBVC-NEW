@@ -5,6 +5,7 @@
     ['hymnals.html', 'Hymnals'],
     ['preaching.html', 'Preaching'],
     ['powerpoint.html', 'PowerPoint'],
+    ['presenter.html', 'Presenter View'],
     ['about.html', 'About']
   ];
   // the online site shows addresses without .html (cleanUrls in vercel.json), START.bat keeps it

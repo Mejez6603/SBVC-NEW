@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="pvw">
-  <!-- Presenter View in its own window: big "on screen" slide, the next slide, and every slide large enough to read -->
+  <!-- Presenter View page (in the top menu): big "on screen" slide, the next slide, and every slide large enough to read -->
+  <header id="topnav" class="topnav"></header>
   <header class="pvw-bar">
     <b id="pvwTitle">Presenter View</b>
     <span class="pvw-status" id="pvwStatus"></span>
+    <span class="pvw-seg" id="pvwDeck" title="Which slides to show"><button type="button" data-deck="preaching">Preaching</button><button type="button" data-deck="powerpoint">PowerPoint</button></span>
     <span class="pvw-tools">
       <button class="btn outline sm" id="pvwPrev" title="Previous slide on the screen (Left arrow)">&#9664; Prev</button>
       <button class="btn outline sm" id="pvwNext" title="Next slide on the screen (Right arrow)">Next &#9654;</button>
@@ -34,7 +36,9 @@
       <div class="pvw-grid" id="pvwGrid"></div>
     </section>
   </div>
+  <div id="toast" class="toast" hidden></div>
   <script src="js/state.js"></script>
+  <script src="js/nav.js"></script>
   <script src="js/slide.js"></script>
   <script src="js/presenter.js"></script>
 </body>

@@ -1466,21 +1466,13 @@
     var m = S.getJSON(K.remoteStep, null);
     if (m && (m.d === 1 || m.d === -1) && Date.now() - m.t < 3000) clickerStep(m.d);
   });
-  // Presenter View in its own window (presenter.html): bigger slides; a slide clicked there comes back here
+  // the Presenter View page (presenter.html, also in the top menu) in a new browser tab, showing these slides.
+  // A slide clicked there changes DK.live, which this page follows (the S.onChange handler further down).
   $('pvPop').onclick = function () {
-    var w = window.open('presenter.html?deck=' + DK.type, 'presenter-' + DK.type, 'width=1280,height=760');
-    if (!w) S.toast('Window blocked', 'Allow pop-ups for this site to open the Presenter View window.');
+    var w = window.open('presenter.html?deck=' + DK.type, 'sbvc-presenter');
+    if (!w) S.toast('Tab blocked', 'Allow pop-ups for this site, or use Presenter View in the top menu.');
     else w.focus();
   };
-  S.onChange(function (key) {
-    if (key !== K.presenterGo) return;
-    var m = S.getJSON(K.presenterGo, null);
-    if (!m || m.deck !== DK.type || Date.now() - m.t > 3000) return;
-    var i = -1;
-    deck.slides.forEach(function (s, k) { if (s.id === m.id) i = k; });
-    if (i < 0 && deck.slides[m.i]) i = m.i;
-    if (i >= 0) goLive(i); // like clicking it in the Presenter View tab: the slide you are editing stays
-  });
   $('tShow').onclick = function () { goLive(deck.current); };
   window.addEventListener('resize', function () { if ($('paneView').classList.contains('on')) pvNodes.forEach(function (n, i) { paintPv(i); }); });
   $('tUndo').onclick = undo;

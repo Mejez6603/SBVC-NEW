@@ -1,13 +1,26 @@
-/* Presenter View in its own window (opened from the Preaching or PowerPoint page with the pop-out button).
+/* Presenter View page (top menu, or the pop-out button on the Preaching / PowerPoint pages).
  * Shows the slide on the screen, the next slide, and every slide at a size you choose.
- * Clicking a slide asks the page that opened it to put that slide on the screen. */
+ * Clicking a slide puts it on the screen by itself; an open Preaching / PowerPoint page follows along. */
 (function () {
   'use strict';
   var S = window.SBVC;
   var K = S.KEYS;
-  var ppt = /(^|[?&])deck=powerpoint(&|$)/.test(location.search);
-  var DK = ppt ? { deck: K.pptDeck, live: K.pptLive, type: 'powerpoint', name: 'PowerPoint' }
-               : { deck: K.preachDeck, live: K.preachLive, type: 'preaching', name: 'Preaching' };
+  var DECKS = {
+    preaching: { deck: K.preachDeck, live: K.preachLive, type: 'preaching', name: 'Preaching' },
+    powerpoint: { deck: K.pptDeck, live: K.pptLive, type: 'powerpoint', name: 'PowerPoint' }
+  };
+  // ?deck=... (the pop-out button) or the switch picks the slides; otherwise show the ones on the screen
+  var m = /(^|[?&])deck=(preaching|powerpoint)(&|$)/.exec(location.search);
+  var chosen = m ? m[2] : null;
+  var DK;
+  function pickDeck() {
+    var t = chosen || (S.getRaw(K.contentType) === 'powerpoint' ? 'powerpoint' : 'preaching');
+    var changed = !DK || DK.type !== t;
+    DK = DECKS[t];
+    document.title = 'SBVC - Presenter View (' + DK.name + ')';
+    document.querySelectorAll('#pvwDeck button').forEach(function (b) { b.classList.toggle('on', b.dataset.deck === t); });
+    return changed;
+  }
   var SIZE = 'sbvc-presenter-size';
   var SPLIT = 'sbvc-presenter-split';
   var $ = function (id) { return document.getElementById(id); };
@@ -18,8 +31,10 @@
     return e;
   }
 
-  document.title = 'SBVC - Presenter View (' + DK.name + ')';
-  $('pvwTitle').textContent = 'Presenter View - ' + DK.name;
+  pickDeck();
+  document.querySelectorAll('#pvwDeck button').forEach(function (b) {
+    b.onclick = function () { chosen = b.dataset.deck; if (pickDeck()) { lastSlides = null; draw(); } };
+  });
 
   function deck() {
     var d = S.getJSON(DK.deck, null);
@@ -56,7 +71,7 @@
         it.title = 'Click to show slide ' + (i + 1) + ' on the screen';
         it.appendChild(el('div', 'pv-thumb'));
         it.appendChild(el('div', 'pv-num', String(i + 1)));
-        it.onclick = function () { show(i, sl.id); };
+        it.onclick = function () { show(i); };
         grid.appendChild(it);
         return it;
       });
@@ -84,19 +99,30 @@
     items.forEach(function (n, i) { paint(n.querySelector('.pv-thumb'), d.slides[i]); });
   }
 
-  // ask the Preaching / PowerPoint page to put a slide on the screen
-  function show(i, id) {
-    // the click happened here, so open the projector window from here (the other page may not be allowed to)
-    if (S.getRaw(K.contentType) !== DK.type || liveIndex(deck()) < 0) {
-      try { window.open('present.html', 'present'); } catch (e) { /* blocked: the page still tries */ }
+  // put a slide on the screen (the same two values the Preaching / PowerPoint page writes; an open one follows along)
+  function show(i) {
+    if (!deck().slides[i]) return;
+    // nothing of these slides on the screen yet: open the presentation window, like "Show this slide" does
+    if (liveIndex(deck()) < 0) {
+      var w = null;
+      try { w = window.open('present.html', 'present'); } catch (e) { /* blocked */ }
+      if (!w) S.toast('Window blocked', 'Allow pop-ups for this site to open the presentation window.');
     }
-    S.setJSON(K.presenterGo, { deck: DK.type, i: i, id: id, t: Date.now(), n: Math.random() });
+    S.setRaw(DK.live, String(i));
+    S.setRaw(K.contentType, DK.type);
   }
-  function step(d) { S.setJSON(K.remoteStep, { d: d, t: Date.now(), n: Math.random() }); }
+  function step(d) {
+    var dd = deck(), li = liveIndex(dd);
+    if (li < 0) return; // nothing on the screen: click a slide first
+    var j = Math.max(0, Math.min(dd.slides.length - 1, li + d));
+    if (j !== li) S.setRaw(DK.live, String(j));
+  }
   $('pvwPrev').onclick = function () { step(-1); };
   $('pvwNext').onclick = function () { step(1); };
   document.addEventListener('keydown', function (e) {
-    if (e.target && e.target.tagName === 'INPUT') return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key, d = 0;
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') d = 1;
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') d = -1;
@@ -136,6 +162,7 @@
   window.addEventListener('resize', redraw);
 
   S.onChange(function (key) {
+    if (key === K.contentType && pickDeck()) lastSlides = null; // following the screen: the other slides page took it
     if (key === null || key === DK.deck || key === DK.live || key === K.contentType) draw();
     else if (key === K.preachImages) redraw();
   });
