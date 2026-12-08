@@ -1,4 +1,4 @@
-(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"]= {
+(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"]={
 "1": {
         "1": "Paano ito nangyari sa lungsod na dating siksikan sa tao, ngayoʼy nag-iisa na lang. Ang dating tanyag sa lahat ng bansa ay tulad na ng isang biyuda. Ang dating reyna ng mga lalawigan ay isa na ngayong alipin.",
         "2": "Gabi-gabi siyang umiiyak, at halos mabasa na ng luha ang kanyang pisngi. Wala man lang isa sa mga minamahal niya ang umaliw sa kanya. Ipinagkanulo siya ng lahat ng kaibigan niya, at itinuring na kaaway.",
@@ -113,11 +113,7 @@
         "63": "Masdan mo ang kanilang pag-upo at pagtayo; ako ang kanilang kanta.",
         "64": "Bigyan mo sila ng ganti, O PANGINOON, ayon sa gawa ng kanilang mga kamay.",
         "65": "Bigyan mo sila ng matigas na puso; ang iyong sumpa ay sumakanila.",
-<<<<<<< HEAD
-        "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON.”"
-=======
         "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON."
->>>>>>> 3312552ffc849accd7056540db0d45ee4e19aff7
     },
     "4": {
         "1": "Paano nangitim ang ginto! Paano nagbago ang pinakamainam na ginto! Ang mga banal na bato ay ikinalat sa bawat kanto ng lansangan.",
@@ -167,4 +163,4 @@
         "21": "Ibalik mo kami sa iyo, O PANGINOON, at kami ay babalik. Ibalik mo ang aming mga araw tulad ng dati.",
         "22": "Maliban kung lubusan mo kaming itinakwil, at labis kang nagagalit sa amin."
     }
-};
+}
