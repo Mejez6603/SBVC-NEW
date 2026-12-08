@@ -1466,6 +1466,13 @@
     var m = S.getJSON(K.remoteStep, null);
     if (m && (m.d === 1 || m.d === -1) && Date.now() - m.t < 3000) clickerStep(m.d);
   });
+  // the Presenter View page (presenter.html, also in the top menu) in a new browser tab, showing these slides.
+  // A slide clicked there changes DK.live, which this page follows (the S.onChange handler further down).
+  $('pvPop').onclick = function () {
+    var w = window.open('presenter.html?deck=' + DK.type, 'sbvc-presenter');
+    if (!w) S.toast('Tab blocked', 'Allow pop-ups for this site, or use Presenter View in the top menu.');
+    else w.focus();
+  };
   $('tShow').onclick = function () { goLive(deck.current); };
   window.addEventListener('resize', function () { if ($('paneView').classList.contains('on')) pvNodes.forEach(function (n, i) { paintPv(i); }); });
   $('tUndo').onclick = undo;

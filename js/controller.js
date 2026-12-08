@@ -164,8 +164,14 @@
     if (active) scrollWithin(active, 'nearest');
   }
 
+  var chaptersShownFor = null;
   function renderChapters() {
     var host = $('chapters');
+    // same book: keep the list where the user left it (rebuilding resets it to the top,
+    // and the selected chapter would then jump to the bottom edge)
+    var old = host.querySelector('.scroll');
+    var keep = old && chaptersShownFor === sel.book ? old.scrollTop : null;
+    chaptersShownFor = sel.book;
     host.textContent = '';
     if (!sel.book) {
       host.appendChild(el('p', 'empty', 'Select a book'));
@@ -185,8 +191,9 @@
     }
     list.appendChild(wrap);
     host.appendChild(list);
+    if (keep !== null) list.scrollTop = keep;
     var active = host.querySelector('.item.sel');
-    if (active) scrollWithin(active, 'nearest');
+    if (active) scrollWithin(active, keep === null ? 'center' : 'nearest');
   }
 
   /* ------------------------------------------------------------------ *
