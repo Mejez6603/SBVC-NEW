@@ -1,6 +1,6 @@
 ﻿SBVC - UPDATE LOG AND VERSION HISTORY
 =====================================
-Current version: v0.6.5 (2026-12-08)
+Current version: v0.7.0 (2026-12-08)
 
 Every change to SBVC is recorded here, oldest at the top and newest at the BOTTOM.
 The same log is kept in UPDATE_LOG.xlsx (Excel). Add every change to BOTH files.
@@ -30,7 +30,7 @@ VERSION SUMMARY
   v0.6.2  2026-12-03  TCB Psalms: missing chapters added.
   v0.6.3  2026-12-05  KJV verse checks; TCB Lamentations fixed.
   v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
-  v0.6.5  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix.
+  v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View in its own window.
 
 
 v0.1.0  -  2026-11-24
@@ -259,7 +259,7 @@ v0.6.4  -  2026-12-07
 ---------------------
   13:55  CHECK    Checking missing Verses on KJV Daniel, Hosea, Joel , Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi (Ronigan)
 
-v0.6.5  -  2026-12-08
+v0.7.0  -  2026-12-08
 ---------------------
   13:20  CHECK    Checking missing Verses on KJV Matthew, Mark, Luke, John, Acts, Romans, 1Corinthians, 2Corinthains (Ronigan)
   13:48  CHANGE   UPDATE_LOG.txt now has version numbers (vMAJOR.MINOR.PATCH, one version per day of work), a version summary at the top, one type per line (new types TEXT, CHECK, NOTE) and 24-hour times. All earlier entries kept; times put in order; leftover merge markers removed (UPDATE_LOG.txt, CONTRIBUTING.md, README.md)
@@ -269,6 +269,7 @@ v0.6.5  -  2026-12-08
   14:41  CHANGE   Excel log: the Files column is filled in for all 145 earlier entries, taken from the file names in each entry, the Git history (Bible text edits) and the page each feature belongs to. Check-only entries say "None (check only)" (UPDATE_LOG.xlsx, UPDATE_LOG.txt)
   15:10  CHANGE   Benjamin-Tan02's ADB1905 work added to both logs (10 entries). His report logs/adb logs PA1.txt has no dates, so the dates and times come from his Git commits. (UPDATE_LOG.txt, UPDATE_LOG.xlsx)
   18:33  FIX      Bible chapter list: clicking a chapter no longer makes the list jump so the chosen chapter lands at the bottom edge (seen in Psalms past chapter 39). The list now stays where it was. (js/controller.js)
+  18:56  NEW      Presenter View pop-out: a new icon button next to "Presenter View" (Preaching and PowerPoint pages) opens it in its own window with a big "On screen" slide, the next slide, and every slide at a size you choose (slider). Click a slide to show it; Prev / Next and the arrow keys move the screen; drag the line in the middle to resize. (presenter.html, js/presenter.js, js/preaching.js, js/state.js, js/live.js, css/style.css, preaching.html, powerpoint.html, about.html)
 
 
 HOW TO ADD A NEW ENTRY

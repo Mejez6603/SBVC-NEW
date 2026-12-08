@@ -4,6 +4,7 @@
 
   var KEYS = {
     remoteStep: 'sbvc-remote-step', // a next / previous key pressed on the projector window
+    presenterGo: 'sbvc-presenter-go', // a slide clicked in the separate Presenter View window {deck, i, id, t}
     theme: 'sbvc-theme',
     passage: 'sbvc-passage',
     bg: 'sbvc-background-color',

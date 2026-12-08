@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SBVC - Presenter View</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link href="fonts/fonts.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pvw">
+  <!-- Presenter View in its own window: big "on screen" slide, the next slide, and every slide large enough to read -->
+  <header class="pvw-bar">
+    <b id="pvwTitle">Presenter View</b>
+    <span class="pvw-status" id="pvwStatus"></span>
+    <span class="pvw-tools">
+      <button class="btn outline sm" id="pvwPrev" title="Previous slide on the screen (Left arrow)">&#9664; Prev</button>
+      <button class="btn outline sm" id="pvwNext" title="Next slide on the screen (Right arrow)">Next &#9654;</button>
+      <label class="pvw-size" title="Make the slide pictures on the right bigger or smaller">
+        Slide size <input type="range" id="pvwSize" min="160" max="520" step="20">
+      </label>
+    </span>
+  </header>
+  <div class="pvw-main">
+    <section class="pvw-left">
+      <div class="pvw-label">On screen</div>
+      <div class="pvw-big pv-thumb" id="pvwNow"></div>
+      <div class="pvw-label">Next</div>
+      <div class="pvw-next pv-thumb" id="pvwNextSlide"></div>
+    </section>
+    <div class="pvw-split" id="pvwSplit" title="Drag to resize"></div>
+    <section class="pvw-right">
+      <div class="pvw-grid" id="pvwGrid"></div>
+    </section>
+  </div>
+  <script src="js/state.js"></script>
+  <script src="js/slide.js"></script>
+  <script src="js/presenter.js"></script>
+</body>
+</html>

@@ -470,6 +470,27 @@ body:has(> .app), body:has(> .page) { overflow: hidden; }
 .pv-num { font-size: 11px; font-weight: 600; color: var(--muted-foreground); margin-top: 3px; text-align: center; }
 .pv-item.islive .pv-num { color: #ef4444; }
 .pv-item.islive .pv-num::after { content: " \00b7 on screen"; }
+.pv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pv-head h4 { margin: 0; }
+.pv-pop { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Presenter View in its own window (presenter.html) */
+body.pvw { margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--background); color: var(--foreground); }
+.pvw-bar { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.pvw-status { color: var(--muted-foreground); font-size: 14px; }
+.pvw-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.pvw-size { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; color: var(--muted-foreground); margin-left: 8px; }
+.pvw-main { flex: 1; display: flex; min-height: 0; }
+.pvw-left { width: 58%; min-width: 240px; padding: 14px; overflow-y: auto; box-sizing: border-box; }
+.pvw-split { width: 6px; cursor: col-resize; background: var(--border); flex: none; }
+.pvw-split:hover { background: var(--muted-foreground); }
+.pvw-right { flex: 1; min-width: 0; overflow-y: auto; padding: 14px; }
+.pvw-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground); margin: 4px 0 6px; }
+.pvw-big { border-color: #ef4444; margin-bottom: 14px; }
+.pvw-next { width: 55%; }
+.pvw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.pvw-grid .pv-num { font-size: 14px; }
+.pvw-empty { display: flex; align-items: center; justify-content: center; height: 100%; padding: 10px; text-align: center; color: var(--muted-foreground); font-size: 15px; }
 
 /* ---------- Live button (top right) + panel ---------- */
 .livebtn { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border-radius: 14px; cursor: pointer; font: inherit; font-size: 13px; color: var(--muted-foreground); background: transparent; border: 1px solid var(--border); }
