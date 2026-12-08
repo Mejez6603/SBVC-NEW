@@ -235,7 +235,8 @@ SBVC-NEW/
 ├── THIRD_PARTY_NOTICES.md  Owners and licenses of libraries, fonts, Bible text and hymns
 ├── sitemap.xml         List of pages for search engines
 ├── robots.txt          Tells search engines where the sitemap is
-├── UPDATE_LOG.txt      Change history, newest at the bottom
+├── UPDATE_LOG.txt      Change history and versions (plain text)
+├── UPDATE_LOG.xlsx     The same history in Excel
 ├── css/
 │   └── style.css
 ├── js/
@@ -292,7 +293,7 @@ Ideas, not built yet:
 
 ## Changelog
 
-Current version: **v0.6.5** (2026-12-08). The full history, with a version for each day of work, is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) (newest at the bottom). Highlights:
+Current version: **v0.6.5** (2026-12-08). The full history, with a version for each day of work, is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) and, in Excel, [`UPDATE_LOG.xlsx`](UPDATE_LOG.xlsx). Highlights:
 
 - **2026-11-30** – User guide wiki; issue forms and pull request checklist; support page; third-party notices.
 - **2026-11-29** – Online lessons with edit codes, history and sorting; Hymnals Media Library shows loading status; fix for video pausing when changing pages.

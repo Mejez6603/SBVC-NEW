@@ -3,6 +3,7 @@
 Current version: v0.6.5 (2026-12-08)
 
 Every change to SBVC is recorded here, oldest at the top and newest at the BOTTOM.
+The same log is kept in UPDATE_LOG.xlsx (Excel). Add every change to BOTH files.
 (Times of the first entries are taken from the files' saved times, so they are approximate.)
 
 VERSION NUMBERS: vMAJOR.MINOR.PATCH, for example v0.6.5
@@ -252,6 +253,9 @@ v0.6.5  -  2026-12-08
 ---------------------
   13:20  CHECK    Checking missing Verses on KJV Matthew, Mark, Luke, John, Acts, Romans, 1Corinthians, 2Corinthains (Ronigan)
   13:48  CHANGE   UPDATE_LOG.txt now has version numbers (vMAJOR.MINOR.PATCH, one version per day of work), a version summary at the top, one type per line (new types TEXT, CHECK, NOTE) and 24-hour times. All earlier entries kept; times put in order; leftover merge markers removed (UPDATE_LOG.txt, CONTRIBUTING.md, README.md)
+  14:09  CHANGE   The update log is now also in Excel (UPDATE_LOG.xlsx): one row per change, a Type list with colors, a Versions sheet that counts changes by itself, and a How to Add sheet (UPDATE_LOG.xlsx, CONTRIBUTING.md, README.md, .github/pull_request_template.md)
+  14:18  CHANGE   Excel log made easier to read: new Overview sheet (purpose, current version, sheet links, version rules, type colors, rules), titles and descriptions on every sheet, column hints, each version's rows grouped by a blue line (UPDATE_LOG.xlsx)
+  14:25  FIX      Both logs are used: UPDATE_LOG.txt keeps all entries again and the docs say to add every change to both files. Excel log: frozen rows fixed so the rows above can be scrolled to again (UPDATE_LOG.txt, UPDATE_LOG.xlsx, CONTRIBUTING.md, README.md, .github/pull_request_template.md)
 
 
 HOW TO ADD A NEW ENTRY
@@ -264,3 +268,4 @@ HOW TO ADD A NEW ENTRY
    (for example v0.6.1 becomes v0.7.0), in the heading, at the top and in the summary.
 4. One line per change: time (24-hour), type, what changed in plain words, the files, and your name:
      14:30  TEXT     Corrected spelling in Genesis chapter 3 (data/bible/tcb/genesis.js) (Your name)
+5. Add the same change as a row in UPDATE_LOG.xlsx (see its How to Add sheet).

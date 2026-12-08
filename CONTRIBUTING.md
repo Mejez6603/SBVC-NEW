@@ -98,23 +98,23 @@ Use **Backup** first if your browser has slides you want to keep.
 
 ## Update log
 
-Every change gets a line in [`UPDATE_LOG.txt`](UPDATE_LOG.txt). Pull first, so you have the newest log.
+The log is kept in two files with the same entries. Add every change to **both**:
 
-The log has **one version per day of work**, written `vMAJOR.MINOR.PATCH` (for example `v0.6.5`):
+- [`UPDATE_LOG.txt`](UPDATE_LOG.txt): plain text, easy to read on GitHub and easy to merge. Its end has a short "How to add a new entry" guide.
+- [`UPDATE_LOG.xlsx`](UPDATE_LOG.xlsx): Excel, with rows, colors and version counts. Its **How to Add** sheet has the full steps.
 
-- **Today's heading is already at the bottom:** add your line under it.
-- **No heading for today yet:** add one with the next version, then update **Current version** at the top and the **VERSION SUMMARY**.
-  - Only fixes, Bible or hymn text corrections or checks: raise the last number (`v0.6.5` → `v0.6.6`).
-  - Something new added: raise the middle number and set the last to 0 (`v0.6.5` → `v0.7.0`).
-  - The first number stays 0 until the team agrees SBVC is ready for church services (`v1.0.0`).
+> **Excel files can't be merged.** Pull first, close the file before you pull or push, and agree that only one person edits it at a time. Otherwise someone's rows can be lost.
 
-Write one line per change, under today's heading, **above** `HOW TO ADD A NEW ENTRY`:
+In the Excel file:
 
-```
-  14:30  TEXT     Corrected spelling in Genesis chapter 3 (data/bible/tcb/genesis.js) (Your name)
-```
+1. On the **Update Log** sheet, type in the first empty row under the table. The table grows by itself.
+2. Fill in: **Version**, **Date** (like 2026-12-08), **Time** (24-hour), **Type** (from the list), **What changed** in plain words, **Files**, and your name under **By**.
+3. **One version per day of work** (`vMAJOR.MINOR.PATCH`). For the first change of a new day, use the next version and add a row for it on the **Versions** sheet:
+   - Only fixes, Bible or hymn text corrections or checks: raise the last number (`v0.6.5` → `v0.6.6`).
+   - Something new added: raise the middle number and set the last to 0 (`v0.6.5` → `v0.7.0`).
+   - The first number stays 0 until the team agrees SBVC is ready for church services (`v1.0.0`).
 
-That is the time (24-hour), the type (`NEW`, `ADD`, `CHANGE`, `FIX`, `REMOVE`, `SECURITY`, `TEXT` for Bible or hymn text, `CHECK` for text checks, or `NOTE`), what changed in plain words, the files, and your name.
+Types: `NEW`, `ADD`, `CHANGE`, `FIX`, `REMOVE`, `SECURITY`, `TEXT` (Bible or hymn text), `CHECK` (text checked), `NOTE`.
 
 If your change adds or changes a feature, update the [README](README.md) too.
 
