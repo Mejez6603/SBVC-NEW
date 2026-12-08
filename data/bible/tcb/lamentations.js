@@ -1,4 +1,4 @@
-(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"]={
+(window.SBVC_BIBLE = window.SBVC_BIBLE || {})["tcb/lamentations"]= {
 "1": {
         "1": "Paano ito nangyari sa lungsod na dating siksikan sa tao, ngayoʼy nag-iisa na lang. Ang dating tanyag sa lahat ng bansa ay tulad na ng isang biyuda. Ang dating reyna ng mga lalawigan ay isa na ngayong alipin.",
         "2": "Gabi-gabi siyang umiiyak, at halos mabasa na ng luha ang kanyang pisngi. Wala man lang isa sa mga minamahal niya ang umaliw sa kanya. Ipinagkanulo siya ng lahat ng kaibigan niya, at itinuring na kaaway.",
@@ -21,7 +21,7 @@
         "19": "Tinawag ko ang aking mga minamahal, ngunit ipinagkanulo nila ako. Namatay sa lungsod ang aking mga pari at mga pinuno habang naghahanap sila ng pagkain para mabuhay.",
         "20": "O PANGINOON, tingnan nʼyo po ako! Labis akong nababagabag. Ang puso koʼy gulong-gulo dahil sa aking paghihimagsik. Sa mga lansangan, pinapatay ng mga kaaway ang mga mamamayan ko. At sa loob ng mga bahay, kamatayan din ang sumasalubong.",
         "21": "Makinig kayo sa aking paghihinagpis. Walang sinumang umaliw sa akin. Tuwang-tuwa ang lahat ng aking kaaway dahil sa ginawa nʼyo sa akin. Nawaʼy paratingin nʼyo na ang araw na inyong itinakda, para maranasan din nila ang dinaranas ko.",
-        "22": "Hukuman nʼyo po sila ayon sa lahat ng kasamaan nila, at parusahan nʼyo sila gaya ng pagpaparusa nʼyo sa akin dahil sa lahat ng kasalanan ko. Labis akong naghihinagpis at nanghihina ang aking puso.”
+        "22": "Hukuman nʼyo po sila ayon sa lahat ng kasamaan nila, at parusahan nʼyo sila gaya ng pagpaparusa nʼyo sa akin dahil sa lahat ng kasalanan ko. Labis akong naghihinagpis at nanghihina ang aking puso."
     },
     "2": {
         "1": "Paano ito nangyari sa Zion na binalot ng ulap ng galit ng Panginoon. Itinapon niya mula sa langit ang karangalan ng Israel. Sa araw ng kanyang galit, kinalimutan niya pati ang kanyang tuntungan.",
@@ -45,7 +45,7 @@
         "19": "Bumangon ka sa gabi at manangis. Ipagkatiwala mo sa Panginoon ang bigat ng iyong puso. Itaas mo ang iyong mga kamay sa kanya at manalangin para sa buhay ng iyong mga anak na namamatay sa gutom sa bawat lansangan.",
         "20": "Sabi mo, “O PANGINOON, tingnan nʼyo po kung sino ang ginawan nʼyo nito. Kailangan bang kainin ng mga ina ang kanilang sariling mga anak, ang mga batang kanilang inalagaan? Kailangan bang patayin ang mga pari at propeta sa inyong templo?",
         "21": "Ang mga kabataan at matatanda ay nakahandusay sa mga lansangan. Ang aking mga dalaga at kabataang lalaki ay napatay sa digmaan. Sa araw ng inyong galit, pinatay nʼyo sila; pinatay nʼyo sila nang walang awa.",
-        "22": "Parang nag-imbita kayo ng mga tao para sa pista; ipinadala nʼyo ang mga kaaway para takutin ako sa lahat ng dako. Sa araw ng galit ng PANGINOON, walang nakaligtas o nakatakas. Ang mga batang inalagaan ko at pinalaki ay pinatay ng aking mga kaaway.”
+        "22": "Parang nag-imbita kayo ng mga tao para sa pista; ipinadala nʼyo ang mga kaaway para takutin ako sa lahat ng dako. Sa araw ng galit ng PANGINOON, walang nakaligtas o nakatakas. Ang mga batang inalagaan ko at pinalaki ay pinatay ng aking mga kaaway."
     },
     "3": {
         "1": "Ako ang taong nakaranas ng paghihirap dahil sa parusa ng Dios.",
@@ -113,7 +113,11 @@
         "63": "Masdan mo ang kanilang pag-upo at pagtayo; ako ang kanilang kanta.",
         "64": "Bigyan mo sila ng ganti, O PANGINOON, ayon sa gawa ng kanilang mga kamay.",
         "65": "Bigyan mo sila ng matigas na puso; ang iyong sumpa ay sumakanila.",
+<<<<<<< HEAD
         "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON.”"
+=======
+        "66": "Habulin mo sila sa galit at puksain mo sila mula sa ilalim ng langit ng PANGINOON."
+>>>>>>> 3312552ffc849accd7056540db0d45ee4e19aff7
     },
     "4": {
         "1": "Paano nangitim ang ginto! Paano nagbago ang pinakamainam na ginto! Ang mga banal na bato ay ikinalat sa bawat kanto ng lansangan.",
@@ -135,7 +139,7 @@
         "17": "Ang aming mga mata ay pagod na sa paghahanap ng tulong na walang kabuluhan. Sa aming pagbabantay, nagbantay kami para sa isang bansa na hindi makapagliligtas.",
         "18": "Binabantayan nila ang aming mga hakbang kaya hindi kami makalakad sa aming mga lansangan. Malapit na ang aming wakas, tapos na ang aming mga araw; sapagkat dumating na ang aming wakas.",
         "19": "Ang aming mga mang-uusig ay mas mabilis kaysa sa mga agila sa langit. Hinabol nila kami sa mga bundok; inabangan nila kami sa disyerto.",
-        "20": "Ang pinahiran ng PANGINOON, ang hininga ng aming mga butas ng ilong, ay nahuli sa kanilang mga bitag, na tungkol sa kanya ay sinabi namin, “Sa ilalim ng kanyang lilim kami ay mabubuhay sa gitna ng mga bansa.”",
+        "20": "Ang pinahiran ng PANGINOON, ang hininga ng aming mga butas ng ilong, ay nahuli sa kanilang mga bitag, na tungkol sa kanya ay sinabi namin, “Sa ilalim ng kanyang lilim kami ay mabubuhay sa gitna ng mgabansa.”",
         "21": "Magalak at matuwa ka, O anak na babae ng Edom, na naninirahan sa lupain ng Uz. Ang saro ay daraan din sa iyo; ikaw ay malalasing at maghuhubad.",
         "22": "Tapos na ang iyong parusa, O anak na babae ng Zion; hindi ka na niya dadalhin pa sa pagkabihag. Parurusahan niya ang iyong kasamaan, O anak na babae ng Edom; ilalantad niya ang iyong mga kasalanan."
     },
@@ -163,4 +167,4 @@
         "21": "Ibalik mo kami sa iyo, O PANGINOON, at kami ay babalik. Ibalik mo ang aming mga araw tulad ng dati.",
         "22": "Maliban kung lubusan mo kaming itinakwil, at labis kang nagagalit sa amin."
     }
-}
+};
