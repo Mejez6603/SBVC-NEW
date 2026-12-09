@@ -2357,12 +2357,12 @@ window.SBVC_HYMNS_TL=[
       "At sakanya ay sa salubong Maaring ngayon.",
       "",
       "III",
-      "Tayo Kaya'y maratnang tapat, Kung dumating Ngayon?"
+      "Tayo Kaya'y maratnang tapat, Kung dumating Ngayon?",
       "Naghihintay nang nagagalak, Kung dumating Ngayon?",
       "Palatandaa'y nagbabadya,",
       "Pagdating Niya ay malapit na Handa ka ba na sumalubong Kung dumating ngayon?"
     ]
   }
 
-  ]
+  ];
   
