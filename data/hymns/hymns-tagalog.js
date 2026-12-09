@@ -2335,10 +2335,10 @@ window.SBVC_HYMNS_TL=[
       "Bawat kaloob Niya'y dakilang tunay, Lalo na ang dulot na kaligtasan;",
       "Ligayang ganap ang matatamasa Kung si Cristo ay atin nang makita."
     ]
-  }
+  },
 
 {
-  "number":81,
+  "number": 81,
   "title": "Si Jesucristo'y Magbabalik (What If It Were Today)",
   "lyrics": [
       "I",
@@ -2354,8 +2354,6 @@ window.SBVC_HYMNS_TL=[
       "Tayo Kaya'y maratnang tapat, Kung dumating Ngayon?",
       "Naghihintay nang nagagalak, Kung dumating Ngayon?",
       "Palatandaa'y nagbabadya, Pagdating Niya ay malapit na Handa ka ba na sumalubong Kung dumating ngayon?"
-
-
   ]
 }
 
