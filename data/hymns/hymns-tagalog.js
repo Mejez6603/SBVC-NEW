@@ -2337,7 +2337,7 @@ window.SBVC_HYMNS_TL=[
     ]
   },
 
-{
+  {
   "number": 81,
   "title": "Si Jesucristo'y Magbabalik (What If It Were Today)",
   "lyrics": [
@@ -2355,7 +2355,8 @@ window.SBVC_HYMNS_TL=[
       "Naghihintay nang nagagalak, Kung dumating Ngayon?",
       "Palatandaa'y nagbabadya, Pagdating Niya ay malapit na Handa ka ba na sumalubong Kung dumating ngayon?"
   ]
-}
+  }
+
 
   ];
   
