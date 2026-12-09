@@ -275,6 +275,7 @@ v0.7.0  -  2026-12-08
 
 
 2026-12-08 19:25 TCB updated colossians.js (Clod)
+2026-12-10 2:33AM CHECK Checking the Hymnal 1-50 Complete has no Problem  English and Tagalog 1-20 Complete has no Problem (Ronigan) 
 HOW TO ADD A NEW ENTRY
 ----------------------
 1. Pull first (git pull), so you have the newest log.
