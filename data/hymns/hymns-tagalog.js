@@ -2336,35 +2336,33 @@ window.SBVC_HYMNS_TL=[
       "Ligayang ganap ang matatamasa Kung si Cristo ay atin nang makita."
     ]
   },
-
   {
-  "number": 81,
-     "title": "Si Jesucristo'y Magbabalik (What If It Were Today)",
-     "lyrics": [
+    "number": 81,
+    "title": "Si Jesucristo'y Magbabalik (What If It Were Today)",
+    "lyrics": [
       "I",
-      "Si JesuCristo'y Magbabalik, 
-      "Maaring ngayon",
-      "Upang magharing walang patid,", 
+      "Si JesuCristo'y Magbabalik,",
+      "Maaring ngayon,",
+      "Upang magharing walang patid,",
       "Maaring ngayon;",
       "Susunduin tayong tinubos,",
       "Buhat sa sala ay kinupkop;",
       "Handa ka ba na sumalubong kung darating ngayon?",
       "",
       "II",
-      "Ang Kasama'y magwawakas",
-      "Sana'y ngayon na nga, Ang kahirapan ay lilipas, 
+      "Ang Kasama'y magwawakas,",
+      "Sana'y ngayon na nga, Ang kahirapan ay lilipas",
       "Sana'y ngayon na nga;",
-      "Bawat ligtas na pumanaw na Ang unang ibabangon Niya,", 
+      "Bawat ligtas na pumanaw na Ang unang ibabangon Niya,",
       "At sakanya ay sa salubong Maaring ngayon.",
       "",
-      "III"
-      "Tayo Kaya'y maratnang tapat, Kung dumating Ngayon?",
+      "III",
+      "Tayo Kaya'y maratnang tapat, Kung dumating Ngayon?"
       "Naghihintay nang nagagalak, Kung dumating Ngayon?",
-      "Palatandaa'y nagbabadya,", 
+      "Palatandaa'y nagbabadya,",
       "Pagdating Niya ay malapit na Handa ka ba na sumalubong Kung dumating ngayon?"
     ]
   }
 
-
-  ];
+  ]
   
