@@ -2349,7 +2349,7 @@ window.SBVC_HYMNS_TL=[
 		  "Ang Kasama'y magwawakas, Sana'y ngayon na nga, Ang kahirapan ay lilipas, Sana'y ngayon na nga;",
 		  "Bawat ligtas na pumanaw na Ang unang ibabangon Niya, At sakanya ay sa salubong Maaring ngayon.",
 		  "",
-		  "III"
+		  "III",
 		  "Tayo Kaya'y maratnang tapat, Kung dumating Ngayon?",
 		  "Naghihintay nang nagagalak, Kung dumating Ngayon?",
 		  "Palatandaa'y nagbabadya, Pagdating Niya ay malapit na Handa ka ba na sumalubong Kung dumating ngayon?"
