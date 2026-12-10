@@ -1,6 +1,6 @@
 ﻿SBVC - UPDATE LOG AND VERSION HISTORY
 =====================================
-Current version: v0.7.0 (2026-12-08)
+Current version: v0.8.0 (2026-12-10)
 
 Every change to SBVC is recorded here, oldest at the top and newest at the BOTTOM.
 The same log is kept in UPDATE_LOG.xlsx (Excel). Add every change to BOTH files.
@@ -31,6 +31,7 @@ VERSION SUMMARY
   v0.6.3  2026-12-05  KJV verse checks; TCB Lamentations fixed.
   v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
   v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page with help.
+  v0.8.0  2026-12-10  Tagalog hymn 81 added; Tagalog hymn list loads again.
 
 
 v0.1.0  -  2026-11-24
@@ -275,6 +276,9 @@ v0.7.0  -  2026-12-08
 
 
 2026-12-08 19:25 TCB updated colossians.js (Clod)
+
+v0.8.0  -  2026-12-10
+---------------------
 2026-12-10 2:33AM CHECK Checking the Hymnal 1-50 Complete has no Problem  English and Tagalog 1-20 Complete has no Problem (Ronigan)
 2026-12-10 3:28AM ADDING Hymnal Title Si Jesucristo'y Magbabalik 81 (Ronigan)
 2026-12-10 3:37AM Fixing Error on Code on hymns-tagalog.js (Ronigan)
