@@ -2648,6 +2648,7 @@ window.SBVC_HYMNS_TL=[
 	  "Na si Cristong dakila ay Dios ng pagibig!",
 	  "Makasalanang aba, dinggin ang Kanyang tinig;",
 	  "Halina, lumuluha, kay Jesus, lumapit!"
+	  "",
     ]
   }
   ]
