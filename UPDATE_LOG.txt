@@ -284,6 +284,8 @@ v0.8.0  -  2026-12-10
 2026-12-10 3:37AM Fixing Error on Code on hymns-tagalog.js (Ronigan)
 2026-12-10 4:28AM  Undoing the 81 hymnal to 80 Because of error I dont why Tama naman yung code ko tas bigla nag tagalog not found (Ronigan)
 2026-12-10 8:05PM CHECK Checking the missing Verses on KJV Galatians, Ephesians , Philippians, Colossians, 1Thessalonians, 2Thessalonians, 1Timothy, 2Timothy, Titus, Philemon, Hebrews, James (Ronigan)
+
+2026-12-12 20:32 Adding and checking missing hymnal in hymns-english.js (Clod)
 HOW TO ADD A NEW ENTRY
 ----------------------
 1. Pull first (git pull), so you have the newest log.

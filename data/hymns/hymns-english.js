@@ -5752,6 +5752,35 @@ window.SBVC_HYMNS_EN=[
         ]
     },
     {
+        "number": 176,
+        "title": "He Is Able to Deliver Thee",
+        "lyrics": [
+            "I",
+            "'Tis the grandest theme thro' the ages rung;",
+            "'Tis the grandest theme for a mortal tongue;",
+            "'Tis the grandest theme that the world e'er sung:",
+            "Our God is able to deliver thee.",
+            "",
+            "Refrain:",
+            "He is able to deliver thee,",
+            "He is able to deliver thee;",
+            "Tho' by sin opprest, Go to Him for rest;",
+            "Our God is able to deliver thee.",
+            "",
+            "II",
+            "'Tis the grandest theme in the earth or main;",
+            "'Tis the grandest theme for a mortal strain;",
+            "'Tis the grandest theme, tell the world again:",
+            "Our God is able to deliver thee.",
+            "",
+            "III",
+            "'Tis the grandest theme, let the tidings roll",
+            "To the guilty heart, to the sinful soul;",
+            "Look to God in faith, He will make thee whole:",
+            "Our God is able to deliver thee."
+        ]
+    },
+    {
         "number": 177,
         "title": "Have Thine Own Way, Lord",
         "lyrics": [
@@ -7092,35 +7121,6 @@ window.SBVC_HYMNS_EN=[
         ]
     },
     {
-        "number": 213,
-        "title": "Alas! and Did My Savior Bleed",
-        "lyrics": [
-            "I",
-            "Alas! and did my Savior bleed,",
-            "And did my Sovereign die!",
-            "Would he devote that sacred head",
-            "For sinners such as I?",
-            "",
-            "II",
-            "Was it for crimes that I have done,",
-            "He groaned upon the tree?",
-            "Amazing pity! Grace unknown!",
-            "And love beyond degree!",
-            "",
-            "III",
-            "Well might the sun in darkness hide,",
-            "And shut its glories in,",
-            "When God, the mighty maker, died",
-            "For his own creature's sin.",
-            "",
-            "IV",
-            "But drops of tears can ne'er repay",
-            "The debt of love I owe.",
-            "Here, Lord, I give myself away;",
-            "'Tis all that I can do."
-        ]
-    },
-    {
         "number": 212,
         "title": "Fully Surrendered",
         "lyrics": [
@@ -7167,6 +7167,35 @@ window.SBVC_HYMNS_EN=[
             "All fullness dwells in Thee,",
             "Now, I, but Christ in me,",
             "Christ all in all."
+        ]
+    },
+    {
+        "number": 213,
+        "title": "Alas! and Did My Savior Bleed",
+        "lyrics": [
+            "I",
+            "Alas! and did my Savior bleed,",
+            "And did my Sovereign die!",
+            "Would he devote that sacred head",
+            "For sinners such as I?",
+            "",
+            "II",
+            "Was it for crimes that I have done,",
+            "He groaned upon the tree?",
+            "Amazing pity! Grace unknown!",
+            "And love beyond degree!",
+            "",
+            "III",
+            "Well might the sun in darkness hide,",
+            "And shut its glories in,",
+            "When God, the mighty maker, died",
+            "For his own creature's sin.",
+            "",
+            "IV",
+            "But drops of tears can ne'er repay",
+            "The debt of love I owe.",
+            "Here, Lord, I give myself away;",
+            "'Tis all that I can do."
         ]
     },
     {
@@ -7812,6 +7841,35 @@ window.SBVC_HYMNS_EN=[
         ]
     },
     {
+        "number": 229,
+        "title": "Oh, How I Love Jesus",
+        "lyrics": [
+            "I",
+            "There is a name I love to hear,",
+            "I love to sing its worth;",
+            "it sounds like music in my ear,",
+            "the sweetest name on earth.",
+            "",
+            "Refrain:",
+            "O how I love Jesus,",
+            "O how I love Jesus,",
+            "O how I love Jesus,",
+            "because he first loved me!",
+            "",
+            "II",
+            "It tells me of a Savior's love,",
+            "who died to set me free;",
+            "it tells me of his precious blood,",
+            "the sinner's perfect plea.",
+            "",
+            "III",
+            "It tells of one whose loving heart",
+            "can feel my deepest woe;",
+            "who in each sorrow bears a part",
+            "that none can bear below."
+        ]
+    },
+    {
         "number": 230,
         "title": "Am I a Soldier of the Cross",
         "lyrics": [
@@ -8270,6 +8328,43 @@ window.SBVC_HYMNS_EN=[
             "With our dear loved ones who've gone before",
             "In that fair homeland we'll know no parting",
             "Beyond the sunset forevermore"
+        ]
+    },
+    {
+        "number": 243,
+        "title": "Jesus! Jesus! Jesus!",
+        "lyrics": [
+            "I",
+            "Jesus! Jesus! Jesus!",
+            "Sing aloud the Name;",
+            "Till it softly, slowly,",
+            "Sets all hearts aflame.",
+            "",
+            "II",
+            "Jesus! Name of cleansing,",
+            "Washing all our stains;",
+            "Jesus! Name of healing,",
+            "Balm for all our pains.",
+            "",
+            "III",
+            "Jesus! Name of boldness,",
+            "Making cowards brave;",
+            "Name! that in the battle,",
+            "Certainly must save.",
+            "",
+            "IV",
+            "Jesus! Name of beauty,",
+            "Beauty far too bright",
+            "For our earth-born fancy,",
+            "For our mortal sight.",
+            "",
+            "V",
+            "Jesus! be our joy-note",
+            "In this vale of tears;",
+            "Till we reach the homeland,",
+            "And th'eternal years.",
+            "",
+            "Amen."
         ]
     },
     {
@@ -10017,6 +10112,35 @@ window.SBVC_HYMNS_EN=[
         ]
     },
     {
+        "number": 292,
+        "title": "Moment By Moment",
+        "lyrics": [
+            "I",
+            "Dying with Jesus, by death reckoned mine;",
+            "Living with Jesus, a new life divine;",
+            "Looking to Jesus till glory doth shine,",
+            "Moment by moment, O Lord, I am thine.",
+            "",
+            "Refrain:",
+            "Moment by moment I’m kept in his love;",
+            "Moment by moment I’ve life from above;",
+            "Looking to Jesus till glory doth shine;",
+            "Moment by moment, O Lord, I am thine.",
+            "",
+            "II",
+            "Never a trial that he is not there,",
+            "Never a burden that he doth not bear,",
+            "Never a sorrow that he doth not share,",
+            "Moment by moment, I’m under his care.",
+            "",
+            "III",
+            "Never a weakness that he doth not feel,",
+            "Never a sickness that he cannot heal;",
+            "Moment by moment, in woe or in weal,",
+            "Jesus, my Savior, abides with me still."
+        ]
+    },
+    {
         "number": 293,
         "title": "Joy Unspeakable",
         "lyrics": [
@@ -10682,6 +10806,33 @@ window.SBVC_HYMNS_EN=[
             "Following Christ from day unto day,",
             "Cheering the faint and raising the fallen,",
             "Pointing the lost to Jesus, the Way."
+        ]
+    },
+    {
+        "number": 311,
+        "title": "Still Sweeter Every Day",
+        "lyrics": [
+            "I",
+            "To Jesus ev'ry day I find my heart is closer drawn,",
+            "He's fairer than the glory of the gold and purple dawn;",
+            "He's all my fancy pictures in its fairest dreams, and more,",
+            "Each day He grows still sweeter than He was the day before.",
+            "",
+            "Refrain:",
+            "The half cannot be fancied, this side the golden shore;",
+            "O there He'll be still sweeter than He ever was before.",
+            "",
+            "II",
+            "His glory broke upon me when I saw Him from afar,",
+            "He's fairer than the lily, brighter than the morning star;",
+            "He fills and satisfies my longing spirit o'er and o'er,",
+            "Each day He grows still sweeter than He was the day before.",
+            "",
+            "III",
+            "My heart is sometimes heavy but he comes with sweet relief,",
+            "He folds me to His bosom when I droop with blighting grief;",
+            "I love the Christ who all my burdens in His body bore,",
+            "Each day He grows still sweeter than He was the day before."
         ]
     },
     {
