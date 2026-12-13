@@ -2586,7 +2586,7 @@ window.SBVC_HYMNS_TL=[
 	  "Nais mo bang maglingkod nang tapat?",
 	  "Dugo ni Jesus ang panlunas;",
 	  "At mamuhay nang karapatdapat?",
-	  "Dugo ni Jesus ang panlunas;",
+	  "Dugo ni Jesus ang panlunas;"
     ]
   },
   {
@@ -2736,7 +2736,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number":95,
-    "title":"Kahit Na kubo (Mansion Over the Hiltop)",
+    "title":"Kahit Na kubo (Mansion Over the Hilltop)",
     "lyrics":[
       "I",
       "Kahit na kubo ang aming tahanan dito sa lupa'y may kasiyahan,",
