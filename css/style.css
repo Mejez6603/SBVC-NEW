@@ -30,6 +30,13 @@ a { color: inherit; }
 .scroll::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 4px; }
 .scroll::-webkit-scrollbar-track { background: transparent; }
 
+/* ---------- selecting text ---------- */
+/* Labels, buttons and menus cannot be highlighted by dragging. Only words people type or may want to copy can:
+   typing boxes, Bible verses, "Text only" lyrics and Live chat messages (share codes set their own rule). */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable]:not([contenteditable="false"]),
+.verses, .pbib-prev, .lyriclist:not(.thumbs), .lc-text { -webkit-user-select: text; user-select: text; }
+
 /* ---------- navigation ---------- */
 .topnav { height: 40px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; flex-shrink: 0; }
 .topnav nav { display: flex; gap: 24px; font-size: 14px; }
