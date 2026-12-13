@@ -2553,7 +2553,106 @@ window.SBVC_HYMNS_TL=[
 	  "Tail",
 	  "Lumalapit ako. Amen."
     ]
+  },
+  {
+	"number": 88,
+	"title": "Dugo Ni Jesus Ang Panlunas (There is Power in the Blood)",
+	"lyrics": [
+      "I",
+      "Ibig mo bang sasala'y lumaya?",
+	  "Dugo ni Jesus ang panlunas;",
+	  "At pagtagumpayan ang masama,",
+	  "Dugo ni Jesus ang lunas.",
+	  "",
+	  "Koro:",
+	  "Ang panlunas ay Kanyang dugo",
+	  "Ang dugo ni Jesus;",
+	  "Tanging lunas ay Kanyang dugo",
+	  "Ang dugo ni Cristo Jesus.",
+	  "",
+      "II",
+      "Sa kayabanga't pitang laman,",
+	  "Dugo ni Jesus ang panlunas;",
+	  "Nang kamtin ang kapakumbabaan,",
+	  "Dugo ni Jesus ang lunas.",
+	  "",
+      "III",
+      "Ibig mo bang puso ay luminis?",
+	  "Dugo ni Jesus ang panlunas;",
+	  "At bawat karumhan mo'y maalis?",
+	  "Dugo ni Jesus ang panlunas;",
+	  "",
+	  "IV",
+	  "Nais mo bang maglingkod nang tapat?",
+	  "Dugo ni Jesus ang panlunas;",
+	  "At mamuhay nang karapatdapat?",
+	  "Dugo ni Jesus ang panlunas;"
+    ]
+  },
+  {
+	"number": 89,
+	"title": "Ligtas (Saved, Saved)",
+	"lyrics": [
+      "I",
+      "Ako ay mayro'ng nasumpungan Tapat nakaibigan;",
+	  "Nais kong iyo ring malamang Biyaya Niya'y kaligtasan",
+	  "",
+	  "Chorus:",
+	  "Ako'y iniligtas, ni Cristong umibig,",
+	  "Buhay ko ngayo'y galak tamis Pagka't ligtas na",
+	  "",
+      "II",
+      "Kalulwa ko'y iniingatan,",
+	  "Satanang ka samaan;",
+	  "Manga bisig N'ya ang patnubay Sa landas kong lalakaran.",
+      "",
+      "III",
+      "Dukha ako at nagiisa,",
+	  "Masuyong tawag Niya;",
+	  "Halina nga, at magpahinga"
+    ]
+  },
+  {
+	"number": 90,
+	"title": "Si Cristo'y Nagliligtas (Jesus Saves!)",
+	"lyrics": [
+      "I",
+      "Narinig ko ang sigaw;",
+	  "Siya ay nagliligtas!",
+	  "Ibalita sa lahat,",
+	  "Siya ay nagliligtas!",
+	  "Sa lahat ng kinapal,",
+	  "Ang balita'y ihayag;",
+	  "Si Jesus ngayo'y buhay,",
+	  "Siya ay nagliligtas!",
+	  "",
+      "II",
+      "Si Cristo'y nag liligtas,",
+	  "O ipagsigawan!",
+	  "Sa bundok man o dagat ay ipagsigawan;",
+	  "Sa madlang nalilingat at lipos kasalanan,",
+	  "Si Cristo'y nagliligtas,",
+	  "O ipagsigawan!",
+      "",
+      "III",
+      "Awitin nang malakas:",
+	  "Siya ay nagliligtas!",
+	  "Sa mga napahamak;",
+	  "Siya ay nagliligtas",
+	  "Sa Kalbaryo'y nabitin si Jesus na nagadya,",
+	  "Puso mong na ninimdim, aaliwin Niya!",
+	  "",
+	  "IV",
+      "Yanigin buong lupa sa lakas ng awit:",
+	  "Na si Cristong dakila ay Dios ng pagibig!",
+	  "Makasalanang aba, dinggin ang Kanyang tinig;",
+	  "Halina, lumuluha, kay Jesus, lumapit!"
+    ]
   }
+
+
+
+
 
 
 
