@@ -2387,6 +2387,71 @@ window.SBVC_HYMNS_TL=[
 	  "Habang nangangayupapa Sa Iyo, Panginoon!"
     ]
   }
+  {
+	"number": 83,
+	"title": "Pagpapala Niya'y Bilangin Mo (Count Your Blessing)",
+	"lyrics": [
+      "I",
+      "Kung bagyo sa buhay mo'y dumalaw,",
+	  "At ang pagasa'y waring na paparam,",
+      "Pagpapala ng Dios ay bilangin mo,",
+	  "Sisiglang muli ang iyong espiritu.",
+	  "",
+	  "koro:",
+	  "Pagpapala Niya'y bilangin mo,",
+	  "Pagpapalang kaloob sa iyo;",
+	  "Bawat pala na nakakamit,",
+	  "Kaloob ng Dios pagkat siya ’y pag-ibig.",
+	  "",
+      "II",
+      "May tinitiis ka bang karamdaman,",
+	  "Krus mo bang pasan ay may kabigatan?",
+	  "Pagpapala ng Ama ay bilangin mo,",
+      "Puso mo’y mapupuspos ng awitin.",
+      "",
+      "III",
+      "Kung iba’y nagtatamasa ng yaman,",
+	  "At ikaw'y nagdarahop magkaminsan",
+	  "Tandaang higit ang kayamanan mo,",
+	  "Na ipinangako ni JesuCristo.",
+	  "",
+	  "IV",
+	  "Kung mabibigat ang suliranin mo,",
+	  "Dios nama’y hindi lumalayo sa iyo,",
+	  "Angeles ng Dios sa iyo ay tutulong,",
+	  "Dahil sa mahal ka ng Panginoon."
+    ]
+  },
+  {
+	"number": 84,
+	"title": "Ang Lahat Ko'y Inihahandog (I Surrender All)",
+	"lyrics": [
+      "I",
+      "Ang lahat ko'y inihahandog na may kagalakan",
+	  "O Jesus, ang puso't buhay ko ay iniaalay.",
+	  "",
+	  "koro:",
+	  "Napapasakop, O Panginoon",
+	  "Sa banal Mong kalooban at nilalayon",
+	  "Bawat pala na nakakamit,",
+	  "Kaloob ng Dios pagkat siya ’y pag-ibig.",
+	  "",
+      "II",
+      "Sa paanan Mo, Jesus, ako ngayo'y sumasamba,",
+	  "Ang lahat ng kalayawan aking tatalikdan na.",
+      "",
+      "III",
+      "O Jesus, ang buhay ko ngayo'y sakuping lubusan,",
+	  "Lalo Mong ipadama sa 'kin pag-ibig Mong tunay.",
+	  "",
+	  "IV",
+	  "Sa paglapit ko, Panginoon, nawa'y igawad Mo",
+	  "Pagpapala  at kalakasan ito ang samo ko."
+    ]
+  }
+
+
+
  
   ]
   
