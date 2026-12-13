@@ -1573,7 +1573,17 @@
       e.preventDefault();
     }
     else if (k === 'Escape') { setSel(null); }
-    else if ((k === 'Delete' || k === 'Backspace') && it) { deleteElement(); e.preventDefault(); }
+    else if (k === 'Enter' && !it && !e.shiftKey && !e.repeat) { // like PowerPoint: a new empty slide after this one
+      // Enter on a button or link presses it, and an open dialog keeps the key to itself
+      if (t && t.closest && t.closest('button, a, summary, [role="button"]')) return;
+      if (document.querySelector('.impdlg')) return;
+      e.preventDefault();
+      picked = {};
+      addSlide(newSlide(false));
+      anchor = deck.current;
+      var thumb = document.querySelector('.pthumb.on');
+      if (thumb) thumb.scrollIntoView({ block: 'nearest' });
+    }    else if ((k === 'Delete' || k === 'Backspace') && it) { deleteElement(); e.preventDefault(); }
     else if (k === 'Delete' || k === 'Backspace') { deleteSlide(); e.preventDefault(); }
     else if (e.shiftKey && !it && (k === 'ArrowUp' || k === 'ArrowDown')) {
       clickSlide(clamp(deck.current + (k === 'ArrowDown' ? 1 : -1), 0, deck.slides.length - 1), { shiftKey: true });
