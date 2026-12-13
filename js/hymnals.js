@@ -20,6 +20,7 @@
     hymn: null,          // the preset hymn whose lyrics are shown
     verseIndex: null,    // -1 = title, 0.. = lyric group, null = nothing projected
     tab: 'paneHymnal',   // which center tab is open
+    lyricView: 'design', // lyric cards: 'design' = small pictures of the screen, 'text' = words only
     library: [],         // {id, name, url, type, thumbnail, file, status} - the files are also kept in browser storage
     loadingLibrary: true
   };
@@ -39,7 +40,8 @@
       search: state.search,
       hymn: state.hymn ? { number: state.hymn.number, title: state.hymn.title } : null,
       verseIndex: state.verseIndex,
-      tab: state.tab
+      tab: state.tab,
+      lyricView: state.lyricView
     });
   }
 
@@ -143,15 +145,20 @@
     return groups;
   }
 
+  // what goes on the screen for the title (-1) or a part of the hymn
+  function passageOf(index, lines) {
+    return {
+      reference: index === -1 ? state.hymn.title : '',
+      text: index === -1 ? '' : lines.join('\n')
+    };
+  }
+
   function project(index, lines) {
     cancelPending();
     state.verseIndex = index;
     S.setJSON(K.activeMedia, null); S.mediaStore.clear();
     S.setJSON(K.playback, null);
-    setPassage({
-      reference: index === -1 ? state.hymn.title : '',
-      text: index === -1 ? '' : lines.join('\n')
-    });
+    setPassage(passageOf(index, lines));
     takeScreen();
     renderLyrics(); renderMedia(); saveUi();
   }
@@ -163,24 +170,66 @@
       host.appendChild(el('p', 'muted centertext', 'Select a hymn from the preset to see its lyrics.'));
       return;
     }
-    host.appendChild(el('h3', 'hym-sub', state.hymn.title));
-    var list = el('div', 'lyriclist');
-
-    var t = el('div', 'lyric' + (state.verseIndex === -1 ? ' on' : ''));
-    t.appendChild(el('p', 'lh', 'Title'));
-    t.appendChild(el('p', '', state.hymn.title));
-    t.onclick = function () { project(-1, [state.hymn.title]); };
-    list.appendChild(t);
-
-    groupLyrics(state.hymn.lyrics).forEach(function (lines, i) {
-      var card = el('div', 'lyric' + (state.verseIndex === i ? ' on' : ''));
-      card.appendChild(el('p', 'lh', 'Verse ' + (i + 1)));
-      lines.forEach(function (line) { card.appendChild(el('p', '', line)); });
-      card.onclick = function () { project(i, lines); };
-      list.appendChild(card);
+    var thumbs = state.lyricView === 'design';
+    var head = el('div', 'lyrichead');
+    head.appendChild(el('h3', 'hym-sub', state.hymn.title));
+    var views = el('div', 'lyricviews');
+    [['design', 'Design preview'], ['text', 'Text only']].forEach(function (v) {
+      var on = state.lyricView === v[0];
+      var btn = el('button', 'btn sm ' + (on ? '' : 'outline'), v[1]);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.onclick = function () { state.lyricView = v[0]; renderLyrics(); saveUi(); };
+      views.appendChild(btn);
     });
+    head.appendChild(views);
+    host.appendChild(head);
+    var list = el('div', 'lyriclist' + (thumbs ? ' thumbs' : ''));
+
+    function addCard(index, label, lines) {
+      var card = el('div', 'lyric' + (state.verseIndex === index ? ' on' : ''));
+      card.appendChild(el('p', 'lh', label));
+      if (thumbs) {
+        var pic = el('div', 'lthumb');
+        pic.passage = passageOf(index, lines);
+        card.appendChild(pic);
+      } else {
+        lines.forEach(function (line) { card.appendChild(el('p', '', line)); });
+      }
+      card.onclick = function () { project(index, lines); };
+      list.appendChild(card);
+    }
+    addCard(-1, 'Title', [state.hymn.title]);
+    groupLyrics(state.hymn.lyrics).forEach(function (lines, i) { addCard(i, 'Verse ' + (i + 1), lines); });
     host.appendChild(list);
+    paintThumbs();
   }
+
+  // draw each small picture the way the screen would show it: same design, background and text style
+  function paintThumbs() {
+    var pics = $('lyrics').querySelectorAll('.lthumb');
+    if (!pics.length) return;
+    var c = S.getCustom(K.hymnCustom);
+    Array.prototype.forEach.call(pics, function (pic) {
+      pic.textContent = '';
+      S.applyBackground(pic, true, true);
+      var made = S.passageStage(pic.passage, c);
+      pic.appendChild(made.stage);
+      S.fitStage(made.stage, pic.clientWidth || 320, pic.clientHeight || 180);
+    });
+  }
+  var paintQueued = false;
+  function queuePaint() { // several settings often change together: draw once, after all of them
+    if (paintQueued) return;
+    paintQueued = true;
+    setTimeout(function () { paintQueued = false; paintThumbs(); }, 0);
+  }
+  // the pictures follow the width of the column (window resized, or the Hymnal tab shown again)
+  var paintedWidth = 0;
+  if (window.ResizeObserver) new ResizeObserver(function () {
+    var w = $('lyrics').clientWidth;
+    if (w && w !== paintedWidth) { paintedWidth = w; queuePaint(); }
+  }).observe($('lyrics'));
 
   // Arrow keys / Page Up and Down / a clicker: the next or previous part of the hymn on the screen
   S.onStepKey(function (d) {
@@ -513,6 +562,7 @@
       state.verseIndex = null; renderLyrics(); saveUi(); // another page took the screen
     }
     if (key === K.hymnCustom || key === null) panel.sync();
+    if (key === K.hymnCustom || key === K.bg || key === K.bgImage || key === K.bgCss || key === K.bgImages || key === null) queuePaint();
     if (key === K.bg || key === K.bgImage || key === K.bgCss || key === K.bgImages || key === null) bgp.render();
     if (key === K.passage && !S.getJSON(K.passage, null) && state.verseIndex !== null) {
       state.verseIndex = null; renderLyrics(); saveUi(); // cleared from another window
@@ -524,6 +574,7 @@
   if (ui) {
     if (typeof ui.search === 'string') { state.search = ui.search; $('hSearch').value = ui.search; }
     if (ui.tab === 'paneVideo' || ui.tab === 'paneHymnal') showTab(ui.tab);
+    if (ui.lyricView === 'design' || ui.lyricView === 'text') state.lyricView = ui.lyricView;
     if (ui.hymn) {
       var found = presetList.filter(function (h) { return sameHymn(h, ui.hymn); })[0];
       if (found) {

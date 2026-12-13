@@ -1,6 +1,6 @@
 ﻿SBVC - UPDATE LOG AND VERSION HISTORY
 =====================================
-Current version: v0.8.0 (2026-12-10)
+Current version: v0.9.0 (2026-12-13)
 
 Every change to SBVC is recorded here, oldest at the top and newest at the BOTTOM.
 The same log is kept in UPDATE_LOG.xlsx (Excel). Add every change to BOTH files.
@@ -32,6 +32,7 @@ VERSION SUMMARY
   v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
   v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page with help.
   v0.8.0  2026-12-10  Tagalog hymn 81 added; Tagalog hymn list loads again.
+  v0.9.0  2026-12-13  Hymnals lyric cards preview the chosen design.
 
 
 v0.1.0  -  2026-11-24
@@ -286,6 +287,12 @@ v0.8.0  -  2026-12-10
 2026-12-10 8:05PM CHECK Checking the missing Verses on KJV Galatians, Ephesians , Philippians, Colossians, 1Thessalonians, 2Thessalonians, 1Timothy, 2Timothy, Titus, Philemon, Hebrews, James (Ronigan)
 
 2026-12-12 20:32 Adding and checking missing hymnal in hymns-english.js (Clod)
+
+
+v0.9.0  -  2026-12-13
+---------------------
+  19:16  ADD      Hymnals: the Title and Verse cards now show a small preview of the screen with the chosen design, background and text style, so you can see how each part will look before clicking it. A "Design preview" / "Text only" switch brings back the words-only list and is remembered. (js/hymnals.js, css/style.css) (Mejez)
+
 HOW TO ADD A NEW ENTRY
 ----------------------
 1. Pull first (git pull), so you have the newest log.
