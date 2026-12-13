@@ -2,6 +2,7 @@
  * Used by the Bible controller (Customization > Background) and the Hymnals page.
  *   var bgp = SBVC.createBackgroundPicker(hostElement);
  *   bgp.render();    // call when SBVC.KEYS.bg / bgImage / bgImages changed
+ * With a second argument {get(), set(partial)} the choice goes there instead of onto the screen (Hymnals).
  * Also provides SBVC.toast(title, text) for small messages.
  */
 (function () {
@@ -83,8 +84,18 @@
   S.saveBgImage = saveImage;
   S.MAX_BG_IMAGES = MAX_IMAGES;
 
-  function addImage(file) {
-    saveImage(file).then(function (entry) { S.setRaw(K.bgCss, null); S.setRaw(K.bgImage, entry.id); }).catch(function () { /* message already shown */ });
+  // where the chosen background is read and written: the screen, unless the page gives its own place
+  var SCREEN = {
+    get: function () { return { bg: S.getRaw(K.bg), bgImage: S.getRaw(K.bgImage), bgCss: S.getRaw(K.bgCss) }; },
+    set: function (p) {
+      if ('bgCss' in p) S.setRaw(K.bgCss, p.bgCss);
+      if ('bgImage' in p) S.setRaw(K.bgImage, p.bgImage);
+      if ('bg' in p) S.setRaw(K.bg, p.bg);
+    }
+  };
+
+  function addImage(file, store) {
+    saveImage(file).then(function (entry) { store.set({ bgCss: null, bgImage: entry.id }); }).catch(function () { /* message already shown */ });
   }
 
   function removeImage(id) {
@@ -93,23 +104,25 @@
   }
 
   /* ---- the widget ---- */
-  function createBackgroundPicker(host) {
+  function createBackgroundPicker(host, store) {
+    store = store || SCREEN;
     var fileIn = el('input'); fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.hidden = true;
-    fileIn.onchange = function () { addImage(fileIn.files[0]); fileIn.value = ''; };
+    fileIn.onchange = function () { addImage(fileIn.files[0], store); fileIn.value = ''; };
     host.classList.add('bgrow');
 
     function render() {
       host.textContent = '';
-      var cur = (S.getRaw(K.bg) || '#000000').toLowerCase();
-      var curImage = S.getRaw(K.bgImage) || '';
-      var curCss = S.getRaw(K.bgCss) || '';
+      var now = store.get();
+      var cur = (now.bg || '#000000').toLowerCase();
+      var curImage = now.bgImage || '';
+      var curCss = now.bgCss || '';
 
       COLORS.forEach(function (b) {
         var btn = el('button', 'bgbtn' + (!curImage && !curCss && cur === b[1].toLowerCase() ? ' on' : ''));
         btn.style.backgroundColor = b[1];
         btn.title = b[0];
         btn.setAttribute('aria-label', b[0]);
-        btn.onclick = function () { S.setRaw(K.bgCss, null); S.setRaw(K.bgImage, null); S.setRaw(K.bg, b[1]); };
+        btn.onclick = function () { store.set({ bgCss: null, bgImage: null, bg: b[1] }); };
         host.appendChild(btn);
       });
 
@@ -119,7 +132,7 @@
         btn.style.backgroundImage = 'url("' + img.url + '")';
         btn.title = img.name;
         btn.setAttribute('aria-label', 'Background picture ' + img.name);
-        btn.onclick = function () { S.setRaw(K.bgCss, null); S.setRaw(K.bgImage, img.id); };
+        btn.onclick = function () { store.set({ bgCss: null, bgImage: img.id }); };
         var x = el('button', 'bgx', '✕');
         x.title = 'Remove this picture';
         x.setAttribute('aria-label', 'Remove picture ' + img.name);

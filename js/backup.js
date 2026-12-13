@@ -9,7 +9,7 @@
   if (!btn) return;
 
   var NAMES = ['theme', 'bg', 'custom', 'book', 'chapter', 'notes', 'hymnCustom', 'preset', 'bgImages', 'bgImage', 'bgCss',
-    'hymnDesign', 'bibleDesign', 'hymnUi', 'ctrlUi', 'preachDeck', 'preachImages', 'pptDeck'];
+    'hymnDesign', 'hymnLooks', 'bibleDesign', 'hymnUi', 'ctrlUi', 'preachDeck', 'preachImages', 'pptDeck'];
   var KEEP = {};
   NAMES.forEach(function (n) { KEEP[K[n]] = true; });
   function wanted(k) { return KEEP[k] === true || /^sbvc-collapsed-[\w-]{1,60}$/.test(k) || k === 'sbvc-search-perpage'; }

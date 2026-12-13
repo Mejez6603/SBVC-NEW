@@ -20,6 +20,7 @@
     bgImages: 'sbvc-bg-images',   // list of custom background pictures [{id, name, url}] (url = small JPEG data URL)
     bgImage: 'sbvc-bg-image',     // id of the picture in use, or empty
     bgCss: 'sbvc-bg-css',         // background layers of a chosen Hymnals design (gradient / bands), or empty
+    hymnLooks: 'sbvc-hymn-looks', // each hymn's own design {'number|title': look} (js/hymnlook.js)
     hymnDesign: 'sbvc-hymnals-design', // the Hymnals design in use {theme, colorScheme, customColors}
     bibleDesign: 'sbvc-bible-design', // the Bible controller design in use {theme, colorScheme, customColors}
     hymnUi: 'sbvc-hymnals-ui',    // what you had open on the Hymnals page (search, hymn, verse, tab)
@@ -260,6 +261,26 @@
     node.style.backgroundSize = 'cover';
     node.style.backgroundPosition = 'center';
     node.style.backgroundRepeat = 'no-repeat';
+  }
+
+  // ---- a hymn's own look (js/hymnlook.js). It travels with the passage, so the projector needs nothing else ----
+  function applyLook(node, look) {
+    var url = null;
+    if (look.bgImage) {
+      var list = getJSON(KEYS.bgImages, []);
+      for (var i = 0; i < list.length; i++) if (list[i].id === look.bgImage) url = list[i].url;
+    }
+    node.style.backgroundColor = look.bg || '#000000';
+    node.style.backgroundImage = url ? 'url("' + url + '")' : (look.bgCss || 'none');
+    node.style.backgroundSize = 'cover';
+    node.style.backgroundPosition = 'center';
+    node.style.backgroundRepeat = 'no-repeat';
+  }
+  // the Hymnals text style (sizes, spacing, positions) with this look's fonts and colors on top
+  function lookCustom(look) {
+    var c = getCustom(KEYS.hymnCustom);
+    ['titleFontFamily', 'titleColor', 'fontFamily', 'textColor'].forEach(function (k) { if (typeof look[k] === 'string' && look[k]) c[k] = look[k]; });
+    return c;
   }
 
   // ---- video follower: makes a (muted) <video> copy the controller's playback state ----
@@ -508,6 +529,7 @@
     mediaStore: mediaStore,
     mediaLibrary: mediaLibrary,
     applyBackground: applyBackground,
+    applyLook: applyLook, lookCustom: lookCustom,
     loadBook: loadBook,
     loadScript: loadScript,
     getTheme: function () { return getRaw(KEYS.theme) || 'dark'; },

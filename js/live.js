@@ -146,7 +146,7 @@
   LABELS[K.passage] = 'the verse / hymn on the screen'; LABELS[K.preachLive] = 'the Preaching slide on the screen'; LABELS[K.pptLive] = 'the PowerPoint slide on the screen';
   LABELS[K.contentType] = 'what the screen shows'; LABELS[K.custom] = 'the Bible text style'; LABELS[K.hymnCustom] = 'the Hymnals text style';
   LABELS[K.bg] = 'the background'; LABELS[K.bgCss] = 'the background'; LABELS[K.bgImage] = 'the background'; LABELS[K.bgImages] = 'the background pictures';
-  LABELS[K.preachImages] = 'slide pictures'; LABELS[K.bibleDesign] = 'the Bible design'; LABELS[K.hymnDesign] = 'the Hymnals design'; LABELS[K.theme] = 'the theme';
+  LABELS[K.preachImages] = 'slide pictures'; LABELS[K.bibleDesign] = 'the Bible design'; LABELS[K.hymnDesign] = 'the Hymnals design'; LABELS[K.hymnLooks] = 'the hymn designs'; LABELS[K.theme] = 'the theme';
   function act(who, what) {
     var l = S.getJSON(ALOG, []); if (!Array.isArray(l)) l = [];
     var now = Date.now(), e = l[l.length - 1];

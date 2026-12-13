@@ -72,9 +72,10 @@
 
       var screenKey = t === 'hymnal' ? K.hymnCustom : K.custom;
       var passage = S.getJSON(K.passage, null);
-      var c = S.getCustom(screenKey);
+      var look = t === 'hymnal' && passage ? passage.look : null;
+      var c = look ? S.lookCustom(look) : S.getCustom(screenKey);
 
-      S.applyBackground(container, true, true);
+      if (look) S.applyLook(container, look); else S.applyBackground(container, true, true);
       container.style.paddingLeft = container.style.paddingRight = media ? (c.horizontalPadding * scale()) + 'rem' : '0';
 
       if (media) {

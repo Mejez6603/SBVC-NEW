@@ -33,7 +33,17 @@
     options = options || {};
     var syncers = []; // functions that refresh one control from the stored customization
 
-    function update(partial) { S.setCustom(partial, key); }
+    // options.store (Hymnals): fonts and colors belong to the hymn; sizes and spacing stay shared
+    var store = options.store || null;
+    var LOOK = ['titleFontFamily', 'titleColor', 'fontFamily', 'textColor'];
+    function update(partial) {
+      var own = {}, rest = {}, hasOwn = false, hasRest = false;
+      Object.keys(partial).forEach(function (k) {
+        if (store && LOOK.indexOf(k) >= 0) { own[k] = partial[k]; hasOwn = true; } else { rest[k] = partial[k]; hasRest = true; }
+      });
+      if (hasRest) S.setCustom(rest, key);
+      if (hasOwn) store.set(own);
+    }
 
     function section(title) { return el('h4', '', title); }
 
@@ -132,11 +142,12 @@
     host.appendChild(pos);
     host.appendChild(el('hr', 'sep'));
     var all = el('button', 'btn danger', 'Reset All Customizations');
-    all.onclick = function () { S.resetCustom(key); };
+    all.onclick = function () { S.resetCustom(key); if (store) store.reset(); };
     host.appendChild(all);
 
     function sync() {
       var c = S.getCustom(key);
+      if (store) { var look = store.get(); LOOK.forEach(function (k) { if (look[k]) c[k] = look[k]; }); }
       syncers.forEach(function (fn) { fn(c); });
     }
     sync();

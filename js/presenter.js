@@ -104,8 +104,9 @@
   function paintPart(box, part) {
     clearBox(box);
     if (!part) return;
-    S.applyBackground(box, true, true);
-    var made = S.passageStage(part, S.getCustom(K.hymnCustom));
+    var look = S.hymnLooks.get(currentHymn());
+    S.applyLook(box, look);
+    var made = S.passageStage(part, S.lookCustom(look));
     box.appendChild(made.stage);
     S.fitStage(made.stage, box.clientWidth, box.clientHeight);
   }
@@ -163,7 +164,7 @@
     if (screenPart(parts) < 0) openScreen();
     S.setJSON(K.activeMedia, null); S.mediaStore.clear(); // a verse replaces a video, like on the Hymnals page
     S.setJSON(K.playback, null);
-    S.setJSON(K.passage, { reference: part.reference, text: part.text });
+    S.setJSON(K.passage, { reference: part.reference, text: part.text, hymn: S.hymnLooks.key(h), look: S.hymnLooks.get(h) });
     S.setRaw(K.contentType, 'hymnal');
     openHymn(h, i);
   }
@@ -293,7 +294,7 @@
   function redraw() { clearTimeout(redrawTimer); redrawTimer = setTimeout(function () { lastSlides = null; draw(); }, 60); }
   window.addEventListener('resize', redraw);
 
-  var HYMN_KEYS = [K.preset, K.hymnUi, K.passage, K.activeMedia, K.hymnCustom, K.bg, K.bgImage, K.bgCss, K.bgImages, K.contentType];
+  var HYMN_KEYS = [K.preset, K.hymnUi, K.passage, K.activeMedia, K.hymnCustom, K.hymnLooks, K.bg, K.bgImage, K.bgCss, K.bgImages, K.contentType];
   S.onChange(function (key) {
     if (key === K.contentType && pickDeck()) lastSlides = null; // following the screen: another page took it
     if (DK.type === 'hymnal') {

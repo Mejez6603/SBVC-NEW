@@ -32,7 +32,7 @@ VERSION SUMMARY
   v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
   v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page with help.
   v0.8.0  2026-12-10  Tagalog hymn 81 added; Tagalog hymn list loads again.
-  v0.9.0  2026-12-13  Hymnals lyric cards preview the chosen design; Hymnal switch in Presenter View.
+  v0.9.0  2026-12-13  Hymnals lyric cards preview the chosen design; Hymnal switch in Presenter View; each hymn can have its own design.
 
 
 v0.1.0  -  2026-11-24
@@ -293,6 +293,7 @@ v0.9.0  -  2026-12-13
 ---------------------
   19:16  ADD      Hymnals: the Title and Verse cards now show a small preview of the screen with the chosen design, background and text style, so you can see how each part will look before clicking it. A "Design preview" / "Text only" switch brings back the words-only list and is remembered. (js/hymnals.js, css/style.css) (Mejez)
   19:34  ADD      Presenter View: a new Hymnal switch next to Preaching and PowerPoint. It shows the hymns in the Hymnals preset; pick one to see its title and verses in the chosen design, click one (or use Prev / Next and the arrow keys) to put it on the screen. It follows what you do on the Hymnals page, and the Hymnals page highlights the verse picked here. (js/presenter.js, presenter.html, js/hymnals.js, js/state.js, css/style.css) (Mejez)
+  19:59  ADD      Hymnals: each hymn can now have its own design, colors, background and fonts. A newly added hymn starts with the default design (Office Dark). Choose whether a change goes to "This hymn" or "All hymns", or go back with "Use default design". Preset buttons show a small sample of each look; the projector, preview and Presenter View follow it. Hymns already in the preset keep their old look, and hymn designs no longer change the Bible page background. (js/hymnlook.js, js/hymnals.js, hymnals.html, js/designpanel.js, js/background.js, js/custompanel.js, js/state.js, js/present.js, js/preview.js, js/presenter.js, presenter.html, js/backup.js, js/live.js, css/style.css) (Mejez)
 
 HOW TO ADD A NEW ENTRY
 ----------------------

@@ -4,6 +4,7 @@
   var K = S.KEYS;
   var screenEl = document.getElementById('screen');
   var video = null;
+  var lastLook = null; // the hymn design on screen
 
   // Preaching: draw the live slide on a 1280x720 stage, scaled to fill the screen (letterboxed in the slide's own color)
   function renderPreaching() {
@@ -48,9 +49,13 @@
     if (media && video && video.parentNode === screenEl && video.dataset.id === String(media.id)) { syncMedia(); return; }
     // the Hymnals page has its own styling, separate from the Bible page
     var customKey = S.getRaw(K.contentType) === 'hymnal' ? K.hymnCustom : K.custom;
-    var c = S.getCustom(customKey);
+    // a hymn verse brings its hymn's own design with it; after Clear the screen keeps the last one
+    var hymn = S.getRaw(K.contentType) === 'hymnal';
+    var look = hymn ? (passage ? passage.look : lastLook) : null;
+    lastLook = look || null;
+    var c = look ? S.lookCustom(look) : S.getCustom(customKey);
     // background color, or your own picture if one is chosen
-    S.applyBackground(screenEl, true, true);
+    if (look) S.applyLook(screenEl, look); else S.applyBackground(screenEl, true, true);
     screenEl.style.paddingLeft = screenEl.style.paddingRight = media ? c.horizontalPadding + 'rem' : '0';
     dropVideo();
     screenEl.textContent = '';

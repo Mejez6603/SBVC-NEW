@@ -21,6 +21,7 @@
     verseIndex: null,    // -1 = title, 0.. = lyric group, null = nothing projected
     tab: 'paneHymnal',   // which center tab is open
     lyricView: 'design', // lyric cards: 'design' = small pictures of the screen, 'text' = words only
+    lookScope: 'one',    // design changes go to 'one' (the open hymn) or 'all' (every hymn in the preset)
     library: [],         // {id, name, url, type, thumbnail, file, status} - the files are also kept in browser storage
     loadingLibrary: true
   };
@@ -41,7 +42,8 @@
       hymn: state.hymn ? { number: state.hymn.number, title: state.hymn.title } : null,
       verseIndex: state.verseIndex,
       tab: state.tab,
-      lyricView: state.lyricView
+      lyricView: state.lyricView,
+      lookScope: state.lookScope
     });
   }
 
@@ -86,13 +88,73 @@
   /* ------------------------------------------------------------------ *
    * Center: background, preset, lyrics
    * ------------------------------------------------------------------ */
-  var bgp = S.createBackgroundPicker($('bgRow')); // color swatches + your own pictures (js/background.js)
+  /* ---- each hymn has its own look (js/hymnlook.js) ---- */
+  var writingLook = false, designPanel = null, panel = null;
+  function lookTargets() { return state.lookScope === 'all' ? presetList : state.hymn ? [state.hymn] : []; }
+  function changeLooks(change) { // change(hymns) writes them; then everything that shows a look is redrawn
+    var targets = lookTargets();
+    if (!targets.length) {
+      toast('No hymn open', 'Open a hymn from the Preset first.');
+      return false;
+    }
+    writingLook = true;
+    change(targets);
+    writingLook = false;
+    refreshScreenLook();
+    renderPreset(); queuePaint(); bgp.render();
+    if (panel) panel.sync();
+    return true;
+  }
+  var lookStore = {
+    get: function () { return S.hymnLooks.get(state.hymn); },
+    set: function (partial) { return changeLooks(function (hymns) { S.hymnLooks.set(hymns, partial); }); },
+    reset: function () { return changeLooks(function (hymns) { hymns.forEach(S.hymnLooks.remove); }); },
+    name: function () { return state.lookScope === 'all' ? 'all hymns in the preset' : state.hymn.title; }
+  };
+  // the verse on the screen follows a change of its hymn's look
+  function refreshScreenLook() {
+    var p = S.getJSON(K.passage, null);
+    if (!p || !p.hymn || !hymnOnScreen()) return;
+    var h = presetList.filter(function (x) { return S.hymnLooks.key(x) === p.hymn; })[0];
+    if (!h) return;
+    var look = S.hymnLooks.get(h);
+    if (JSON.stringify(look) !== JSON.stringify(p.look)) { p.look = look; setPassage(p); }
+  }
+  function renderScope() {
+    var host = $('lookScope');
+    host.textContent = '';
+    host.appendChild(el('p', 'lbl', 'Design, colors and background go to'));
+    var row = el('div', 'lyricviews');
+    [['one', 'This hymn'], ['all', 'All hymns']].forEach(function (v) {
+      var on = state.lookScope === v[0];
+      var btn = el('button', 'btn sm ' + (on ? '' : 'outline'), v[1]);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.onclick = function () { state.lookScope = v[0]; renderScope(); saveUi(); };
+      row.appendChild(btn);
+    });
+    host.appendChild(row);
+    host.appendChild(el('p', 'pnote', state.lookScope === 'all' ? 'Your next pick changes every hymn in the preset.'
+      : state.hymn ? 'Only "' + state.hymn.title + '" changes.' : 'Open a hymn from the Preset to give it its own design.'));
+    var def = el('button', 'btn sm outline', 'Use default design');
+    def.type = 'button';
+    def.onclick = function () { if (lookStore.reset()) { refreshLookUi(); toast('Default design', 'Applied to ' + lookStore.name() + '.'); } };
+    host.appendChild(def);
+  }
+  function refreshLookUi() { // another hymn is open: the controls show its look
+    renderScope(); bgp.render();
+    if (designPanel) designPanel.refresh();
+    if (panel) panel.sync();
+  }
+
+  var bgp = S.createBackgroundPicker($('bgRow'), lookStore); // color swatches + your own pictures (js/background.js)
   function addToPreset(h) {
     if (presetList.length >= MAX_PRESET_ITEMS) {
       toast('Preset is full', 'Please remove a hymn from the preset before adding a new one.');
       return;
     }
     if (!presetList.some(function (x) { return sameHymn(x, h); })) {
+      S.hymnLooks.remove(h); // a newly added hymn starts with the default design
       presetList.push(h);
       S.setJSON(K.preset, presetList);
       renderPreset();
@@ -105,7 +167,8 @@
     if (state.hymn && sameHymn(state.hymn, h)) {
       state.hymn = null; state.verseIndex = null;
     }
-    renderPreset(); renderLyrics(); saveUi();
+    S.hymnLooks.remove(h);
+    renderPreset(); renderLyrics(); refreshLookUi(); saveUi();
   }
 
   function renderPreset() {
@@ -118,6 +181,9 @@
     var grid = el('div', 'presetgrid');
     presetList.forEach(function (h) {
       var cell = el('div', 'presetitem' + (state.hymn && sameHymn(state.hymn, h) ? ' on' : ''));
+      var sw = el('i', 'lookdot'); // a small sample of this hymn's design
+      S.applyLook(sw, S.hymnLooks.get(h));
+      cell.appendChild(sw);
       cell.appendChild(el('span', '', h.number + '. ' + h.title));
       var x = el('button', 'btn ghost icon', '✕');
       x.style.width = '28px'; x.style.height = '28px'; x.title = 'Remove from preset';
@@ -132,7 +198,7 @@
   function selectHymn(h) {
     state.hymn = h;
     state.verseIndex = null; // the screen stays as it is until you click a line of this hymn
-    renderPreset(); renderLyrics(); saveUi();
+    renderPreset(); renderLyrics(); refreshLookUi(); saveUi();
   }
 
   var groupLyrics = S.groupLyrics; // shared with Presenter View (js/state.js)
@@ -145,15 +211,19 @@
     if (!h) return;
     var v = typeof ui.verseIndex === 'number' && hymnOnScreen() && S.getJSON(K.passage, null) ? ui.verseIndex : null;
     if (state.hymn && sameHymn(state.hymn, h) && state.verseIndex === v) return; // nothing new (also our own saveUi)
+    var changed = !state.hymn || !sameHymn(state.hymn, h);
     state.hymn = h; state.verseIndex = v;
     renderPreset(); renderLyrics();
+    if (changed) refreshLookUi();
   }
 
   // what goes on the screen for the title (-1) or a part of the hymn
   function passageOf(index, lines) {
     return {
       reference: index === -1 ? state.hymn.title : '',
-      text: index === -1 ? '' : lines.join('\n')
+      text: index === -1 ? '' : lines.join('\n'),
+      hymn: S.hymnLooks.key(state.hymn),
+      look: S.hymnLooks.get(state.hymn)
     };
   }
 
@@ -213,10 +283,10 @@
   function paintThumbs() {
     var pics = $('lyrics').querySelectorAll('.lthumb');
     if (!pics.length) return;
-    var c = S.getCustom(K.hymnCustom);
+    var look = S.hymnLooks.get(state.hymn), c = S.lookCustom(look);
     Array.prototype.forEach.call(pics, function (pic) {
       pic.textContent = '';
-      S.applyBackground(pic, true, true);
+      S.applyLook(pic, look);
       var made = S.passageStage(pic.passage, c);
       pic.appendChild(made.stage);
       S.fitStage(made.stage, pic.clientWidth || 320, pic.clientHeight || 180);
@@ -521,9 +591,9 @@
    * Right: preview, buttons, customization
    * ------------------------------------------------------------------ */
   var pv = S.createPreview($('preview'), { customKey: K.hymnCustom });
-  var panel = S.createCustomPanel($('custom'), K.hymnCustom);
+  panel = S.createCustomPanel($('custom'), K.hymnCustom, { store: lookStore });
   S.makeCollapsible($('custom'), 'hymn-custom');
-  S.createDesignPanel($('designHost'), { stateKey: K.hymnDesign, customKey: K.hymnCustom, name: 'hymn-design', titleLabel: 'Hymn title', textLabel: 'Lyrics' }); // Title / Text / Layout / Background open and close
+  designPanel = S.createDesignPanel($('designHost'), { store: lookStore, customKey: K.hymnCustom, name: 'hymn-design', titleLabel: 'Hymn title', textLabel: 'Lyrics' }); // Title / Text / Layout / Background open and close
 
   $('bShow').onclick = function () { window.open('present.html', 'present'); };
   $('bClear').onclick = function () {
@@ -562,6 +632,8 @@
   S.onChange(function (key) {
     if (key === K.playback) return;
     if (key === K.hymnUi) { followOtherWindow(); return; }
+    if (key === K.hymnLooks && !writingLook) { renderPreset(); queuePaint(); refreshLookUi(); } // changed on the other computer
+    if (key === K.bgImages) renderPreset();
     if (key === K.activeMedia || key === null) renderMedia(); // stopped from the player or another page
     if (key === K.contentType && !hymnOnScreen() && state.verseIndex !== null) {
       state.verseIndex = null; renderLyrics(); saveUi(); // another page took the screen
@@ -580,6 +652,7 @@
     if (typeof ui.search === 'string') { state.search = ui.search; $('hSearch').value = ui.search; }
     if (ui.tab === 'paneVideo' || ui.tab === 'paneHymnal') showTab(ui.tab);
     if (ui.lyricView === 'design' || ui.lyricView === 'text') state.lyricView = ui.lyricView;
+    if (ui.lookScope === 'one' || ui.lookScope === 'all') state.lookScope = ui.lookScope;
     if (ui.hymn) {
       var found = presetList.filter(function (h) { return sameHymn(h, ui.hymn); })[0];
       if (found) {
@@ -594,6 +667,7 @@
   bgp.render();
   renderPreset();
   renderLyrics();
+  refreshLookUi();
   renderMedia();
  
   panel.sync();

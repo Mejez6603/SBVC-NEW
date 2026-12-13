@@ -5,6 +5,8 @@
  * stateKey  = where the choice is remembered {theme, colorScheme, customColors}
  * customKey = the customization the design writes its fonts / colors into
  * name      = id for remembering which sections are minimized
+ * store     = optional {get(), set(partial), name()}: the design goes there instead of onto the screen
+ *             (Hymnals: one look per hymn). Returns {refresh()} to redraw from the store.
  */
 (function () {
   'use strict';
@@ -14,7 +16,7 @@
 
   function createDesignPanel(host, opts) {
   if (!host || !D) return;
-  var stateKey = opts.stateKey, customKey = opts.customKey;
+  var stateKey = opts.stateKey, customKey = opts.customKey, store = opts.store || null;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -28,10 +30,16 @@
     return f;
   }
 
-  var st = S.getJSON(stateKey, null);
-  if (!st || typeof st !== 'object') st = { theme: '', colorScheme: '', customColors: null };
+  var st = null;
+  function load() {
+    st = store ? store.get() : S.getJSON(stateKey, null);
+    if (!st || typeof st !== 'object') st = { theme: '', colorScheme: '', customColors: null };
+    st = { theme: st.theme || '', colorScheme: st.colorScheme || '', customColors: st.customColors || null };
+  }
+  load();
 
-  function save() { S.setJSON(stateKey, st); }
+  function save() { if (!store) S.setJSON(stateKey, st); }
+  function done() { return 'Applied to ' + (store ? store.name() : 'the screen') + '.'; }
   function design() { return D.themeById(st.theme) || D.themeById('office-dark'); }
   function colorsInUse(d) { return D.colors(d, st.colorScheme, st.customColors); }
 
@@ -39,27 +47,36 @@
   function paint() {
     var d = design();
     var th = D.resolve(d, colorsInUse(d));
+    if (store) {
+      return store.set({ theme: st.theme, colorScheme: st.colorScheme, customColors: st.customColors,
+        bg: th.bg, bgCss: th.css || null, bgImage: null,
+        titleFontFamily: th.title.font, titleColor: th.title.color, fontFamily: th.body.font, textColor: th.body.color });
+    }
     S.setRaw(K.bgImage, null);                 // a design replaces a background picture
     S.setRaw(K.bgCss, th.css || null);
     S.setRaw(K.bg, th.bg);
     S.setCustom({ titleFontFamily: th.title.font, titleColor: th.title.color, fontFamily: th.body.font, textColor: th.body.color }, customKey);
-    return d;
+    return true;
   }
 
   function applyDesign(d) {
     st.theme = d.id; st.colorScheme = ''; st.customColors = null; // a new design brings its own colors
-    save(); paint(); build();
-    S.toast(d.name, 'Applied to the screen.');
+    save();
+    var ok = paint();
+    build();
+    if (ok) S.toast(d.name, done());
   }
   function applyColors(scheme, quiet) { // '' = the design's own colors, a scheme name, or 'custom'
     if (!st.theme) st.theme = 'office-dark';
     st.colorScheme = scheme;
     if (scheme !== 'custom') st.customColors = null;
-    save(); paint();
-    if (!quiet) { build(); S.toast(scheme || 'Design colors', 'Applied to the screen.'); }
+    save();
+    var ok = paint();
+    if (!quiet) { build(); if (ok) S.toast(scheme || 'Design colors', done()); }
   }
 
   function build() {
+    if (store) load();
     // the lists are drawn again after every click: keep them where they were scrolled to
     var oldList = host.querySelector('.clist'), keepList = oldList ? oldList.scrollTop : 0;
     var scroller = host.parentElement, keepPanel = scroller ? scroller.scrollTop : 0;
@@ -127,6 +144,7 @@
   }
 
   build();
+  return { refresh: build };
   }
 
   S.createDesignPanel = createDesignPanel;
