@@ -2359,6 +2359,33 @@ window.SBVC_HYMNS_TL=[
 		  "Pagdating Niya ay malapit na Handa ka ba na sumalubong Kung dumating ngayon?"
 		  ]
 	
+  },
+  {
+	"number": 82,
+	"title": "Uulan Ng Pagpapala (There Shall Be Showers of Blessing)",
+	"lyrics": [
+      "I",
+      "Uulan ng pagpapala, Ito'y pangako ng Dios;",
+      "Pagsinta'y manariwa Saating Manunubos!",
+	  "",
+	  "koro:",
+	  "Ulan ng pala Ang aming kailangan;",
+	  "Ulan ng pagpapala",
+	  "Umaambon na ng awa, Hangad namin ay ulan!",
+	  "",
+      "II",
+      "Uulan ng pagpapala, Tayo'y sisiglang muli;",
+      "Burol, libis at tumana Lahat ay mangingiti!",
+      "",
+      "III",
+      "Uulan ng pagpapala;",
+	  "O Dios, ipagkaloob Ang masaganang biyaya Sa puso't aming loob.",
+	  "",
+	  "IV",
+	  "Uulan ng pagpapala!",
+	  "Ma'nong dumagsa ngayon;",
+	  "Habang nangangayupapa Sa Iyo, Panginoon!"
+    ]
   }
  
   ]
