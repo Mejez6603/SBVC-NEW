@@ -2386,7 +2386,7 @@ window.SBVC_HYMNS_TL=[
 	  "Ma'nong dumagsa ngayon;",
 	  "Habang nangangayupapa Sa Iyo, Panginoon!"
     ]
-  }
+  },
   {
 	"number": 83,
 	"title": "Pagpapala Niya'y Bilangin Mo (Count Your Blessing)",
