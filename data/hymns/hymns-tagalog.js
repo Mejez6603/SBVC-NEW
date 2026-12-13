@@ -2648,7 +2648,114 @@ window.SBVC_HYMNS_TL=[
 	  "Makasalanang aba, dinggin ang Kanyang tinig;",
 	  "Halina, lumuluha, kay Jesus, lumapit!"
     ]
+  },
+  {
+    "number": 91,
+    "title":"Ang buhay laging iniingatan (He hideth My Soul)",
+    "lyrics": [
+      "I",
+      "Tunay na nakay buti ng Mananakop Si Cristo kong Manunubos;",
+      "Ang buhay ko'y laging iingatan Dulot niya'y kagalakan.",
+      "II",
+      "Tunay kay buti niya sa akin, Inaalis ang pasanin", 
+      "Siya'y kaakbay sa bawat hakbang At tangi kong kalakasan.",
+      "III",
+      "Sagang biyaya sa araw-araw Kay Cristo ay nakakamtan;",
+      "Sa aking puso'y lagi nang may awit Puri sa Dios ng pagibig",
+      "IV",
+      "At pag salangit atin siyang na masdan, kabanala'y ating taglay",
+      "Pagibig at pag liligtas ni Jesus, Awit na dimatatapos.",
+      "Kuro"
+      "Ang buhay ko'y laging iniingatan Ni Cristong aking kanlungan;",
+      "Di nagmamaliw ang kanyang pagibig, ako'y ligta sa panganib,",
+      "Ako'y ligtas sa panganib"
+    ]
+  },
+  {
+    "number": 92,
+    "title":"Nahugasan ka na bang Dugo?(Are you Washed in the Blood?)",
+    "lyrics":[
+      "I",
+      "Ang iyong puso kaya'y na linis na sa dugo ng corderong banal?",
+      "Ang tiwala mo kaya'y na lagak na sa dugo ng Corderong banal?",
+      "II",
+      "Bawat araw ba'y nag papasakop ka kay Jesus na Corderong Dios?",
+      "Bawat oras ba'y nag titiwala ka kay Jesus na Corderong ng Dios?",
+      "III",
+      "Maputi ba ang iyong kasuutan, Nahugasan ka ba sa Dugo?",
+      "Pagdaing ninya ay handa ka bang tunay,",
+      "Nahugasan kaba ng dugo?",
+      "IV",
+      "Kasalana'y iwasi nang lubusan, Mag palinis ka na sa dugo.",
+      "May bukal na lunas sa kasalanan, Mag palinis kana sa dugo."
+    ]
+  },
+  {
+    "number": 93,
+    "title":"May Galak Ang Manglingkod Kay Cristo (There Is Joy in Serving Jesus)",
+    "lyrics":[
+      "I",
+      "Maligaya ang kay Cristo Maglingkod at manangan;",
+      "May papuri ka sa puso bawat oras at araw.",
+      "II",
+      "Maligaya ang kay Cristo, Kahit sa karamdaman;",
+      "ka luluwa'y napapaawit, Awit ng kalangitan.",
+      "III",
+      "Maligaya ang kay Cristo, Kahit na nag iisa;",
+      "Si Jesus ang kaulayaw, Di ako mangangamba.",
+      "IV",
+      "Maligaya ang kay Cristo, Kahit sa kadiliman;",
+      "Dahil narito ang lihim: Si Jesus ang siyang ilaw!",
+      "Koro",
+      "May galak ang maglingkod kay Cristo, Ang puso'y nag pupuri;",
+      "Bawat oras at araw ay siya ang kalakasan.",
+      "May galak, Tunay! Na dimapapawi"
+    ]
+  },
+  {
+    "number": 94,
+    "title":"Magtiwala Kay Cristo Ngayon (Only Trust Him)",
+    "lyrics":[
+      "I",
+      "Taong alipin ng sala, Lumapit kay Cristo;",
+      "Palalayain ka niya, Siya'y panaligan mo.",
+      "II",
+      "Kanyang dugo ay na buhos dahil sa sasala mo;",
+      "O tanggapin mo si Jesus, I kaw'y mababago.",
+      "III",
+      "Katotohanan at daan ay tanging si Cristo;",
+      "Manalig ka't makakamtan ang kaligtasan mo.",
+      "IV",
+      "Langit ba'y ibig mong datnin? Kay Cristo manalig;",
+      "Tuwang hindi mag mamaliw iyong makakamit",
+      "koro",
+      "O lumapit ka't magtiwala kay Cristo ngayon;",
+      "At ililigtas kang lubusan ng Panginoon."
+    ]
+  },
+  {
+    "number":95,
+    "title":"Kahit Na kubo (Mansion Over the Hilltop)",
+    "lyrics":[
+      "I",
+      "Kahit na kubo ang aming tahanan dito sa lupa'y may kasiyahan,",
+      "Pagkat sa langit may nag hihintay Na kahariang gintong lantay!",
+      "II",
+      "Kahit sa buhay na ito'y mahirap, Ang kaulayaw ay dusa't saklap;",
+      "Walang sariling tirahang tiyak, Doon sa langit ako'y may laht.",
+      "III",
+      "Huwag kang maawa sa kalagayan ko Pagkat sa langit ang aking tungo;",
+      "Pansamantalang nag lalakbay dito Hangang humantong sa Palasyo.",
+      "koro",
+      "Ako'y may bahay na di masisira, Doon sa langit na walang hangan:",
+      "Walanang hapis at laging sariwa, Sa piling ng Dios na mayaman."
+    ]
   }
+
+
+
+
+
 
 
 
