@@ -561,6 +561,7 @@
     var plus = fbtn('+', 'Bigger text', function () { var c = curSize(); setSize(c + (c >= 60 ? 4 : 2)); });
     size.appendChild(minus); size.appendChild(num); size.appendChild(plus);
     fbar.appendChild(size);
+    if (it.type === 'verse' && !isRef) fbar.appendChild(fbtn('Fit', 'Make the verse as big as its box allows', function () { fitButtonClick(it); }));
 
     var cur0 = (st.color || '').toLowerCase();
     COLORS.forEach(function (c) {
@@ -1043,6 +1044,12 @@
 
     fmtHost.appendChild(fontSelect('Font Family', function () { return item.style.fontFamily; }, function (v) { item.style.fontFamily = v; stripRich(item, ['font-family']); changed(); }));
     fmtHost.appendChild(sliderField('Font Size', 12, 160, 1, 'px', function () { return item.style.fontSize; }, function (v) { item.style.fontSize = v; stripRich(item, ['font-size']); changed(); }));
+    if (isVerse) {
+      var fit = el('button', 'btn outline sm', 'Fit text to box');
+      fit.type = 'button';
+      fit.onclick = function () { fitButtonClick(item); };
+      fmtHost.appendChild(fit);
+    }
     fmtHost.appendChild(colorField('Font Color', COLORS, function () { return item.style.color; }, function (v) { item.style.color = v; stripRich(item, ['color']); changed(); }));
     fmtHost.appendChild(toggleRow(item));
     fmtHost.appendChild(alignField(function () { return item.style.align; }, function (v) { item.style.align = v; changed(); }));
@@ -1322,12 +1329,49 @@
     var size = len > 520 ? 32 : len > 360 ? 36 : len > 240 ? 42 : len > 120 ? 48 : 56;
     return { fontFamily: 'Inter', fontSize: size, color: '#F5EBDD', bold: false, italic: false, align: 'left', lineHeight: 1.3 };
   }
+  /* The largest text size at which the reference and the whole verse fit inside the box: measured by
+   * drawing the box off screen exactly as a slide draws it. The reference keeps its own size. */
+  function bestVerseSize(it) {
+    var probe = el('div');
+    probe.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden';
+    var stage = el('div');
+    probe.appendChild(stage);
+    document.body.appendChild(probe);
+    var node = S.renderSlide(stage, { bg: {}, elements: [it] })[it.id];
+    var text = node.querySelector('.sl-vt');
+    text.style.wordBreak = 'normal'; text.style.overflowWrap = 'normal'; // a size that would cut a word in two is too big
+    var lo = 8, hi = 160; // 160 = the biggest the Font Size slider goes
+    while (lo < hi) {
+      var mid = Math.ceil((lo + hi) / 2);
+      text.style.fontSize = mid + 'px';
+      if (text.offsetTop + text.offsetHeight <= it.h - 4 && text.scrollWidth <= text.clientWidth) lo = mid;
+      else hi = mid - 1;
+    }
+    probe.remove();
+    return lo;
+  }
+  function fitVerse(it) {
+    stripRich(it, ['font-size']); // parts with their own size would not follow
+    it.style.fontSize = bestVerseSize(it);
+    // a font still being loaded measures differently: check once more when it has arrived
+    if (document.fonts && document.fonts.status === 'loading') document.fonts.ready.then(function () {
+      var size = bestVerseSize(it);
+      if (size !== it.style.fontSize && cur().elements.indexOf(it) >= 0 && !editing) { it.style.fontSize = size; changed({ rebuild: true }); }
+    });
+    return it;
+  }
+  function fitButtonClick(it) {
+    if (editing && endEdit) endEdit(); // keep what is being typed, then measure it
+    fitVerse(it);
+    changed({ rebuild: true });
+  }
+
   function makeVerse(c, onEmptySlide) {
-    return themed({
+    return fitVerse(themed({
       id: uid(), type: 'verse', x: 80, y: onEmptySlide ? 60 : 240, w: 1120, h: onEmptySlide ? 600 : 400,
       ref: c.ref, text: c.text, link: c.link, style: verseStyleFor(c.text.length),
       refStyle: { fontFamily: 'Inter', fontSize: 44, color: '#D4A373' }
-    });
+    }));
   }
   function addVerseToSlide() {
     var c = composed(); if (!c) return;
@@ -1345,7 +1389,7 @@
     var it = curEl(), c = composed();
     if (!it || it.type !== 'verse' || !c) return;
     it.ref = c.ref; it.text = c.text; it.link = c.link; delete it.html;
-    it.style.fontSize = verseStyleFor(c.text.length).fontSize;
+    fitVerse(it);
     changed({ rebuild: true });
   }
 
