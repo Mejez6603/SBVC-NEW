@@ -202,6 +202,8 @@ label.lbl { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6p
 .ab-card b { font-size: 15px; }
 .ab-pages, .ab-steps { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
 .about .ab-steps { grid-template-columns: repeat(3, 1fr); }
+.about .ab-pages { display: flex; flex-wrap: wrap; justify-content: center; }
+.about .ab-pages .ab-card { width: calc((100% - 24px) / 3); box-sizing: border-box; }
 .ab-pages .ab-card, .ab-steps .ab-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 10px; text-align: center; }
 .ab-page { text-decoration: none; color: inherit; }
 .ab-page:hover, .ab-page:focus-visible { border-color: #60a5fa; background: var(--accent); }
@@ -242,7 +244,7 @@ label.lbl { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6p
   .ab-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: start; }
 }
 .about footer { margin-top: 40px; text-align: center; font-size: 12px; color: var(--muted-foreground); }
-@media (max-width: 700px) { .ab-pages { grid-template-columns: repeat(2, 1fr); } .about .ab-steps, .about .ab-feats, .about .ab-values, .ab-keys, .ab-mv, .ab-two { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .about .ab-pages .ab-card { width: calc((100% - 12px) / 2); } .about .ab-steps, .about .ab-feats, .about .ab-values, .ab-keys, .ab-mv, .ab-two { grid-template-columns: 1fr; } }
 .doc article pre { padding: 12px; overflow-x: auto; }
 @media (max-width: 767px) { .doc aside { display: none; } }
 
