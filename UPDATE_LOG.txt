@@ -298,6 +298,7 @@ v0.9.0  -  2026-12-13
   20:11  ADD      Preaching and PowerPoint: press Enter on a selected slide to add a new empty slide right after it, like in Microsoft PowerPoint. Enter still works as before while typing in a box. (js/preaching.js, preaching.html, powerpoint.html) (Mejez)
   20:18  CHANGE   About page updated: a Presenter View card under Pages, new Hymn designs and Verse auto-fit features, the Enter key for a new slide, and the current hymn counts (313 English, 89 Tagalog). (about.html, css/style.css) (Mejez)
   20:23  CHANGE   Labels, buttons and menus can no longer be highlighted by dragging on any page. Typing boxes, Bible verses, "Text only" lyrics, Live chat messages and share codes can still be selected and copied. (css/style.css) (Mejez)
+  20:27  CHANGE   Hymnals: the words in the "Text only" lyric list can no longer be highlighted by dragging. (css/style.css) (Mejez)
 
 HOW TO ADD A NEW ENTRY
 ----------------------
