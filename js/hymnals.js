@@ -135,14 +135,18 @@
     renderPreset(); renderLyrics(); saveUi();
   }
 
-  function groupLyrics(lyrics) {
-    var groups = [], cur = [];
-    lyrics.forEach(function (line) {
-      if (line.trim() === '' && cur.length) { groups.push(cur); cur = []; }
-      else if (line.trim() !== '') cur.push(line);
-    });
-    if (cur.length) groups.push(cur);
-    return groups;
+  var groupLyrics = S.groupLyrics; // shared with Presenter View (js/state.js)
+
+  // Presenter View picked a hymn or a verse: show the same one here
+  function followOtherWindow() {
+    var ui = S.getJSON(K.hymnUi, null);
+    if (!ui || !ui.hymn) return;
+    var h = presetList.filter(function (x) { return sameHymn(x, ui.hymn); })[0];
+    if (!h) return;
+    var v = typeof ui.verseIndex === 'number' && hymnOnScreen() && S.getJSON(K.passage, null) ? ui.verseIndex : null;
+    if (state.hymn && sameHymn(state.hymn, h) && state.verseIndex === v) return; // nothing new (also our own saveUi)
+    state.hymn = h; state.verseIndex = v;
+    renderPreset(); renderLyrics();
   }
 
   // what goes on the screen for the title (-1) or a part of the hymn
@@ -557,6 +561,7 @@
 
   S.onChange(function (key) {
     if (key === K.playback) return;
+    if (key === K.hymnUi) { followOtherWindow(); return; }
     if (key === K.activeMedia || key === null) renderMedia(); // stopped from the player or another page
     if (key === K.contentType && !hymnOnScreen() && state.verseIndex !== null) {
       state.verseIndex = null; renderLyrics(); saveUi(); // another page took the screen

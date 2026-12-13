@@ -455,6 +455,17 @@
     return s;
   }
 
+  // ---- hymns: the lyric lines are cut into verses at the empty lines ----
+  function groupLyrics(lyrics) {
+    var groups = [], cur = [];
+    (lyrics || []).forEach(function (line) {
+      if (line.trim() === '' && cur.length) { groups.push(cur); cur = []; }
+      else if (line.trim() !== '') cur.push(line);
+    });
+    if (cur.length) groups.push(cur);
+    return groups;
+  }
+
   // ---- next / previous with the keyboard or a presentation clicker ----
   function stepOfKey(e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return 0;
@@ -480,7 +491,7 @@
   }
 
   window.SBVC = {
-    passageStage: passageStage, fitStage: fitStage,
+    passageStage: passageStage, fitStage: fitStage, groupLyrics: groupLyrics,
     stepOfKey: stepOfKey, onStepKey: onStepKey,
     KEYS: KEYS,
     DEFAULT_CUSTOM: DEFAULT_CUSTOM,

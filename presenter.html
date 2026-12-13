@@ -15,7 +15,7 @@
   <header class="pvw-bar">
     <b id="pvwTitle">Presenter View</b>
     <span class="pvw-status" id="pvwStatus"></span>
-    <span class="pvw-seg" id="pvwDeck" title="Which slides to show"><button type="button" data-deck="preaching">Preaching</button><button type="button" data-deck="powerpoint">PowerPoint</button></span>
+    <span class="pvw-seg" id="pvwDeck" title="Which slides to show"><button type="button" data-deck="preaching">Preaching</button><button type="button" data-deck="powerpoint">PowerPoint</button><button type="button" data-deck="hymnal">Hymnal</button></span>
     <span class="pvw-tools">
       <button class="btn outline sm" id="pvwPrev" title="Previous slide on the screen (Left arrow)">&#9664; Prev</button>
       <button class="btn outline sm" id="pvwNext" title="Next slide on the screen (Right arrow)">Next &#9654;</button>
@@ -36,10 +36,11 @@
         <b>How to use</b>
         <ul>
           <li>Click any slide on the right to put it on the screen. The one on the screen has a red border.</li>
-          <li>Use the <b>Preaching / PowerPoint</b> switch at the top to pick which slides to show.</li>
+          <li>Use the <b>Preaching / PowerPoint / Hymnal</b> switch at the top to pick what to show.</li>
+          <li><b>Hymnal</b> shows the hymns in your Preset on the Hymnals page: pick a hymn above the slides, then click its title or a verse.</li>
           <li>Make the slides on the right bigger or smaller with <b>Slide size</b>.</li>
           <li>Drag the line in the middle to give either side more room.</li>
-          <li>Changes made on the Preaching or PowerPoint page show up here right away.</li>
+          <li>Changes made on the Preaching, PowerPoint or Hymnals page show up here right away.</li>
         </ul>
         <b>Keyboard shortcuts</b>
         <table class="pvw-keys">
@@ -53,6 +54,7 @@
     </section>
     <div class="pvw-split" id="pvwSplit" title="Drag to resize"></div>
     <section class="pvw-right">
+      <div class="pvw-hymns" id="pvwHymns" hidden></div>
       <div class="pvw-grid" id="pvwGrid"></div>
     </section>
   </div>
