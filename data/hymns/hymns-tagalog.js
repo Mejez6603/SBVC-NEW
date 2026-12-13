@@ -2665,7 +2665,7 @@ window.SBVC_HYMNS_TL=[
       "IV",
       "At pag salangit atin siyang na masdan, kabanala'y ating taglay",
       "Pagibig at pag liligtas ni Jesus, Awit na dimatatapos.",
-      "Kuro",
+      "Koro",
       "Ang buhay ko'y laging iniingatan Ni Cristong aking kanlungan;",
       "Di nagmamaliw ang kanyang pagibig, ako'y ligta sa panganib,",
       "Ako'y ligtas sa panganib"
@@ -2728,7 +2728,7 @@ window.SBVC_HYMNS_TL=[
       "IV",
       "Langit ba'y ibig mong datnin? Kay Cristo manalig;",
       "Tuwang hindi mag mamaliw iyong makakamit",
-      "koro",
+      "Koro",
       "O lumapit ka't magtiwala kay Cristo ngayon;",
       "At ililigtas kang lubusan ng Panginoon."
     ]
@@ -2746,7 +2746,7 @@ window.SBVC_HYMNS_TL=[
       "III",
       "Huwag kang maawa sa kalagayan ko Pagkat sa langit ang aking tungo;",
       "Pansamantalang nag lalakbay dito Hangang humantong sa Palasyo.",
-      "koro",
+      "Koro",
       "Ako'y may bahay na di masisira, Doon sa langit na walang hangan:",
       "Walanang hapis at laging sariwa, Sa piling ng Dios na mayaman."
     ]
