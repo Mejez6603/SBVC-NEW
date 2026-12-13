@@ -1,4 +1,4 @@
-SBVC - UPDATE LOG AND VERSION HISTORY
+﻿SBVC - UPDATE LOG AND VERSION HISTORY
 =====================================
 Current version: v0.9.0 (2026-12-13)
 
@@ -295,7 +295,12 @@ v0.9.0  -  2026-12-13
   19:34  ADD      Presenter View: a new Hymnal switch next to Preaching and PowerPoint. It shows the hymns in the Hymnals preset; pick one to see its title and verses in the chosen design, click one (or use Prev / Next and the arrow keys) to put it on the screen. It follows what you do on the Hymnals page, and the Hymnals page highlights the verse picked here. (js/presenter.js, presenter.html, js/hymnals.js, js/state.js, css/style.css) (Mejez)
   19:59  ADD      Hymnals: each hymn can now have its own design, colors, background and fonts. A newly added hymn starts with the default design (Office Dark). Choose whether a change goes to "This hymn" or "All hymns", or go back with "Use default design". Preset buttons show a small sample of each look; the projector, preview and Presenter View follow it. Hymns already in the preset keep their old look, and hymn designs no longer change the Bible page background. (js/hymnlook.js, js/hymnals.js, hymnals.html, js/designpanel.js, js/background.js, js/custompanel.js, js/state.js, js/present.js, js/preview.js, js/presenter.js, presenter.html, js/backup.js, js/live.js, css/style.css) (Mejez)
   20:06  ADD      Preaching and PowerPoint: a Bible verse now gets the largest text size that fits its box when it is added or replaced, so it no longer has to be sized by hand. A new Fit button (bar above the box) and "Fit text to box" (Format tab) do the same after the box is resized or the text is edited. (js/preaching.js) (Mejez)
-  2026-12-13 8:15PM Adding and Changing the (chorus to koro) 91-95 in hymnstagalog.js (Ronigan)
+  20:11  ADD      Preaching and PowerPoint: press Enter on a selected slide to add a new empty slide right after it, like in Microsoft PowerPoint. Enter still works as before while typing in a box. (js/preaching.js, preaching.html, powerpoint.html) (Mejez)
+  20:15  CHANGE   Hymns, Tagalog file: added and changed hymns 91-95 (chorus changed to koro). (data/hymns/hymns-tagalog.js) (Ronigan)
+  20:18  CHANGE   About page updated: a Presenter View card under Pages, new Hymn designs and Verse auto-fit features, the Enter key for a new slide, and the current hymn counts (313 English, 89 Tagalog). (about.html, css/style.css) (Mejez)
+  20:23  CHANGE   Labels, buttons and menus can no longer be highlighted by dragging on any page. Typing boxes, Bible verses, "Text only" lyrics, Live chat messages and share codes can still be selected and copied. (css/style.css) (Mejez)
+  20:27  CHANGE   Hymnals: the words in the "Text only" lyric list can no longer be highlighted by dragging. (css/style.css) (Mejez)
+
 HOW TO ADD A NEW ENTRY
 ----------------------
 1. Pull first (git pull), so you have the newest log.
