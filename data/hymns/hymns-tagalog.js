@@ -2665,7 +2665,7 @@ window.SBVC_HYMNS_TL=[
       "IV",
       "At pag salangit atin siyang na masdan, kabanala'y ating taglay",
       "Pagibig at pag liligtas ni Jesus, Awit na dimatatapos.",
-      "Kuro"
+      "Kuro",
       "Ang buhay ko'y laging iniingatan Ni Cristong aking kanlungan;",
       "Di nagmamaliw ang kanyang pagibig, ako'y ligta sa panganib,",
       "Ako'y ligtas sa panganib"
