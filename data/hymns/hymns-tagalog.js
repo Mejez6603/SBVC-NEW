@@ -2749,7 +2749,8 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number":95,
-    "title":"Kahit Na kubo (Mansion Over the Hilltop)",
+    "title":"Kahit Na kubo ",
+    "(Mansion Over the Hilltop)",
     "lyrics":[
       "I",
       "Kahit na kubo ang aming tahanan dito sa lupa'y may kasiyahan,",
@@ -2757,7 +2758,7 @@ window.SBVC_HYMNS_TL=[
       "",
       "II",
       "Kahit sa buhay na ito'y mahirap, Ang kaulayaw ay dusa't saklap;",
-      "Walang sariling tirahang tiyak, Doon sa langit ako'y may laht.",
+      "Walang sariling tirahang tiyak, Doon sa langit ako'y may lahat.",
       "",
       "III",
       "Huwag kang maawa sa kalagayan ko Pagkat sa langit ang aking tungo;",
