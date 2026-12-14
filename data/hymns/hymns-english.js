@@ -10290,19 +10290,19 @@ window.SBVC_HYMNS_EN=[
             "O they tell me of a home far beyond the skies,",
             "O they tell me of a home far away;",
             "O they tell me of a home where no storm clouds rise;",
-            "O they tell me of an uncloudy day.",
+            "O they tell me of an unclouded day.",
             "",
             "Refrain:",
             "O the land of cloudless day,",
-            "O the land of an uncloudy day.",
+            "O the land of an unclouded day.",
             "O they tell me of a home where no storm-clouds rise,",
-            "O they tell me of an uncloudy day.",
+            "O they tell me of an unclouded day.",
             "",
             "II",
             "O they tell me of a home where my friends have gone,",
             "O they tell me of that land far away,",
             "Where the tree of life in eternal bloom",
-            "Sheds its fragrance thro' the uncloudy day.",
+            "Sheds its fragrance thro' the unclouded day.",
             "",
             "III",
             "O they tell me of a King in His beauty there,",
@@ -10314,7 +10314,7 @@ window.SBVC_HYMNS_EN=[
             "O they tell me that He smiles on His children there,",
             "And His smile drives their sorrows all away;",
             "And they tell me that no tears ever come again,",
-            "In that lovely land of uncloudy day."
+            "In that lovely land of unclouded day."
         ]
     },
     {
