@@ -2749,8 +2749,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number":95,
-    "title":"Kahit Na kubo ",
-    "(Mansion Over the Hilltop)",
+    "title":"Kahit Na kubo (Mansion Over the Hilltop)",
     "lyrics":[
       "I",
       "Kahit na kubo ang aming tahanan dito sa lupa'y may kasiyahan,",
