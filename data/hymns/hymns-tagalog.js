@@ -1,8 +1,7 @@
 window.SBVC_HYMNS_TL=[
   {
     "number": 1,
-    "title": "Sa Dios ang Lwalhati",
-	"(To God Be the Glory)",
+    "title": "Sa Dios ang Lwalhati (To God Be the Glory)",
     "lyrics": [
       "I",
       "Sa Dios ang l'walhati, gawa'y dakila,",
