@@ -30,7 +30,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 2,
-    "title": "Ngalang Jesus Papurihan (All Hail the Power of Jesus Name)",
+    "title": "Ngalang Jesus Papurihan\n(All Hail the Power of Jesus Name)",
     "lyrics": [
       "I",
       "Ngalang Jesus papurihan, ating luwalhatiin;",
@@ -59,7 +59,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 3,
-    "title": "O Haring Diyos, Dakila Ka! (How Great Thou Art)",
+    "title": "O Haring Diyos, Dakila Ka!\n(How Great Thou Art)",
     "lyrics": [
       "I",
       "O Haring Diyos, ang aking namamalas",
@@ -94,7 +94,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 4,
-    "title": "Purihin S'ya! Purihin S'ya! (Praise Him! Praise Him!)",
+    "title": "Purihin S'ya! Purihin S'ya!\n(Praise Him! Praise Him!)",
     "lyrics": [
       "I",
       "Purihin S'ya! Si Cristong Tagapagligtas,",
@@ -132,7 +132,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 5,
-    "title": "Iniaalay Ko ang Lahat (I Surrender All)",
+    "title": "Iniaalay Ko ang Lahat\n(I Surrender All)",
     "lyrics": [
       "I",
       "Kay Jesus ko iaalay, lahat ay ibibigay;",
@@ -161,7 +161,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 6,
-    "title": "Matamis na Pangalan (Take the Name of Jesus with You)",
+    "title": "Matamis na Pangalan\n(Take the Name of Jesus with You)",
     "lyrics": [
       "I",
       "Ngalan ni Jesus ingatan, at Siyang ang nagpasan;",
@@ -190,7 +190,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 7,
-    "title": "Si Jesus ang Lahat sa Akin (Jesus Is All the World to Me)",
+    "title": "Si Jesus ang Lahat sa Akin\n(Jesus Is All the World to Me)",
     "lyrics": [
       "I",
       "Si Jesus ang lahat sa 'kin, S'ya'y buhay ko't aliw,",
@@ -213,7 +213,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 8,
-    "title": "Kay Tahimik ng Paligid (Silent Night)",
+    "title": "Kay Tahimik ng Paligid\n(Silent Night)",
     "lyrics": [
       "I",
       "Kay tahimik ng paligid sa gabing marikit;",
@@ -242,7 +242,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 9,
-    "title": "Dumating Noong Gabing Tahimik (It Came Upon the Midnight Clear)",
+    "title": "Dumating Noong Gabing Tahimik\n(It Came Upon the Midnight Clear)",
     "lyrics": [
       "I",
       "Gabing madilim nang dinggin ang awit noong una,",
@@ -271,7 +271,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 10,
-    "title": "Angheles, Lupa'y Dalawin (Angels, from the Realms of Glory)",
+    "title": "Angheles, Lupa'y Dalawin\n(Angels, from the Realms of Glory)",
     "lyrics": [
       "I",
       "Angheles, lupa'y dalawin, at balita ay dalhin",
@@ -306,7 +306,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 11,
-    "title": "Munting Bayan ng Betlehem (O Little Town of Bethlehem)",
+    "title": "Munting Bayan ng Betlehem\n(O Little Town of Bethlehem)",
     "lyrics": [
       "I",
       "Munting bayan ng Betlehem, payapa't tahimik ka,",
@@ -335,7 +335,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 12,
-    "title": "Awitan Siya't Purihin (O Come, All Ye Faithful)",
+    "title": "Awitan Siya't Purihin\n(O Come, All Ye Faithful)",
     "lyrics": [
       "I",
       "Halina at tayo'y magpuri't magdiwang",
@@ -364,7 +364,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 13,
-    "title": "Tanging ang Dugo ni Cristo (Nothing But the Blood)",
+    "title": "Tanging ang Dugo ni Cristo\n(Nothing But the Blood)",
     "lyrics": [
       "I",
       "May makalilinis ba sa karumhan ng puso ko",
@@ -399,7 +399,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 14,
-    "title": "O! Batong Walang Hanggan (Rock of Ages)",
+    "title": "O! Batong Walang Hanggan\n(Rock of Ages)",
     "lyrics": [
       "I",
       "Ikaw ang batong buhay nasa aki’y nabuksan,",
@@ -428,7 +428,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 15,
-    "title": "Sanlibutan, Magdiwang Ka (Joy to the World)",
+    "title": "Sanlibutan, Magdiwang Ka\n(Joy to the World)",
     "lyrics": [
       "I",
       "Sanlibutan, magdiwang ka, ang Hari'y dumatal!",
@@ -457,7 +457,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 16,
-    "title": "Masayang Balita'y Ating Narinig (Jesus Saves)",
+    "title": "Masayang Balita'y Ating Narinig\n(Jesus Saves)",
     "lyrics": [
       "I",
       "Balita’y ating talos, na ligtas, kay Jesus;",
@@ -480,7 +480,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 17,
-    "title": "Kristiyano Lamang (Bringing in the Sheaves)",
+    "title": "Kristiyano Lamang\n(Bringing in the Sheaves)",
     "lyrics": [
       "I",
       "Matamis ang Ngalang nalagda sa atin,",
@@ -509,7 +509,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 19,
-    "title": "Ibig Kong Isalaysay (I Love to Tell the Story)",
+    "title": "Ibig Kong Isalaysay\n(I Love to Tell the Story)",
     "lyrics": [
       "I",
       "Ibig kong isalaysay ang ukol sa langit",
@@ -544,7 +544,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 20,
-    "title": "Nasa Panganib Ay Iyong Iligtas (Rescue the Perishing)",
+    "title": "Nasa Panganib Ay Iyong Iligtas\n(Rescue the Perishing)",
     "lyrics": [
       "I",
       "Nasa panganib ay iyong iligtas",
@@ -604,7 +604,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 22,
-    "title": "Buhat sa mga Kasamaan (Jesus, I Come)",
+    "title": "Buhat sa mga Kasamaan\n(Jesus, I Come)",
     "lyrics": [
       "I",
       "Buhat sa pasanin ko’t hirap, lumalapit ako Jesus,",
@@ -627,7 +627,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 23,
-    "title": "Hwag Mo Po Akong Iwan (Pass Me Not)",
+    "title": "Hwag Mo Po Akong Iwan\n(Pass Me Not)",
     "lyrics": [
       "I",
       "O Jesus h’wag mong bayaan," ,
@@ -660,7 +660,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 24,
-    "title": "Aba Ako! Jesu-Cristo (Just As I Am)",
+    "title": "Aba Ako! Jesu-Cristo\n(Just As I Am)",
     "lyrics": [
       "I",
       "Aba akong di gasino,",
@@ -695,7 +695,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 25,
-    "title": "Matamis Ang Magtiwala Kay Jesus (‘Tis So Sweet to Trust in Jesus)",
+    "title": "Matamis Ang Magtiwala Kay Jesus\n(‘Tis So Sweet to Trust in Jesus)",
     "lyrics": [
       "I",
       "Anong tamis magtiwala",
@@ -730,7 +730,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 26,
-    "title": "Tanging si Cristo ang Lalapitan (I Must Tell Jesus)",
+    "title": "Tanging si Cristo ang Lalapitan\n(I Must Tell Jesus)",
     "lyrics": [
       "I",
       "Kung may pagluha at may pasanin,",
@@ -765,7 +765,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 27,
-    "title": "Gumawa’y Siyang Atas (Work, for the Night is Coming)",
+    "title": "Gumawa’y Siyang Atas\n(Work, for the Night is Coming)",
     "lyrics": [
       "I",
       "Gumawa’y siyang atas ni Jesus sa lahat,",
@@ -788,7 +788,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 28,
-    "title": "O Kristiyanong Kawal (Onward, Christian Soldiers)",
+    "title": "O Kristiyanong Kawal\n(Onward, Christian Soldiers)",
     "lyrics": [
       "I",
       "O! Kristiyanong kawal, hayo sa laban,",
@@ -823,7 +823,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 29,
-    "title": "Tumindig Ka Kay Hesus (Stand Up for Jesus)",
+    "title": "Tumindig Ka Kay Hesus\n(Stand Up for Jesus)",
     "lyrics": [
       "I",
       "Tindig ka at kay Hesus tayo ay sumunod",
@@ -852,7 +852,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 30,
-    "title": "Sa Mga Pangako'y Umaasa (Standing on the Promises of God)",
+    "title": "Sa Mga Pangako'y Umaasa\n(Standing on the Promises of God)",
     "lyrics": [
       "I",
       "Lahat ng pangako ng Dios na Ama",
@@ -881,7 +881,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 31,
-    "title": "Ang Pag-ibig Ng Dios (Amazing Grace)",
+    "title": "Ang Pag-ibig Ng Dios\n(Amazing Grace)",
     "lyrics": [
       "I",
       "Pag-ibig ng Dios ang tumubos,",
@@ -910,7 +910,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 32,
-    "title": "Di Ko Alam Ang Biyaya (I Know Whom I Have Believed)",
+    "title": "Di Ko Alam Ang Biyaya\n(I Know Whom I Have Believed)",
     "lyrics": [
       "I",
       "Di ko alam ang dahilan",
@@ -945,7 +945,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 33,
-    "title": "Iniibig Ako Ni Jesus (Jesus Loves Me)",
+    "title": "Iniibig Ako Ni Jesus\n(Jesus Loves Me)",
     "lyrics": [
       "I",
       "Iniibig ni Jesus,",
@@ -980,7 +980,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 34,
-    "title": "Si Hesus ang Kaibigang Matapat (What a Friend We Have in Jesus)",
+    "title": "Si Hesus ang Kaibigang Matapat\n(What a Friend We Have in Jesus)",
     "lyrics": [
       "I",
       "Si Hesus ang kaibigang matapat kailanpaman;",
@@ -1003,7 +1003,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 35,
-    "title": "Pastor Kang Aming Patnubay (Savior, Like a Shepherd Lead Us)",
+    "title": "Pastor Kang Aming Patnubay\n(Savior, Like a Shepherd Lead Us)",
     "lyrics": [
       "I",
       "Pastor kang aming patnubay, lingap mo’y kailangan;",
@@ -1032,7 +1032,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 36,
-    "title": "Tunay Kang Matapat (Great Is Thy Faithfulness)",
+    "title": "Tunay Kang Matapat\n(Great Is Thy Faithfulness)",
     "lyrics": [
       "I",
       "Tunay Kang matapat, Dios nami't Ama,",
@@ -1061,7 +1061,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 37,
-    "title": "Jesus, Ako’y Nangakong (O Jesus, I Have Promised)",
+    "title": "Jesus, Ako’y Nangakong\n(O Jesus, I Have Promised)",
     "lyrics": [
       "I",
       "Jesus ako’y nangakong sa’yo’y maglilingkod,",
@@ -1084,7 +1084,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 38,
-    "title": "Sa Bawat Saglit sa Araw-araw (Day By Day)",
+    "title": "Sa Bawat Saglit sa Araw-araw\n(Day By Day)",
     "lyrics": [
       "I",
       "Sa bawat saglit sa araw-araw",
@@ -1107,7 +1107,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 39,
-    "title": "Walang Ibang Pangalan (It Is Well with My Soul)",
+    "title": "Walang Ibang Pangalan\n(It Is Well with My Soul)",
     "lyrics": [
       "I",
       "Dinggin sa Apostol Pedrong inihayag",
@@ -1140,7 +1140,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 40,
-    "title": "Sa Lilim Ng Krus Ni Jesus (Beneath The Cross of Jesus)",
+    "title": "Sa Lilim Ng Krus Ni Jesus\n(Beneath The Cross of Jesus)",
     "lyrics": [
       "I",
       "Krus ni Jesus ang s’yang aking paninindigan;",
@@ -1163,7 +1163,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 41,
-    "title": "Ang Taus-Pusong Dalangin (Sweet Hour of Prayer)",
+    "title": "Ang Taus-Pusong Dalangin\n(Sweet Hour of Prayer)",
     "lyrics": [
       "I",
       "O kay tamis manalagin sa ating Dios na mahabagin",
@@ -1186,7 +1186,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 42,
-    "title": "Sa Hardin (In The Garden)",
+    "title": "Sa Hardin\n(In The Garden)",
     "lyrics": [
       "I",
       "Bago magbukang liwayway sa hardin ako tumutungo",
@@ -1215,7 +1215,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 43,
-    "title": "Sino Ang Sa Panig Ng Panginoon (Who Is On the Lord’s Side)",
+    "title": "Sino Ang Sa Panig Ng Panginoon\n(Who Is On the Lord’s Side)",
     "lyrics": [
       "I",
       "Sino ang sa panig ng Panginoon?",
@@ -1250,7 +1250,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 44,
-    "title": "SI Kristo ang Sandigan Ko (The Solid Rock)",
+    "title": "SI Kristo ang Sandigan Ko\n(The Solid Rock)",
     "lyrics": [
       "I",
       "Ang aking pag-asa'y lubos",
@@ -1284,7 +1284,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 45,
-    "title": "Makikita Kong Mukhaan (Face to Face)",
+    "title": "Makikita Kong Mukhaan\n(Face to Face)",
     "lyrics": [
       "I",
       "Makikita kong mukhaan,",
@@ -1319,7 +1319,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 46,
-    "title": "Ang Salita ng Buhay (Wonderful Words of Life)",
+    "title": "Ang Salita ng Buhay\n(Wonderful Words of Life)",
     "lyrics": [
       "I",
       "Nais kong laging marinig ang Salita ng Buhay",
@@ -1345,7 +1345,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 47,
-    "title": "Tayo Ba Ay Magtitipon (Shall We Gather at the River)",
+    "title": "Tayo Ba Ay Magtitipon\n(Shall We Gather at the River)",
     "lyrics": [
       "I",
       "Sa tabi noong luklukan",
@@ -1374,7 +1374,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 48,
-    "title": "Kublihan Kapag May Bagyo (A Shelter in the Time of Storm)",
+    "title": "Kublihan Kapag May Bagyo\n(A Shelter in the Time of Storm)",
     "lyrics": [
       "I",
       "Si Jesus ang ating Bato,",
@@ -1409,7 +1409,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 49,
-    "title": "Mga Anghel Nag-awitan (Hark! The Herald Angels Sing)",
+    "title": "Mga Anghel Nag-awitan\n(Hark! The Herald Angels Sing)",
     "lyrics": [
       "I",
       "Mga anghel nag-awitan,",
@@ -1479,7 +1479,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 51,
-    "title": "Ang Mga Pastor Ng Kawan (While Shepherds Watched Their Flocks by Night)",
+    "title": "Ang Mga Pastor Ng Kawan\n(While Shepherds Watched Their Flocks by Night)",
     "lyrics": [
       "I",
       "Ang manga pastor ng kawan ay nangagbantay,",
@@ -1509,7 +1509,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 52,
-    "title": "Ang Awitan Ng Anghel (Angels We Have Heard On High)",
+    "title": "Ang Awitan Ng Anghel\n(Angels We Have Heard On High)",
     "lyrics": [
       "I",
       "Ang awitan ng anghel sa parang ay narinig,",
@@ -1535,7 +1535,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 53,
-    "title": "Doon Sa Krus (At The Cross)",
+    "title": "Doon Sa Krus\n(At The Cross)",
     "lyrics": [
       "I",
       "Tunay dugo'y itinigis ng Haring nagtitiis,",
@@ -1559,7 +1559,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 54,
-    "title": "Ilapit Ako Sa Krus (Near The Cross)",
+    "title": "Ilapit Ako Sa Krus\n(Near The Cross)",
     "lyrics": [
       "I",
       "Ilapit ako sa krus, doon ay may batis,",
@@ -1580,7 +1580,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 55,
-    "title": "Pagbubulay-bulay (When I Survey the Wondrous Cross)",
+    "title": "Pagbubulay-bulay\n(When I Survey the Wondrous Cross)",
     "lyrics": [
       "I",
       "Pagka aking binubulay, ang kay Cristong pagkamatay:",
@@ -1606,7 +1606,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 56,
-    "title": "Hirap ni Cristo ay Ginhawa (In the Cross of Christ)",
+    "title": "Hirap ni Cristo ay Ginhawa\n(In the Cross of Christ)",
     "lyrics": [
       "I",
       "Hirap ni Cristo'y ginhawa ng nagumon sa sala.",
@@ -1632,7 +1632,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 57,
-    "title": "Si Cristo’y Nagbangon (Christ Arose)",
+    "title": "Si Cristo’y Nagbangon\n(Christ Arose)",
     "lyrics": [
       "I",
       "Sa pagkakalibing ng Mananakop,",
@@ -1655,7 +1655,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 58,
-    "title": "Kalooban Mo ang S'yang Sundin (Have Thine Own Way, Lord)",
+    "title": "Kalooban Mo ang S'yang Sundin\n(Have Thine Own Way, Lord)",
     "lyrics": [
       "I",
       "Kalooban Mo ang s'yang sundin,",
@@ -1685,7 +1685,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 59,
-    "title": "Ang Dakilang Biyaya ni Jesus (Wonderful Grace of Jesus)",
+    "title": "Ang Dakilang Biyaya ni Jesus\n(Wonderful Grace of Jesus)",
     "lyrics": [
       "I",
       "Ang dakilang biyaya ni Jesus sa akin,",
@@ -1717,7 +1717,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 60,
-    "title": "Ako ay Iyo, O! Panginoon (I am Thine, O Lord)",
+    "title": "Ako ay Iyo, O! Panginoon\n(I am Thine, O Lord)",
     "lyrics": [
       "I",
       "Ako ay Iyo, tinig Mo'y dinig,",
@@ -1746,7 +1746,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 61,
-    "title": "Si Cristo’y Buhay (He Lives)",
+    "title": "Si Cristo’y Buhay\n(He Lives)",
     "lyrics": [
       "I",
       "Buhay ang Cristong aking pinaglilingkuran",
@@ -1776,7 +1776,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 62,
-    "title": "Si Cristo'y Muling Nabuhay (Christ the Lord is Risen Today)",
+    "title": "Si Cristo'y Muling Nabuhay\n(Christ the Lord is Risen Today)",
     "lyrics": [
       "I",
       "Si Cristo'y muling nabuhay, Aleluya!",
@@ -1806,7 +1806,7 @@ window.SBVC_HYMNS_TL=[
   
   {
     "number": 63,
-    "title": "Ang Pangalan Pag Tinawag (When the Roll is Called Up Yonder)",
+    "title": "Ang Pangalan Pag Tinawag\n(When the Roll is Called Up Yonder)",
     "lyrics": [
       "I",
       "'Pag trompeta ay hinipan at sumapit ang wakas,",
@@ -1835,7 +1835,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 64,
-    "title": "Masaganang Pala (There Shall Be Showers of Blessing)",
+    "title": "Masaganang Pala\n(There Shall Be Showers of Blessing)",
     "lyrics": [
       "I",
       "Ibubuhos ang biyaya",
@@ -1870,7 +1870,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 65,
-    "title": "Doon Sa Krus Namatay Si Jesus (Glory to His Name)",
+    "title": "Doon Sa Krus Namatay Si Jesus\n(Glory to His Name)",
     "lyrics": [
       "I",
       "Doon sa krus s'ya'y nabayubay",
@@ -1905,7 +1905,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 66,
-    "title": "Ang Dungis ng Kasalanan (There Is a Fountain Filled with Blood)",
+    "title": "Ang Dungis ng Kasalanan\n(There Is a Fountain Filled with Blood)",
     "lyrics": [
       "I",
       "Ang dungis na kasalanan nilinis na tunay",
@@ -1928,7 +1928,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 67,
-    "title": "Si Hesus ang Umako (Jesus Paid It All)",
+    "title": "Si Hesus ang Umako\n(Jesus Paid It All)",
     "lyrics": [
       "I",
       "Sabi ng Panginoon, Mahina ka anak",
@@ -1953,7 +1953,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 68,
-    "title": "May Kapangyarihan Ang Dugo (There is Power in the Blood)",
+    "title": "May Kapangyarihan Ang Dugo\n(There is Power in the Blood)",
     "lyrics": [
       "I",
       "Nais mo bang maibsan ang pasan",
@@ -1988,7 +1988,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 69,
-    "title": "Mapalad na Kasiguraduhan (Blessed Assurance)",
+    "title": "Mapalad na Kasiguraduhan\n(Blessed Assurance)",
     "lyrics": [
       "I",
       "Oh si Jesus ay aking tunay,",
@@ -2017,7 +2017,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 70,
-    "title": "Nang Tanggapin Ko Si Hesus (Since Jesus Came into My Heart)",
+    "title": "Nang Tanggapin Ko Si Hesus\n(Since Jesus Came into My Heart)",
     "lyrics": [
       "I",
       "Gaano ang pagkabago ng buhay ko",
@@ -2052,7 +2052,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 71,
-    "title": "Kay Sayang Sandali (O Happy Day)",
+    "title": "Kay Sayang Sandali\n(O Happy Day)",
     "lyrics": [
       "I",
       "O kay saya ng sandaling makilala ko si Jesus;",
@@ -2078,7 +2078,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 72,
-    "title": "Ngalang Jesus (The Name Of Jesus)",
+    "title": "Ngalang Jesus\n(The Name Of Jesus)",
     "lyrics": [
       "I",
       "Ngalang Jesus, O kay tamis!",
@@ -2113,7 +2113,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 73,
-    "title": "Kabanal-banalang Dios (Holy, Holy, Holy)",
+    "title": "Kabanal-banalang Dios\n(Holy, Holy, Holy)",
     "lyrics": [
       "I",
       "Kabanal-banalang Dios na maalam-",
@@ -2142,7 +2142,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 74,
-    "title": "Pag-asa’y Tagumpay (Faith is the Victory)",
+    "title": "Pag-asa’y Tagumpay\n(Faith is the Victory)",
     "lyrics": [
       "I",
       "Libot sa burol ng ilaw, O! Kristiyanong tindig",
@@ -2177,7 +2177,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 75,
-    "title": "Buhay Ko’y Binigay (I Gave My Life for Thee)",
+    "title": "Buhay Ko’y Binigay\n(I Gave My Life for Thee)",
     "lyrics": [
       "I",
       "Buhay inihandog, Dugo Niya’y nabuhos;",
@@ -2206,7 +2206,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 76,
-    "title": "Dahil Siya'y Buhay (Because He Lives)",
+    "title": "Dahil Siya'y Buhay\n(Because He Lives)",
     "lyrics": [
       "I",
       "Ang Dios Anak kusang nanaog Pagkat tayo'y Kanyang mahal;",
@@ -2232,7 +2232,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 77,
-    "title": "May Awiting Nasa Puso Ko (He Keeps Me Singing)",
+    "title": "May Awiting Nasa Puso Ko\n(He Keeps Me Singing)",
     "lyrics": [
       "I",
       "May awiting nasa puso ko na si Cristo ang may dulot;",
@@ -2261,7 +2261,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 78,
-    "title": "Iniligtas Ng Pag-ibig (Love Lifted Me)",
+    "title": "Iniligtas Ng Pag-ibig\n(Love Lifted Me)",
     "lyrics": [
       "I",
       "Buhay ko ay kay dilim, sa sala ay lugmok.",
@@ -2290,7 +2290,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 79,
-    "title": "Sa Kalbaryo (At Calvary)",
+    "title": "Sa Kalbaryo\n(At Calvary)",
     "lyrics": [
       "I",
       "Buhay ko'y malaong ginugol, na hiwalay sa Panginoon;",
@@ -2315,7 +2315,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 80,
-    "title": "Ating Sambahin at Purihin ang Dios (To God Be the Glory)",
+    "title": "Ating Sambahin at Purihin ang Dios\n(To God Be the Glory)",
     "lyrics": [
       "I",
       "Ating sambahin at purihin ang Dios Dahil isinugo ang Mananakop;",
@@ -2338,7 +2338,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	  "number":81,
-	  "title": "Si Jesucristo'y Magbabalik (What If It Were Today)",
+	  "title": "Si Jesucristo'y Magbabalik\n(What If It Were Today)",
 	  "lyrics": [
 		  "I",
 		  "Si JesuCristo'y Magbabalik, maaring ngayon,",
@@ -2362,7 +2362,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 82,
-	"title": "Uulan Ng Pagpapala (There Shall Be Showers of Blessing)",
+	"title": "Uulan Ng Pagpapala\n(There Shall Be Showers of Blessing)",
 	"lyrics": [
       "I",
       "Uulan ng pagpapala, Ito'y pangako ng Dios;",
@@ -2389,7 +2389,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 83,
-	"title": "Pagpapala Niya'y Bilangin Mo (Count Your Blessing)",
+	"title": "Pagpapala Niya'y Bilangin Mo\n(Count Your Blessing)",
 	"lyrics": [
       "I",
       "Kung bagyo sa buhay mo'y dumalaw,",
@@ -2424,7 +2424,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 84,
-	"title": "Ang Lahat Ko'y Inihahandog (I Surrender All)",
+	"title": "Ang Lahat Ko'y Inihahandog\n(I Surrender All)",
 	"lyrics": [
       "I",
       "Ang lahat ko'y inihahandog na may kagalakan",
@@ -2451,7 +2451,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 85,
-	"title": "Ang Pag-ibig Ni Cristo (My Saviour's Love)",
+	"title": "Ang Pag-ibig Ni Cristo\n(My Saviour's Love)",
 	"lyrics": [
       "I",
       "Tunay na dimadalumat",
@@ -2483,7 +2483,7 @@ window.SBVC_HYMNS_TL=[
   },
    {
 	"number": 86,
-	"title": "Kahapon, Ngayon At Kailanman (Yesterday, Today, Forever)",
+	"title": "Kahapon, Ngayon At Kailanman\n(Yesterday, Today, Forever)",
 	"lyrics": [
       "I",
       "Kay tamis ng Kanyang balita nanagliligtas.",
@@ -2518,7 +2518,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 87,
-	"title": "Buong Pagsisisi Yaring Paglapit (Just As I Am)",
+	"title": "Buong Pagsisisi Yaring Paglapit\n(Just As I Am)",
 	"lyrics": [
       "I",
       "Buong pagsisisi yaring paglapit",
@@ -2556,7 +2556,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 88,
-	"title": "Dugo Ni Jesus Ang Panlunas (There is Power in the Blood)",
+	"title": "Dugo Ni Jesus Ang Panlunas\n(There is Power in the Blood)",
 	"lyrics": [
       "I",
       "Ibig mo bang sasala'y lumaya?",
@@ -2591,7 +2591,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 89,
-	"title": "Ligtas (Saved, Saved)",
+	"title": "Ligtas\n(Saved, Saved)",
 	"lyrics": [
       "I",
       "Ako ay mayro'ng nasumpungan Tapat nakaibigan;",
@@ -2614,7 +2614,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
 	"number": 90,
-	"title": "Si Cristo'y Nagliligtas (Jesus Saves!)",
+	"title": "Si Cristo'y Nagliligtas\n(Jesus Saves!)",
 	"lyrics": [
       "I",
       "Narinig ko ang sigaw;",
@@ -2651,7 +2651,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 91,
-    "title":"Ang buhay laging iniingatan (He hideth My Soul)",
+    "title":"Ang buhay laging iniingatan\n(He hideth My Soul)",
     "lyrics": [
       "I",
       "Tunay na nakay buti ng Mananakop Si Cristo kong Manunubos;",
@@ -2676,7 +2676,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 92,
-    "title":"Nahugasan ka na bang Dugo?(Are you Washed in the Blood?)",
+    "title":"Nahugasan ka na bang Dugo?\n(Are you Washed in the Blood?)",
     "lyrics":[
       "I",
       "Ang iyong puso kaya'y na linis na sa dugo ng corderong banal?",
@@ -2698,7 +2698,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 93,
-    "title":"May Galak Ang Manglingkod Kay Cristo (There Is Joy in Serving Jesus)",
+    "title":"May Galak Ang Manglingkod Kay Cristo\n(There Is Joy in Serving Jesus)",
     "lyrics":[
       "I",
       "Maligaya ang kay Cristo Maglingkod at manangan;",
@@ -2724,7 +2724,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number": 94,
-    "title":"Magtiwala Kay Cristo Ngayon (Only Trust Him)",
+    "title":"Magtiwala Kay Cristo Ngayon\n(Only Trust Him)",
     "lyrics":[
       "I",
       "Taong alipin ng sala, Lumapit kay Cristo;",
@@ -2749,7 +2749,7 @@ window.SBVC_HYMNS_TL=[
   },
   {
     "number":95,
-    "title": "Kahit Na Kubo\n  (Mansion Over the Hilltop)",
+    "title": "Kahit Na Kubo\n(Mansion Over the Hilltop)",
     "lyrics":[
       "I",
       "Kahit na kubo ang aming tahanan dito sa lupa'y may kasiyahan,",

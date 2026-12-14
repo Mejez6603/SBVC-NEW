@@ -307,6 +307,7 @@ v0.9.1  -  2026-12-14
   19:06  CHANGE   Hymn titles can be split onto two lines with \n. Tagalog hymn 1 now shows the Tagalog title on top and the English title below on the screen; the hymn list and Preset buttons keep one line. (css/style.css, data/hymns/hymns-tagalog.js) (Mejez)
   19:28  FIX      Live: going back to Local now asks first; fast color and slider changes are sent a few times a second, so a helper is no longer removed for "too many messages"; a View only or Control only helper no longer has a page that keeps reloading (flickering), and what that role may not change is greyed out. (js/live.js, js/hymnlook.js, css/style.css) (Mejez)
   19:28  FIX      Reset All Customizations now resets the background too, and "Date preached" can no longer be in the future. (js/custompanel.js, js/lessons.js) (Mejez)
+2026-12-15 2:38AM on the hymnstagalog.js in title adding the \n on the subtitles (Ronigan)
 
 HOW TO ADD A NEW ENTRY
 ----------------------
