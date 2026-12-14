@@ -613,6 +613,14 @@ body.pvw { margin: 0; height: 100vh; display: flex; flex-direction: column; over
 .lv-log b { color: var(--foreground); font-weight: 600; }
 .lv-banner { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); z-index: 300; max-width: 90vw; padding: 9px 16px; border-radius: 8px; background: #f59e0b; color: #1c1917; font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
 .lv-banner[hidden] { display: none; }
+/* Live helper with "View only" or "Control only": settings, designs, backgrounds and slide editing are locked */
+html.lv-limited .hrow .btn { visibility: hidden; }
+html.lv-limited :is(#designHost, #custom, #lookScope, #bgRow, #bTheme, #bReset, .presetitem .btn,
+  #formatHost, #bibleHost, #canvasBox, #addSlide, #tDesign, #tText, #tVerse, #tShape, #tImage, #tUndo, #tRedo, #tDup, #tDel, #tImport, #tCloud) { pointer-events: none; opacity: .4; }
+html.lv-limited .preview .pstage :is(h1, p) { pointer-events: none; }
+/* "View only" cannot change what is on the screen either */
+html.lv-view :is(.verses .verse, #results, .lyric, #bClear, #tShow, #tClear, #tPrev, #tNext, #bvShow, #bvClear, #bvRefresh,
+  #media, #nowPlaying, #pvwPrev, #pvwNext, .pv-item) { pointer-events: none; opacity: .4; }
 
 /* ---------- Import dialog ---------- */
 .impdlg { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); }

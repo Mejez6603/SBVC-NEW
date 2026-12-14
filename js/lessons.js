@@ -476,6 +476,8 @@
         abbr: field(form, 'Abbreviation of church', 'abbr', who.abbr, 20, true),
         preached: field(form, 'Date preached (optional)', 'preached', '', 0, false, 'date')
       };
+      var now = new Date();
+      f.preached.max = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); // today, local time
       var agree = el('label', 'lscheck'), tick = el('input');
       tick.type = 'checkbox'; tick.required = true;
       agree.appendChild(tick);

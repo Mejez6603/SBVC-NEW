@@ -142,7 +142,11 @@
     host.appendChild(pos);
     host.appendChild(el('hr', 'sep'));
     var all = el('button', 'btn danger', 'Reset All Customizations');
-    all.onclick = function () { S.resetCustom(key); if (store) store.reset(); };
+    all.onclick = function () {
+      S.resetCustom(key);
+      if (store) store.reset(); // Hymnals: the hymn's own look, background included
+      else if (options.background) [S.KEYS.bgCss, S.KEYS.bgImage, S.KEYS.bg].forEach(function (k) { S.setRaw(k, null); });
+    };
     host.appendChild(all);
 
     function sync() {

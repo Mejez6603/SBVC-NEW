@@ -40,6 +40,8 @@
   // First run after this feature arrived: the hymns already in the preset keep the look they had before.
   (function migrate() {
     if (S.getRaw(K.hymnLooks) !== null) return;
+    var live = S.getJSON('sbvc-live-cfg', null);
+    if (live && live.role === 'guest') return; // joined in Live: the settings here are the host's, not ours to add to
     var preset = S.getJSON(K.preset, []), st = S.getJSON(K.hymnDesign, null);
     var used = (st && st.theme) || S.getRaw(K.bg) || S.getRaw(K.bgImage) || S.getRaw(K.hymnCustom);
     var m = {};

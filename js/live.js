@@ -170,11 +170,30 @@
   function broadcast(msg, except) {
     Object.keys(peers).forEach(function (c) { var p = peers[c]; if (p !== except && p.conn && p.conn.open) p.conn.send(msg); });
   }
-  function send(msg) {
+  // Dragging a color picker or a slider writes dozens of times a second, and the host removes a helper who sends
+  // that much. So the first change goes at once, then only the newest value of each key, every SEND_GAP ms.
+  var SEND_GAP = 300, queued = {}, sendTimer = null;
+  function deliver(msg) {
     if (!running) return;
     if (hostConn) { if (ready && hostConn.open) hostConn.send(msg); return; }
     broadcast(msg);
   }
+  function send(msg) {
+    if (!running) return;
+    if (msg.t !== 'set') { deliver(msg); return; }
+    delete queued[msg.k]; // keeps the order of the latest changes
+    queued[msg.k] = msg;
+    if (!sendTimer) flushSets();
+  }
+  function flushSets() {
+    clearTimeout(sendTimer); sendTimer = null;
+    var waiting = queued, keys = Object.keys(waiting);
+    if (!keys.length) return;
+    queued = {};
+    keys.forEach(function (k) { deliver(waiting[k]); });
+    sendTimer = setTimeout(flushSets, SEND_GAP);
+  }
+  window.addEventListener('pagehide', flushSets);
   S.setLiveHook(function (k, v) {
     if (!running || !syncable(k) || last[k] === v) return;
     if (hostConn) { // a helper only sends what the role allows; anything else is put back to what the host has
@@ -234,6 +253,7 @@
       if (!validate(m.k, v)) { act(p.name, 'sent data that was refused (' + (LABELS[m.k] || 'settings') + ')'); revert(p, m.k); return; }
       p.lastAct = Date.now();
       last[m.k] = v;
+      delete queued[m.k]; // an older value of ours must not go out after this one
       S.applyRemote(m.k, v);
       act(p.name, 'changed ' + (LABELS[m.k] || 'settings'));
       broadcast({ t: 'set', k: m.k, v: v }, p);
@@ -360,10 +380,11 @@
       setStatus('connecting', 'Allowed. Loading…');
     } else if (m.t === 'role') {
       myRole = ROLES[m.role] ? m.role : 'view'; S.setRaw(ROLEK, myRole);
-      flash('The host changed your role to: ' + ROLES[myRole]); render();
+      flash('The host changed your role to: ' + ROLES[myRole]);
+      setStatus('guest', 'Connected as: ' + ROLES[myRole] + '.'); // also redraws the panel and the locked controls
     } else if (m.t === 'note') { flash(String(m.text || '').slice(0, 120)); }
     else if (m.t === 'set') {
-      if (validate(m.k, m.v === undefined ? null : m.v)) { last[m.k] = m.v; S.applyRemote(m.k, m.v === undefined ? null : m.v); }
+      if (validate(m.k, m.v === undefined ? null : m.v)) { delete queued[m.k]; last[m.k] = m.v; S.applyRemote(m.k, m.v === undefined ? null : m.v); }
     } else if (m.t === 'chat') {
       var c = cleanChat(m, false);
       if (c) { c.name = cleanName(m.name, 'Host'); c.from = String(m.from || 'x').slice(0, 40); addChat(c); }
@@ -376,6 +397,11 @@
     try { [CFG, STATUS, CHATLOG, CHATSEEN, OUTBOX, ROLEK, TOK].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* none */ }
     if (cfg && cfg.role === 'guest' && restoreOwn()) { location.reload(); return; }
     render();
+  }
+  function signature(d) { // a short fingerprint of the host's data
+    var s = JSON.stringify(Object.keys(d).sort().map(function (k) { return [k, d[k]]; })), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return s.length + ':' + h;
   }
   function applySnapshot(d) {
     var changed = 0;
@@ -392,9 +418,12 @@
     ready = true;
     setStatus('guest', 'Connected as: ' + ROLES[myRole] + '.');
     if (changed) {
-      var t = 0; try { t = parseInt(sessionStorage.getItem('sbvc-live-reloaded'), 10) || 0; } catch (e) { /* none */ }
-      if (Date.now() - t > 4000) {
-        try { sessionStorage.setItem('sbvc-live-reloaded', String(Date.now())); } catch (e) { /* none */ }
+      // Reload only when the host's data is new to this page. A page may write a setting of its own while it opens,
+      // which differs from the host again: reloading for that went on for ever (the screen flickered).
+      var sig = signature(d), before = '';
+      try { before = sessionStorage.getItem('sbvc-live-reloaded') || ''; } catch (e) { /* none */ }
+      if (sig !== before) {
+        try { sessionStorage.setItem('sbvc-live-reloaded', sig); } catch (e) { /* none */ }
         location.reload(); // the page starts again with the host's data
       } else { S.applyRemote(null, null); }
     }
@@ -402,6 +431,7 @@
 
   function teardown() {
     running = false; ready = false; runToken++;
+    clearTimeout(sendTimer); sendTimer = null; queued = {};
     clearTimeout(retryTimer); timers.forEach(clearInterval); timers = [];
     Object.keys(peers).forEach(function (c) { try { peers[c].conn.close(); } catch (e) { /* gone */ } });
     Object.keys(pendConns).forEach(function (c) { try { pendConns[c].close(); } catch (e) { /* gone */ } });
@@ -643,12 +673,20 @@
     key = cleanKey(key);
     if (key.length < 12) { msg('Type the key you were given (12 or more letters or numbers).'); return; }
     backupOwn();
+    try { sessionStorage.removeItem('sbvc-live-reloaded'); } catch (e) { /* none */ }
     S.setJSON(CFG, { role: 'guest', key: key });
     S.setRaw(STATUS, JSON.stringify({ state: 'connecting', online: [], msg: 'Connecting…' }));
     release(); hold(); render();
   }
+  function askLocal() { // the Local / Stop sharing / Leave buttons: one wrong click must not end the session
+    var cfg = getCfg();
+    if (!cfg) return;
+    if (confirm(cfg.role === 'host' ? 'Stop sharing and go back to Local? Your helpers will be disconnected.'
+      : 'Leave this Live session and go back to Local? Your own slides and settings will come back.')) goLocal();
+  }
   function goLocal() {
     var cfg = getCfg();
+    flushSets(); // a change made a moment ago still goes out
     release();
     try { [CFG, STATUS, CHATLOG, CHATSEEN, OUTBOX, ROLEK, TOK, PENDING, CMD].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* none */ }
     if (cfg && cfg.role === 'guest' && restoreOwn()) { location.reload(); return; } // your own data comes back
@@ -819,7 +857,15 @@
   }
   function hhmm(ts) { return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
+  // a helper with a limited role: the controls that would only be put back are greyed out (css/style.css)
+  function lockUi() {
+    var cfg = getCfg(), role = cfg && cfg.role === 'guest' ? myRole : '';
+    document.documentElement.classList.toggle('lv-view', role === 'view');
+    document.documentElement.classList.toggle('lv-limited', role === 'view' || role === 'control');
+  }
+
   function render() {
+    lockUi();
     if (!btn) return;
     var cfg = getCfg(), st = getStatus(), pend = cfg && cfg.role === 'host' ? getPending() : [];
     renderChat();
@@ -883,6 +929,7 @@
     } else {
       h += '<div class="lv-state s-' + esc(st.state) + '"><b>Joined a session</b><span>' + esc(st.msg || '') + '</span></div>';
       h += '<p class="lv-p">Your role: <b>' + esc(ROLES[myRole] || myRole) + '</b></p>';
+      if (myRole === 'view' || myRole === 'control') h += '<p class="lv-p lv-small">Greyed out controls are not allowed for your role.</p>';
       h += '<p class="lv-p">Key: <b>' + esc(pretty(cfg.key)) + '</b></p>';
       h += '<button type="button" class="lv-go stop" data-a="stop">Leave (back to Local)</button>';
     }
@@ -905,12 +952,12 @@
       if (b.tagName === 'A') e.preventDefault();
       note = '';
       if (t) { tab = t; render(); return; }
-      if (a === 'local') { if (getCfg()) goLocal(); else { tab = 'local'; render(); } }
+      if (a === 'local') { if (getCfg()) askLocal(); else { tab = 'local'; render(); } }
       else if (a === 'live') { if (tab === 'local') tab = 'share'; render(); }
       else if (a === 'newkey') { S.setRaw('sbvc-live-draft', newKey()); render(); }
       else if (a === 'start') { S.setRaw('sbvc-live-draft', null); share(inp.value); }
       else if (a === 'join') { var nm = panel.querySelector('#lvName'); if (nm) S.setRaw(CHATNAME, cleanName(nm.value, '') || null); join(inp.value); }
-      else if (a === 'stop') goLocal();
+      else if (a === 'stop') askLocal();
       else if (a === 'test') testConnection();
       else if (a === 'copy') { try { navigator.clipboard.writeText(inp.value); msg('Key copied.'); } catch (x) { inp.select(); } }
       else if (a === 'allow') { var sel = panel.querySelector('#role-' + cid); cmd({ a: 'allow', cid: cid, role: sel ? sel.value : 'control' }); }
