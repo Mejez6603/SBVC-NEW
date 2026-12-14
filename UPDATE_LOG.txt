@@ -1,6 +1,6 @@
 ﻿SBVC - UPDATE LOG AND VERSION HISTORY
 =====================================
-Current version: v0.9.0 (2026-12-13)
+Current version: v0.9.1 (2026-12-14)
 
 Every change to SBVC is recorded here, oldest at the top and newest at the BOTTOM.
 The same log is kept in UPDATE_LOG.xlsx (Excel). Add every change to BOTH files.
@@ -33,6 +33,7 @@ VERSION SUMMARY
   v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page with help.
   v0.8.0  2026-12-10  Tagalog hymn 81 added; Tagalog hymn list loads again.
   v0.9.0  2026-12-13  Hymnals lyric cards preview the chosen design; Hymnal switch in Presenter View; each hymn can have its own design; Bible verses fit their box; Enter adds a new slide.
+  v0.9.1  2026-12-14  Hymn titles can be shown on two lines (Tagalog hymn 1).
 
 
 v0.1.0  -  2026-11-24
@@ -300,6 +301,10 @@ v0.9.0  -  2026-12-13
   20:18  CHANGE   About page updated: a Presenter View card under Pages, new Hymn designs and Verse auto-fit features, the Enter key for a new slide, and the current hymn counts (313 English, 89 Tagalog). (about.html, css/style.css) (Mejez)
   20:23  CHANGE   Labels, buttons and menus can no longer be highlighted by dragging on any page. Typing boxes, Bible verses, "Text only" lyrics, Live chat messages and share codes can still be selected and copied. (css/style.css) (Mejez)
   20:27  CHANGE   Hymnals: the words in the "Text only" lyric list can no longer be highlighted by dragging. (css/style.css) (Mejez)
+
+v0.9.1  -  2026-12-14
+---------------------
+  19:06  CHANGE   Hymn titles can be split onto two lines with \n. Tagalog hymn 1 now shows the Tagalog title on top and the English title below on the screen; the hymn list and Preset buttons keep one line. (css/style.css, data/hymns/hymns-tagalog.js) (Mejez)
 
 HOW TO ADD A NEW ENTRY
 ----------------------
