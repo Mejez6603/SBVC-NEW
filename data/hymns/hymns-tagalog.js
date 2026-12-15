@@ -2697,7 +2697,7 @@ window.SBVC_HYMNS_TL=[
       "",
       "Koro",
       "kayrumi sala moong kayrumi Nahuhugasan na ba sa dugo?",
-      "Ang iyong puso ya'y nalinis na, Nahuhugasan na ba sa dugo?"
+      "Ang iyong puso ya'y nalinis na, Nahuhugasan na ba sa dugo?"  
     ]
   },
   {
@@ -2771,7 +2771,50 @@ window.SBVC_HYMNS_TL=[
       "Ako'y may bahay na di masisira, Doon sa langit na walang hangan:",
       "Walanang hapis at laging sariwa, Sa piling ng Dios na mayaman."
     ]
+  },
+  {
+    "number":96,
+    "title":"Sa Ngalan Ni Jesus\n(The Banner Of The Cross)",
+    "lyrics":[
+      "I",
+      "May isang Pangalang tanging ka loob, Sa Silong nitong langit,",
+      "Siya'y walang iba kundi si Jesus, Nagbanta ng pasakit.",
+      "",
+      "II",
+      "Maliban kay Jesus walanang iba, Dapat na panalingan;",
+      "Ang lahat ay ating hingin sa kanya, At kanyang ibibigay.",
+      "",
+      "III",
+      "Dahil sa sala ng sangkatauhan, Si Jesus ay nanaog;",
+      "Kusang inihandog ang kanyang buhay, Tayo nga ay tinubos.",
+      "",
+      "Koro",
+      "Sa ngalan, ni Jesus Bawa't tuhod ay iluhod;",
+      "Sa ka tangitan sinukob Ngalan Niya'y itampok."
+    ]
+  },
+  {
+    "number":97,
+    "title":"May Lupang Sakdal Ng Ganda\n(Sweeet By and By)",
+    "lyrics"[
+      "I",
+      "May lupang pagka ganda ganda, Nahada sa atin ng Ama,",
+      "At sa daa'y hintay tayo N'ya, Sa tahana'y ipagsamasama.",
+      "",
+      "II",
+      "Sa baybaying sakdal ng ganda, Awit na ti'y di magmamaliw,",
+      "Ang hilahil doo'y wala na, Kapayapaa'y sasaatin.",
+      "",
+      "III",
+      "Sa Amang nasa kalangitan, Puri any ating iaalay,",
+      "Dahil sa Kanyang pagmamahal, At sa pala N'yang ibinigay.",
+      "",
+      "Koro",
+      "Panahong Masaya, Kung tayo ay sa lubungin N'ya;",
+      "Sa Langit tayo'y magkikita."
+    ]
   }
+  
 
 
 
