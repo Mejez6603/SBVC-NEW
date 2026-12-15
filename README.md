@@ -293,7 +293,7 @@ Ideas, not built yet:
 
 ## Changelog
 
-Current version: **v0.6.5** (2026-12-08). The full history, with a version for each day of work, is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) and, in Excel, [`UPDATE_LOG.xlsx`](UPDATE_LOG.xlsx). Highlights:
+Current version: **v0.21.2** (2026-12-15). The full history, with a version for each day of work, is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) and, in Excel, [`UPDATE_LOG.xlsx`](UPDATE_LOG.xlsx). Highlights:
 
 - **2026-11-30** – User guide wiki; issue forms and pull request checklist; support page; third-party notices.
 - **2026-11-29** – Online lessons with edit codes, history and sorting; Hymnals Media Library shows loading status; fix for video pausing when changing pages.

@@ -1,10 +1,11 @@
 ﻿SBVC - UPDATE LOG AND VERSION HISTORY
 =====================================
-Current version: v0.9.1 (2026-12-14)
+Current version: v0.21.2 (2026-12-15)
 
 Every change to SBVC is recorded here, oldest at the top and newest at the BOTTOM.
 The same log is kept in UPDATE_LOG.xlsx (Excel). Add every change to BOTH files.
 (Times of the first entries are taken from the files' saved times, so they are approximate.)
+v0.1.0 to v0.12.5 are the original Next.js app (github.com/Mejez6603/SBVC), taken from its commits; v0.13.0 onward is this plain HTML version.
 
 VERSION NUMBERS: vMAJOR.MINOR.PATCH, for example v0.6.5
   PATCH (last number)    raised for a day with only fixes, Bible or hymn text corrections or checks.
@@ -19,25 +20,202 @@ TYPES
   CHECK      text checked               NOTE      other notes (setup, cloning the project)
 
 VERSION SUMMARY
-  v0.1.0  2026-11-24  First plain HTML version: Bible controller, Presentation window, Hymnals with video, Preaching editor; first Bible text fixes.
-  v0.2.0  2026-11-25  Designs on every page, undo / redo, picture editing, Presenter View, PowerPoint tab, Live mode with chat, import / export with .pptx, project documents; Bible text fixes.
-  v0.2.1  2026-11-26  The projector keeps its content when changing pages; previews match the projector; Bible text fixes.
-  v0.3.0  2026-11-27  Fonts saved in the project, Backup, keyboard / clicker, video player on every page, splash, tab icon, link preview, security headers, new About page with Report / Message; Bible text fixes.
-  v0.4.0  2026-11-28  Addresses without .html, README with pictures, CONTRIBUTING.md; Bible text checks and fixes.
-  v0.5.0  2026-11-29  Live mode relay, smoother large videos, Media Library status, online preaching lessons with sorting; ADB1905 text fixes.
-  v0.6.0  2026-11-30  API key restrictions, GitHub Wiki, issue forms, SUPPORT.md, third-party notices; ADB1905 text fixes.
-  v0.6.1  2026-12-01  Missing verses added in Deuteronomy and TCB Esther; KJV verse checks; ADB1905 text fixes.
-  v0.6.2  2026-12-03  TCB Psalms: missing chapters added.
-  v0.6.3  2026-12-05  KJV verse checks; TCB Lamentations fixed.
-  v0.6.4  2026-12-07  KJV verse checks, Daniel to Malachi.
-  v0.7.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page with help.
-  v0.8.0  2026-12-10  Tagalog hymn 81 added; Tagalog hymn list loads again.
-  v0.9.0  2026-12-13  Hymnals lyric cards preview the chosen design; Hymnal switch in Presenter View; each hymn can have its own design; Bible verses fit their box; Enter adds a new slide.
-  v0.9.1  2026-12-14  Hymn titles can be shown on two lines (Tagalog hymn 1); Live mode, background reset and date fixes.
+  v0.1.0   2025-12-03  Original SBVC app (Next.js, github.com/Mejez6603/SBVC): workspace created with Firebase Studio.
+  v0.2.0   2025-12-07  Initial prototype; first error fixed.
+  v0.3.0   2025-12-16  Verses show on the presentation, English / Tagalog columns, dark mode, fullscreen button, scroll bars, KJV Genesis to Numbers; online Bible API dropped.
+  v0.4.0   2025-12-17  KJV completed to Revelation; ADB1905 Genesis to Esther added.
+  v0.5.0   2025-12-19  ADB1905 Job and Psalms added.
+  v0.6.0   2025-12-21  ADB1905 Proverbs added.
+  v0.7.0   2025-12-22  ADB1905 Ecclesiastes and Song of Solomon added.
+  v0.8.0   2025-12-24  ADB1905 finished, Genesis to Revelation.
+  v0.9.0   2025-12-27  TCB2015 (Tagalog Contemporary Bible) started.
+  v0.10.0  2025-12-28  TCB2015 books added through the day; first TCB fixes.
+  v0.11.0  2025-12-29  TCB2015 finished; Customization panel, draggable title and verse, Search with notepad, navigation bar, README, first publish attempt.
+  v0.11.1  2025-12-30  Publishing on GitHub failed; moved to Vercel; search not working on the deployed site.
+  v0.11.2  2025-12-31  Search fixed on Vercel; all results shown with pagination.
+  v0.12.0  2026-01-01  Advanced hymnal controls and toast notifications.
+  v0.12.1  2026-01-04  English hymns updated; font style updated.
+  v0.12.2  2026-01-07  Tagalog hymns updated.
+  v0.12.3  2026-01-11  Page, Bible and hymnals updated; About page; repository clean-up.
+  v0.12.4  2026-01-25  English hymn text fixes.
+  v0.12.5  2026-01-29  README updated; this app was then replaced by the plain HTML version (v0.13.0).
+  v0.13.0  2026-11-24  First plain HTML version: Bible controller, Presentation window, Hymnals with video, Preaching editor; first Bible text fixes.
+  v0.14.0  2026-11-25  Designs on every page, undo / redo, picture editing, Presenter View, PowerPoint tab, Live mode with chat, import / export with .pptx, project documents; Bible text fixes.
+  v0.14.1  2026-11-26  The projector keeps its content when changing pages; previews match the projector; Bible text fixes.
+  v0.15.0  2026-11-27  Fonts saved in the project, Backup, keyboard / clicker, video player on every page, splash, tab icon, link preview, security headers, new About page with Report / Message; Bible text fixes.
+  v0.16.0  2026-11-28  Addresses without .html, README with pictures, CONTRIBUTING.md; Bible text checks and fixes.
+  v0.17.0  2026-11-29  Live mode relay, smoother large videos, Media Library status, online preaching lessons with sorting; ADB1905 text fixes.
+  v0.18.0  2026-11-30  API key restrictions, GitHub Wiki, issue forms, SUPPORT.md, third-party notices; ADB1905 text fixes.
+  v0.18.1  2026-12-01  Missing verses added in Deuteronomy and TCB Esther; KJV verse checks; ADB1905 text fixes.
+  v0.18.2  2026-12-03  TCB Psalms: missing chapters added.
+  v0.18.3  2026-12-05  KJV verse checks; TCB Lamentations fixed.
+  v0.18.4  2026-12-07  KJV verse checks, Daniel to Malachi.
+  v0.19.0  2026-12-08  KJV verse checks, Matthew to 2 Corinthians; chapter list jump fix; Presenter View page with help.
+  v0.20.0  2026-12-10  Tagalog hymn 81 added; Tagalog hymn list loads again.
+  v0.20.1  2026-12-12  Missing English hymns added and checked; Tagalog hymns 81 to 90 added.
+  v0.21.0  2026-12-13  Hymnals lyric cards preview the chosen design; Hymnal switch in Presenter View; each hymn can have its own design; Bible verses fit their box; Enter adds a new slide.
+  v0.21.1  2026-12-14  Hymn titles can be shown on two lines (Tagalog hymn 1); Live mode, background reset and date fixes.
+  v0.21.2  2026-12-15  Tagalog hymn titles on two lines (Tagalog on top, English below); update logs checked against each other and the online sheet; original app history (v0.1.0 to v0.12.5) added.
 
 
-v0.1.0  -  2026-11-24
+ORIGINAL APP  -  SBVC (Next.js)  -  github.com/Mejez6603/SBVC
+=========================================================
+The history below (v0.1.0 to v0.12.5) comes from the 371 commits of the original standalone SBVC app,
+2025-12-03 to 2026-01-29. The v0.0.x numbers were added afterwards, one per day of work.
+The plain HTML web version (this folder, SBVC-NEW) starts at v0.13.0.
+
+v0.1.0  -  2025-12-03
 ---------------------
+  17:37  NEW      Project started: workspace created with Firebase Studio (Next.js app). (Original SBVC
+                  repo) (Mejez)
+
+v0.2.0  -  2025-12-07
+---------------------
+  03:50  NEW      Initial prototype of the Bible controller and presentation. (Original SBVC repo) (Mejez)
+  04:03  FIX      First error reported by NextJS fixed. (Original SBVC repo) (Mejez)
+
+v0.3.0  -  2025-12-16
+---------------------
+  11:56  FIX      Clicking a verse now shows it on the presentation screen (the control panel must be
+                  opened in a new tab). (Original SBVC repo) (Mejez)
+  12:11  CHANGE   App name changed from VerseView to SBVC. (Original SBVC repo) (Mejez)
+  12:15  NEW      Bible translations in columns: English (KJV) and Tagalog (ADB1905, TCB2015), one Tagalog
+                  version shown at a time. (Original SBVC repo) (Mejez)
+  12:33  NEW      Dark mode and light mode for the presentation screen. (Original SBVC repo) (Mejez)
+  12:38  NEW      Fullscreen button and F hotkey for the presentation (about 15 tries: it kept opening a
+                  blank tab, then worked). (Original SBVC repo) (Mejez)
+  13:20  CHANGE   Bible translations shown side by side. (Original SBVC repo) (Mejez)
+  13:28  FIX      Scroll bars added for chapters with many verses (took several tries). (Original SBVC
+                  repo) (Mejez)
+  15:58  CHANGE   API.Bible tried for the translations but failed (error 401, new key also failed); the
+                  online API was dropped and the Bible text kept locally at 16:25. (Original SBVC repo)
+                  (Mejez)
+  16:42  ADD      KJV books added: Genesis, Exodus (17:18), Leviticus (17:49), Numbers (18:19). (Original
+                  SBVC repo) (Mejez)
+
+v0.4.0  -  2025-12-17
+---------------------
+  05:42  ADD      KJV Deuteronomy and Joshua added (two books at a time because one book per request was
+                  too slow). (Original SBVC repo) (Mejez)
+  07:31  FIX      Deuteronomy and Joshua were put in the wrong folder; moved to the correct one. (Original
+                  SBVC repo) (Mejez)
+  07:36  ADD      KJV Judges to Revelation added, one book at a time, until the whole KJV was done at
+                  11:40. (Original SBVC repo) (Mejez)
+  12:05  ADD      ADB1905 (Ang Biblia 1905) added from Genesis to Esther, one book at a time (16:48).
+                  (Original SBVC repo) (Mejez)
+
+v0.5.0  -  2025-12-19
+---------------------
+  00:06  ADD      ADB1905 Job added; Psalms added at 19:08. (Original SBVC repo) (Mejez)
+
+v0.6.0  -  2025-12-21
+---------------------
+  01:42  ADD      ADB1905 Proverbs added (finished at 05:47). (Original SBVC repo) (Mejez)
+
+v0.7.0  -  2025-12-22
+---------------------
+  14:18  ADD      ADB1905 Ecclesiastes and Song of Solomon added. (Original SBVC repo) (Mejez)
+
+v0.8.0  -  2025-12-24
+---------------------
+  10:20  ADD      ADB1905 New Testament books added from Luke to Colossians (11:38); the rest, including
+                  Hosea and Daniel, followed in the evening. (Original SBVC repo) (Mejez)
+  19:01  NOTE     Ang Biblia 1905 finished: Genesis to Revelation. (Original SBVC repo) (Mejez)
+
+v0.9.0  -  2025-12-27
+---------------------
+  13:20  ADD      TCB2015 (Tagalog Contemporary Bible, Ang Salita ng Dios) started: first books added (3
+                  commits). (Original SBVC repo) (Mejez)
+
+v0.10.0  -  2025-12-28
+----------------------
+  01:32  ADD      TCB2015 books added all day (about 49 commits, last at 16:21). (Original SBVC repo)
+                  (Mejez)
+  01:51  FIX      TCB Joshua had a JSON error (double-quoted property name); fixed. (Original SBVC repo)
+                  (Mejez)
+  15:40  FIX      TCB Mark had the file but no verses; verses added. At 16:03 TCB Acts had only 1 chapter;
+                  completed. (Original SBVC repo) (Mejez)
+
+v0.11.0  -  2025-12-29
+----------------------
+  09:06  ADD      TCB2015 finished: the remaining books added (09:06 to 10:35). (Original SBVC repo)
+                  (Mejez)
+  14:11  NEW      Customization panel (after planning it first): put below the Present controls, with its
+                  own scroll bar and title (14:21 to 15:39). (Original SBVC repo) (Mejez)
+  17:11  ADD      Font choice for the title, Justify text alignment, and a padding setting so the text can
+                  use more space (17:11 to 17:23). (Original SBVC repo) (Mejez)
+  17:32  FIX      Automatic text resize fixed; fullscreen button fixed again (17:29). (Original SBVC repo)
+                  (Mejez)
+  18:02  NEW      Title and verse can be dragged on the presentation; the glitching while dragging fixed
+                  (18:05). (Original SBVC repo) (Mejez)
+  18:10  FIX      Preview now matches the presentation and updates when the book or chapter changes (18:10
+                  to 18:36). (Original SBVC repo) (Mejez)
+  19:13  NEW      Search box with a result box and a notepad below it; first tried with AI, changed to a
+                  manual search of the local Bible text at 19:53. (Original SBVC repo) (Mejez)
+  19:31  FIX      Search fixed for Tagalog and Psalms; results show the verse, clicking one highlights it
+                  and moves to it (19:31 to 19:47). (Original SBVC repo) (Mejez)
+  20:05  ADD      Search also covers ADB1905 and TCB2015, with tabs KJV | ADB1905 | TCB2015 in one result
+                  box with its own scroll bar (20:05 to 20:49). (Original SBVC repo) (Mejez)
+  21:12  NEW      Navigation bar: SBVC (Default), Hymnals, Preaching, About (empty pages at first, 21:14).
+                  (Original SBVC repo) (Mejez)
+  21:28  NEW      README with title, description, features and how the system works; screenshot added at
+                  21:48. (README.md) (Mejez)
+  22:17  NEW      First attempt to publish on GitHub (GitHub Pages workflow nextjs.yml); builds failed
+                  until the next day. (Original SBVC repo) (Mejez)
+
+v0.11.1  -  2025-12-30
+----------------------
+  05:43  CHANGE   GitHub deployment still failed; a plain index.html plan tried, then switched to Vercel
+                  at 09:03. (Original SBVC repo) (Mejez)
+  12:58  FIX      Search worked in Firebase but not on the deployed site; fix attempted (still not working
+                  at 13:07). (Original SBVC repo) (Mejez)
+
+v0.11.2  -  2025-12-31
+----------------------
+  06:28  FIX      Search result box stayed empty on Vercel; tried three times. (Original SBVC repo)
+                  (Mejez)
+  20:11  CHANGE   Bible files moved into the src library and the Bible data loading changed; search on
+                  Vercel fixed at 20:30. (Original SBVC repo) (Mejez)
+  21:16  FIX      Search shows all results (virtualization removed) and results are paged; result count
+                  removed from the tabs (22:08). (Original SBVC repo) (Mejez)
+  23:39  NOTE     Changes saved before Firebase Studio auto-run. (Original SBVC repo) (Mejez)
+
+v0.12.0  -  2026-01-01
+----------------------
+  08:48  ADD      Advanced hymnal controls (toggle buttons). (src/app/hymnals/page.tsx) (Mejez)
+  22:13  ADD      Toast notifications. (Original SBVC repo) (Mejez)
+
+v0.12.1  -  2026-01-04
+----------------------
+  01:36  TEXT     English hymns updated (about 5,500 lines added). (src/data/hymns-english.json) (Mejez)
+  02:07  CHANGE   Font style updated on the presentation and preview. (Original SBVC repo) (Mejez)
+
+v0.12.2  -  2026-01-07
+----------------------
+  10:02  TEXT     Tagalog and English hymns updated. (src/data/hymns-tagalog.json) (Mejez)
+
+v0.12.3  -  2026-01-11
+----------------------
+  01:28  CHANGE   Pages and hymnals updated; About page extended; images moved to public/images. (Original
+                  SBVC repo) (Mejez)
+  14:39  CHANGE   Bible and hymnals updated; color picker and chapter list changed. (Original SBVC repo)
+                  (Mejez)
+  15:07  NOTE     Repository clean-up: build and editor folders (.next, .idx) added and deleted again on
+                  GitHub (23:18). (Original SBVC repo) (Mejez)
+
+v0.12.4  -  2026-01-25
+----------------------
+  00:55  TEXT     English hymn text fixes. (src/data/hymns-english.json) (Mejez)
+
+v0.12.5  -  2026-01-29
+----------------------
+  21:52  TEXT     README updated (two commits). (README.md) (Mejez)
+  21:54  NOTE     This original Next.js app ended here; development moved to the plain HTML web version,
+                  SBVC-NEW (v0.13.0, 2026-11-24). (UPDATE_LOG) (Mejez)
+
+
+v0.13.0  -  2026-11-24
+----------------------
   05:50  NEW      Created this folder (SBVC_static) as a plain HTML / CSS / JavaScript copy of the
                   Next.js SBVC project. The original project was NOT touched.
   05:50  NEW      Bible data converted from JSON to JavaScript files: data/bible/{kjv,adb,tcb}/<book>.js
@@ -119,8 +297,8 @@ v0.1.0  -  2026-11-24
   20:26  TEXT     Update the code on the 1chronicles.js (Ronigan)#
   22:52  TEXT     Update the code on the 1corinthains.js,1john.js,1Kings.js,1Peter.js,1samuel.js (Ronigan)#
 
-v0.2.0  -  2026-11-25
----------------------
+v0.14.0  -  2026-11-25
+----------------------
   02:00  TEXT     1chronicles.js is updated
   02:08  NOTE     Clod clone repo
   02:18  TEXT     Update TCB 1chronicles.js (Clod)
@@ -174,8 +352,8 @@ v0.2.0  -  2026-11-25
   18:40  NEW      Preaching and PowerPoint: Export now offers a real PowerPoint file (.pptx) as well as the SBVC file, and Import opens .pptx files (new js/pptx.js; PptxGenJS 3.12.0 and JSZip 3.10.1 saved in js/vendor, loaded only when used). Import is best effort: text, shapes, pictures and backgrounds come across; animations, charts, SmartArt, videos and gradient shapes do not, tables become text. Gradient designs export as a picture background. Checked: round trip keeps positions and sizes, import dialog works (preaching.html, powerpoint.html, js/pptx.js, js/preaching.js, js/vendor)
   19:10  NEW      Project documents for GitHub: README.md (overview, features, technologies, getting started, usage, structure, packaging, future enhancements, changelog, requirements, troubleshooting, acknowledgment), LICENSE (MIT), CODE_OF_CONDUCT.md and SECURITY.md (new files, no program change)
 
-v0.2.1  -  2026-11-26
----------------------
+v0.14.1  -  2026-11-26
+----------------------
   01:07  TEXT     Update kjv ephesisans.js, esther.js , exodus.js, ezekiel.js, ezra.js, galatains.js, genesis.js, Habakkuk.js, hanggai.js (Ronigan)
   09:30  FIX      The projector now keeps what it is showing when you open or switch between the Bible, Hymnals, Preaching and PowerPoint pages; it only changes when you click a verse, a hymn line, a video or Present a slide (or press Clear). Picking or removing a hymn no longer blanks the screen, a playing video is no longer stopped by opening Hymnals, editing on another page does not redraw the screen, and every preview screen shows what is really on the projector. Live mode helpers no longer change the screen just by joining (js/present.js, js/preview.js, js/controller.js, js/hymnals.js, js/preaching.js, js/live.js, 4 html pages)
   10:20  FIX      Bible and Hymnals previews now match the projector: verse and hymn text is drawn on the same fixed 1280x720 stage as the slides and scaled as a whole (same size, line breaks and dragged positions on any screen; titles wrap in the preview too). On screens wider than 1280 the text now looks bigger than before. A verse too long to fit is made smaller automatically (the chosen font size is not changed) (js/state.js, js/present.js, js/preview.js, css/style.css)
@@ -183,8 +361,8 @@ v0.2.1  -  2026-11-26
   17:00  TEXT     Updated first words with capital letters, and missing verse on TCB2015 1Samuel 19 verse 3 (Clod)
   18:10  TEXT     update TCB 2corinthians.js, 2john.js, 2kings.js, 2peter.js, 2samuel.js, 2 thessalonians.js, 2timothy.js, 3johns.js, acts.js, amos.js (Clod)
 
-v0.3.0  -  2026-11-27
----------------------
+v0.15.0  -  2026-11-27
+----------------------
   07:11  ADD      More fonts: 27 new free families in fonts/ (62 files, about 1.7 MB, from Google Fonts) plus a 'Futura' choice (uses an installed Futura, otherwise Jost). All font menus now share one grouped list (FONT_GROUPS in js/state.js): Futura style, sans serif, slab serif, rounded, serif, headline, script, monospaced. README and fonts/README.txt updated.
   07:19  CHANGE   Font menus are one A-Z list (no more group headings, which were unreadable) and show each name with a sample in that font (own font picker in js/state.js, works with mouse and keyboard). Also fixed: choosing a font from the right panel while still typing in a slide box now applies it.
   07:45  FIX      Video no longer pauses when changing pages: the Presentation window (which never reloads) now plays the sound and the Now Playing box is its remote control with its own play / pause, position, mute and volume buttons. If the browser wants a click first, the Presentation window says so. Without a Presentation window the controller page plays the sound as before (js/player.js, js/present.js, js/state.js, js/preview.js, css/style.css)
@@ -208,8 +386,8 @@ v0.3.0  -  2026-11-27
   21:16  CHANGE   Report / Message form: Web3Forms access key added, so the form can send (about.html). Real delivery not tested yet
   21:20  CHANGE   About page uses two columns on wide screens (1100px and up): Pages / Start / Features / Keys on the left, Mission & Vision and Report / Message on the right; one column on smaller screens (about.html, css/style.css)
 
-v0.4.0  -  2026-11-28
----------------------
+v0.16.0  -  2026-11-28
+----------------------
   07:20  CHANGE   Online addresses no longer show .html (cleanUrls in vercel.json); the current tab stays highlighted, link previews and sitemap use the new addresses (vercel.json, js/nav.js, sitemap.xml, about/controller/hymnals/preaching/powerpoint .html, README.md)
   07:45  CHANGE   README.md updated with everything done so far and 8 screenshots (README.md, docs/images/)
   07:59  ADD      CONTRIBUTING.md: how to report bugs, set up, make changes, edit Bible and hymn text, test and log changes; linked from the README (CONTRIBUTING.md, README.md)
@@ -219,8 +397,8 @@ v0.4.0  -  2026-11-28
   19:20-20:57
          CHECK    Checking the verse missing KJV Genesis , Exodus , Leviticus , Numbers, Ruth has no missing verses (Ronigan)
 
-v0.5.0  -  2026-11-29
----------------------
+v0.17.0  -  2026-11-29
+----------------------
   09:05  FIX      Live mode on different networks: PeerJS's built-in relay addresses no longer exist, so relay support for a Metered account was added (RELAY in js/live.js, not filled in yet); clearer message when no connection can be made; new Test connection button (js/live.js, css/style.css, vercel.json, README.md, SECURITY.md)
   09:16  CHANGE   Live mode relay switched on with the Metered account sbvc-new; the security rule allows only that address. Tested here: Test connection says Relay working, and a relay-only host and helper connected and received a verse. Not yet tested between two PCs on different networks (js/live.js, vercel.json, README.md)
   09:52  FIX      Big or long Hymnals videos: (1) clicking a saved video no longer copies the whole file again before playing; (2) a jump that is still loading is no longer cut off by the next one, which could freeze the video on a slow computer; (3) the small Now Playing picture rests while the Presentation window plays, so the computer decodes one video less (js/state.js, js/hymnals.js, js/player.js, README.md)
@@ -232,16 +410,16 @@ v0.5.0  -  2026-11-29
   19:27  TEXT     ADB1905 fixes 1.2: misspellings, stray characters and repeated verses in Daniel, Deuteronomy, Ecclesiastes, Ephesians, Esther, Exodus, Ezekiel, Ezra, Genesis; missing verses restored from the PDF. Details in Git commit 52afacb. [Added 2026-12-08 from the Git history] (data/bible/adb/: daniel.js, deuteronomy.js, ecclesiastes.js, ephesians.js, esther.js, exodus.js, ezekiel.js, ezra.js, genesis.js) (Benjamin)
   19:53  TEXT     ADB1905 fixes 1.3: misspellings, stray characters and repeated verses in Habakkuk, Hebrews, Hosea, Isaiah, Jeremiah, Joel. Details in Git commit a86db7f. [Added 2026-12-08 from the Git history] (data/bible/adb/: habakkuk.js, hebrews.js, hosea.js, isaiah.js, jeremiah.js, joel.js) (Benjamin)
 
-v0.6.0  -  2026-11-30
----------------------
+v0.18.0  -  2026-11-30
+----------------------
   07:51  FIX      API key concern (Firebase / Google Cloud settings only, no code changed). PROBLEM: GitHub sent a 'Secrets detected' alert for the Google API key in js/lessons.js (commit 2ffee7b). CHECKED: it is the Firebase web key of project sbvc-new, which the browser needs and which is public by design; it is the only Google key found in the code and Git history; Gemini refused it. DONE in Google Cloud Console > project sbvc-new > APIs & Services > Credentials > this key: (1) API restrictions reduced from the default 25 APIs to the ones for Firestore (recommended: Cloud Firestore, Cloud Datastore, Firebase Management, Cloud Logging); Firebase AI Logic is not needed. (2) Website restriction added: https://sbvc-new.vercel.app. TESTED: the sign-in service is now blocked by the key; it also refused a request from another website; Gemini is still refused; Online lessons loaded on the live site. NOTE: Firestore still accepts requests from any website, so the lessons are protected by firestore.rules, not by the key; adding spam lessons is still possible (Firebase App Check could reduce it, not set up). The key was not replaced or hidden (encoding it would not protect it). If the app later uses another Firebase service, allow its API on the key. Never put a Gemini key, service account key or password in the site files. The GitHub alert can be closed as 'Won't fix'.
   07:58  ADD      GitHub Wiki published (https://github.com/Mejez6603/SBVC-NEW/wiki): Home, 9 user guide pages, a Developer Guide and a Site Owner Guide, with a side menu and footer. The wiki is kept apart from the code (its own Git repository, SBVC-NEW.wiki.git), so update it too when a feature changes.
   08:13  ADD      GitHub project files: issue forms (bug, Bible or hymn text correction, idea) and a pull request checklist (.github/), SUPPORT.md, THIRD_PARTY_NOTICES.md (libraries, fonts, Bible translations, hymns, services; NOTE: permission for TCB2015 and the hymns is NOT confirmed). README: links to the wiki, help and notices, Firebase added, outdated lines about online use corrected. SECURITY.md: direct private report link and the About form as the other way. CONTRIBUTING.md: links to the forms and notices
   14:46  TEXT     ADB1905 fixes 1.4: misspellings, stray characters and repeated verses in Joshua, Judges, Lamentations, Leviticus, Luke, Malachi, Mark, Matthew (Jonah and Jude were checked and had no clear errors). Details in Git commit 061f868. [Added 2026-12-08 from the Git history] (data/bible/adb/: joshua.js, judges.js, lamentations.js, leviticus.js, luke.js, malachi.js, mark.js, matthew.js) (Benjamin)
   15:16  TEXT     ADB1905 fixes 1.5: misspellings, stray characters and repeated verses in Micah, Nahum, Nehemiah, Numbers, Proverbs, Psalms. Details in Git commit 77e4048. [Added 2026-12-08 from the Git history] (data/bible/adb/: micah.js, nahum.js, nehemiah.js, numbers.js, proverbs.js, psalms.js) (Benjamin)
 
-v0.6.1  -  2026-12-01
----------------------
+v0.18.1  -  2026-12-01
+----------------------
   00:48  TEXT     Update and adding missing verses in Deuteronomy.js (Ronigan)
   01:18  CHECK    Checking missing verses on KJV Esther, Job, Pslams, Proverbs, Ecclesiastes, Song of Solomon (Ronigan) [date was not written]
   01:35  TEXT     Update and adding missing verses in TCB Esther.js (Ronigan)
@@ -249,21 +427,21 @@ v0.6.1  -  2026-12-01
   17:00-18:24
          CHECK    Checking the missing verses on KJV Joshua, judges,1samuel,2samuel,1kings,2kings,1Chronicles,2Chornicles,Ezra and Nehemiah (Ronigan)
 
-v0.6.2  -  2026-12-03
----------------------
+v0.18.2  -  2026-12-03
+----------------------
   19:17  TEXT     TCB updated psalms.js missing chapters (Clod)
 
-v0.6.3  -  2026-12-05
----------------------
+v0.18.3  -  2026-12-05
+----------------------
   15:41  CHECK    Checking missing Verses on KJV Isaiah, Jeremiah, Lamentation, Ezekiel (Ronigan)
   16:01  TEXT     Fixing Error on TCB Lamentation.js(Ronigan)
 
-v0.6.4  -  2026-12-07
----------------------
+v0.18.4  -  2026-12-07
+----------------------
   13:55  CHECK    Checking missing Verses on KJV Daniel, Hosea, Joel , Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi (Ronigan)
 
-v0.7.0  -  2026-12-08
----------------------
+v0.19.0  -  2026-12-08
+----------------------
   13:20  CHECK    Checking missing Verses on KJV Matthew, Mark, Luke, John, Acts, Romans, 1Corinthians, 2Corinthains (Ronigan)
   13:48  CHANGE   UPDATE_LOG.txt now has version numbers (vMAJOR.MINOR.PATCH, one version per day of work), a version summary at the top, one type per line (new types TEXT, CHECK, NOTE) and 24-hour times. All earlier entries kept; times put in order; leftover merge markers removed (UPDATE_LOG.txt, CONTRIBUTING.md, README.md)
   14:09  CHANGE   The update log is now also in Excel (UPDATE_LOG.xlsx): one row per change, a Type list with colors, a Versions sheet that counts changes by itself, and a How to Add sheet (UPDATE_LOG.xlsx, CONTRIBUTING.md, README.md, .github/pull_request_template.md)
@@ -279,19 +457,23 @@ v0.7.0  -  2026-12-08
 
 2026-12-08 19:25 TCB updated colossians.js (Clod)
 
-v0.8.0  -  2026-12-10
----------------------
+v0.20.0  -  2026-12-10
+----------------------
 2026-12-10 2:33AM CHECK Checking the Hymnal 1-50 Complete has no Problem  English and Tagalog 1-20 Complete has no Problem (Ronigan)
 2026-12-10 3:28AM ADDING Hymnal Title Si Jesucristo'y Magbabalik 81 (Ronigan)
 2026-12-10 3:37AM Fixing Error on Code on hymns-tagalog.js (Ronigan)
 2026-12-10 4:28AM  Undoing the 81 hymnal to 80 Because of error I dont why Tama naman yung code ko tas bigla nag tagalog not found (Ronigan)
+  15:25  FIX      Tagalog hymns showed "No hymns found": a missing comma after "III" in hymn 81 stopped the whole file from loading. Comma added; all 80 Tagalog hymns (up to number 81; there is no 18) load again. (data/hymns/hymns-tagalog.js)
 2026-12-10 8:05PM CHECK Checking the missing Verses on KJV Galatians, Ephesians , Philippians, Colossians, 1Thessalonians, 2Thessalonians, 1Timothy, 2Timothy, Titus, Philemon, Hebrews, James (Ronigan)
 
-2026-12-12 20:32 Adding and checking missing hymnal in hymns-english.js (Clod)
+v0.20.1  -  2026-12-12
+----------------------
+  20:32  ADD      Adding and checking missing hymns in hymns-english.js. (data/hymns/hymns-english.js) (Clod)
+  20:40  ADD      Tagalog Hymnals: Added page 81 to 90 on Tagalog Hymnals. (data/hymns/hymns-tagalog.js) (Benjamin)
 
 
-v0.9.0  -  2026-12-13
----------------------
+v0.21.0  -  2026-12-13
+----------------------
   19:16  ADD      Hymnals: the Title and Verse cards now show a small preview of the screen with the chosen design, background and text style, so you can see how each part will look before clicking it. A "Design preview" / "Text only" switch brings back the words-only list and is remembered. (js/hymnals.js, css/style.css) (Mejez)
   19:34  ADD      Presenter View: a new Hymnal switch next to Preaching and PowerPoint. It shows the hymns in the Hymnals preset; pick one to see its title and verses in the chosen design, click one (or use Prev / Next and the arrow keys) to put it on the screen. It follows what you do on the Hymnals page, and the Hymnals page highlights the verse picked here. (js/presenter.js, presenter.html, js/hymnals.js, js/state.js, css/style.css) (Mejez)
   19:59  ADD      Hymnals: each hymn can now have its own design, colors, background and fonts. A newly added hymn starts with the default design (Office Dark). Choose whether a change goes to "This hymn" or "All hymns", or go back with "Use default design". Preset buttons show a small sample of each look; the projector, preview and Presenter View follow it. Hymns already in the preset keep their old look, and hymn designs no longer change the Bible page background. (js/hymnlook.js, js/hymnals.js, hymnals.html, js/designpanel.js, js/background.js, js/custompanel.js, js/state.js, js/present.js, js/preview.js, js/presenter.js, presenter.html, js/backup.js, js/live.js, css/style.css) (Mejez)
@@ -301,13 +483,23 @@ v0.9.0  -  2026-12-13
   20:18  CHANGE   About page updated: a Presenter View card under Pages, new Hymn designs and Verse auto-fit features, the Enter key for a new slide, and the current hymn counts (313 English, 89 Tagalog). (about.html, css/style.css) (Mejez)
   20:23  CHANGE   Labels, buttons and menus can no longer be highlighted by dragging on any page. Typing boxes, Bible verses, "Text only" lyrics, Live chat messages and share codes can still be selected and copied. (css/style.css) (Mejez)
   20:27  CHANGE   Hymnals: the words in the "Text only" lyric list can no longer be highlighted by dragging. (css/style.css) (Mejez)
+  21:08  FIX      Tagalog hymn file: coding errors fixed in several small updates, so the Tagalog hymn list loads again. (data/hymns/hymns-tagalog.js) (Ronigan)
+  22:43  TEXT     Tagalog hymns: the chorus label is now "Koro" everywhere, and "koro:" now starts with a capital letter. (data/hymns/hymns-tagalog.js) (Ronigan)
 
-v0.9.1  -  2026-12-14
----------------------
+v0.21.1  -  2026-12-14
+----------------------
+  17:10  TEXT     Tagalog hymn 95 (Kahit Na kubo), verse 2: "laht" corrected to "lahat". (data/hymns/hymns-tagalog.js) (Ronigan)
+  17:45  CHANGE   Fixed the English translation of "Sa Dios ang Lwalhati" to be below the Tagalog hymn name. (First try: undone at 18:15 and done again at 19:06 with \n, see below.) (data/hymns/hymns-tagalog.js) (Benjamin)
+  18:25  CHANGE   Minor Patch for Hymns English version: Changed all the "uncloudy" words to "unclouded" on Index 297 (The Unclouded Day). (data/hymns/hymns-english.js) (Benjamin)
   19:06  CHANGE   Hymn titles can be split onto two lines with \n. Tagalog hymn 1 now shows the Tagalog title on top and the English title below on the screen; the hymn list and Preset buttons keep one line. (css/style.css, data/hymns/hymns-tagalog.js) (Mejez)
   19:28  FIX      Live: going back to Local now asks first; fast color and slider changes are sent a few times a second, so a helper is no longer removed for "too many messages"; a View only or Control only helper no longer has a page that keeps reloading (flickering), and what that role may not change is greyed out. (js/live.js, js/hymnlook.js, css/style.css) (Mejez)
   19:28  FIX      Reset All Customizations now resets the background too, and "Date preached" can no longer be in the future. (js/custompanel.js, js/lessons.js) (Mejez)
-2026-12-15 2:38AM on the hymnstagalog.js in title adding the \n on the subtitles (Ronigan)
+
+v0.21.2  -  2026-12-15
+----------------------
+  02:38  CHANGE   Tagalog hymn titles: the English name now goes on a second line (with \n in the title) in 92 of the 94 hymns, so the screen shows Tagalog on top and English below. (data/hymns/hymns-tagalog.js) (Ronigan)
+  14:33  NOTE     Update logs checked: UPDATE_LOG.txt, UPDATE_LOG.xlsx, the online spreadsheet and the commits were compared, and every entry that was in only one place was added to all of them. The lost 12-10 15:25 line is back in the txt log, and the teammates' lines are in the Excel log. (UPDATE_LOG.txt, UPDATE_LOG.xlsx) (Mejez)
+  15:15  NOTE     Original app history added: the 371 commits of github.com/Mejez6603/SBVC (2025-12-03 to 2026-01-29) are now logged as v0.1.0 to v0.12.5 in UPDATE_LOG.txt, UPDATE_LOG.xlsx and the online sheet. All versions were renumbered so the original app is v0.1.0 to v0.12.5 and the web version starts at v0.13.0. (UPDATE_LOG.txt, UPDATE_LOG.xlsx) (Mejez)
 
 HOW TO ADD A NEW ENTRY
 ----------------------
