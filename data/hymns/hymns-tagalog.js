@@ -2773,9 +2773,9 @@ window.SBVC_HYMNS_TL=[
     ]
   },
   {
-    "number":96,
-    "title":"Sa Ngalan Ni Jesus\n(The Banner Of The Cross)",
-    "lyrics":[
+    "number": 96,
+    "title": "Sa Ngalan Ni Jesus\n(The Banner Of The Cross)",
+    "lyrics": [
       "I",
       "May isang Pangalang tanging ka loob, Sa Silong nitong langit,",
       "Siya'y walang iba kundi si Jesus, Nagbanta ng pasakit.",
@@ -2794,9 +2794,9 @@ window.SBVC_HYMNS_TL=[
     ]
   },
   {
-    "number":97,
-    "title":"May Lupang Sakdal Ng Ganda\n(Sweeet By and By)",
-    "lyrics"[
+    "number": 97,
+    "title": "May Lupang Sakdal Ng Ganda\n(Sweet By and By)",
+    "lyrics": [
       "I",
       "May lupang pagka ganda ganda, Nahada sa atin ng Ama,",
       "At sa daa'y hintay tayo N'ya, Sa tahana'y ipagsamasama.",
@@ -2814,22 +2814,6 @@ window.SBVC_HYMNS_TL=[
       "Sa Langit tayo'y magkikita."
     ]
   }
-  
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
   ]
   
