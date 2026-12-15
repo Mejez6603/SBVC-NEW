@@ -2693,7 +2693,11 @@ window.SBVC_HYMNS_TL=[
       "",
       "IV",
       "Kasalana'y iwasi nang lubusan, Mag palinis ka na sa dugo.",
-      "May bukal na lunas sa kasalanan, Mag palinis kana sa dugo."
+      "May bukal na lunas sa kasalanan, Mag palinis kana sa dugo.",
+      "",
+      "Koro",
+      "kayrumi sala moong kayrumi Nahuhugasan na ba sa dugo?",
+      "Ang iyong puso ya'y nalinis na, Nahuhugasan na ba sa dugo?"
     ]
   },
   {
