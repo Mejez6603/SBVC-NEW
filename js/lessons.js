@@ -1,6 +1,6 @@
 /* Shared preaching lessons, kept online in Firebase (Firestore).  Loaded by js/nav.js on every controller page.
  *
- * Anyone can view lessons and save new ones. Changing a saved lesson needs its edit code, and every change is
+ * Anyone can view lessons and save new ones. Changing a saved lesson needs its edit code (or the admin key), and every change is
  * kept in the lesson's history. The database itself enforces this (see firestore.rules), not this file.
  * The two buttons are on the Preaching page; the "your lesson was edited" notice can show on any page.
  * Slides still live in this browser as before: the internet is only needed to save or open an online lesson.
@@ -262,15 +262,15 @@
       version: v, data: content.data, pictures: content.pictures, backgrounds: content.backgrounds, slideCount: content.slideCount,
       editedBy: who.name, editedChurch: who.church, note: who.note, summary: summary.slice(0, 200)
     };
-    return fingerprint(code).then(function (hash) {
-      return call(':commit', { writes: [
-        { update: { name: ROOT + '/lessons/' + current.id, fields: pack(version) }, updateMask: { fieldPaths: Object.keys(version) },
-          currentDocument: { exists: true }, updateTransforms: [{ fieldPath: 'updated', setToServerValue: 'REQUEST_TIME' }] },
-        { update: { name: ROOT + '/lessonKeys/' + current.id, fields: pack({ hash: hash, proof: code, version: v }) }, currentDocument: { exists: true } },
-        { update: { name: ROOT + '/lessons/' + current.id + '/history/' + v, fields: pack(version) }, currentDocument: { exists: false },
-          updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }
-      ] });
-    }).then(function () { return v; }, function (e) {
+    return call(':commit', { writes: [
+      { update: { name: ROOT + '/lessons/' + current.id, fields: pack(version) }, updateMask: { fieldPaths: Object.keys(version) },
+        currentDocument: { exists: true }, updateTransforms: [{ fieldPath: 'updated', setToServerValue: 'REQUEST_TIME' }] },
+      // only "proof" and "version" are written: the stored fingerprint stays, whichever code was typed
+      { update: { name: ROOT + '/lessonKeys/' + current.id, fields: pack({ proof: code, version: v }) }, updateMask: { fieldPaths: ['proof', 'version'] },
+        currentDocument: { exists: true } },
+      { update: { name: ROOT + '/lessons/' + current.id + '/history/' + v, fields: pack(version) }, currentDocument: { exists: false },
+        updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }
+    ] }).then(function () { return v; }, function (e) {
       if (e.status === 403) e.message = 'The edit code is not correct. (If you are sure it is, someone may have saved at the same moment: try again.)';
       throw e;
     });
@@ -519,7 +519,7 @@
   function editorFields(form) {
     var who = S.getJSON(WHO, {}) || {};
     return {
-      code: field(form, 'Edit code of this lesson', 'code', '', 20, true),
+      code: field(form, 'Edit code of this lesson (or admin key)', 'code', '', 100, true),
       name: field(form, 'Your name', 'name', who.editor, 80, true),
       church: field(form, 'Your church', 'editorChurch', who.editorChurch || who.church, 120, true),
       note: field(form, 'What did you change? (optional)', 'note', '', 300, false)

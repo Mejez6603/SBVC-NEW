@@ -3,7 +3,7 @@
 // The website cannot get around these rules; they are what protects the lessons.
 //
 //   - anyone can read lessons and add new ones
-//   - a saved lesson can only be changed with its edit code
+//   - a saved lesson can only be changed with its edit code, or with the admin key (see adminKeys below)
 //   - every change must add a history entry, and history can never be changed or deleted
 //   - nothing can be deleted from the website (the project owner can, in the Firebase console)
 rules_version = '2';
@@ -15,6 +15,14 @@ service cloud.firestore {
     function historyPath(id, v) { return /databases/$(database)/documents/lessons/$(id)/history/$(v); }
 
     function text(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // The admin key opens every lesson. Only its fingerprint is stored, in adminKeys/master (field "hash"),
+    // which is made by hand in the Firebase console and can't be read or changed from the website.
+    // Make the fingerprint with tools/admin-key-hash.ps1. No record = no admin key.
+    function adminPath() { return /databases/$(database)/documents/adminKeys/master; }
+    function isAdminKey(typed) {
+      return exists(adminPath()) && hashing.sha256(typed).toHexString().lower() == get(adminPath()).data.hash;
+    }
 
     // the parts of a lesson that change from version to version
     function versionFields() {
@@ -101,15 +109,21 @@ service cloud.firestore {
         && !exists(lessonPath(lessonId))
         && existsAfter(lessonPath(lessonId));
 
-      // changing a lesson: "proof" is the edit code, and it must match the stored fingerprint
+      // changing a lesson: "proof" is what was typed; it must be this lesson's edit code, or the admin key
       allow update: if request.resource.data.keys().hasOnly(['hash', 'proof', 'version'])
         && request.resource.data.hash == resource.data.hash
         && request.resource.data.proof is string
-        && hashing.sha256(request.resource.data.proof).toHexString().lower() == resource.data.hash
+        && (hashing.sha256(request.resource.data.proof).toHexString().lower() == resource.data.hash
+          || isAdminKey(request.resource.data.proof))
         && request.resource.data.version == get(lessonPath(lessonId)).data.version + 1
         && getAfter(lessonPath(lessonId)).data.version == request.resource.data.version;
 
       allow delete: if false;
+    }
+
+    // The admin key record: closed to the website.
+    match /adminKeys/{name} {
+      allow read, write: if false;
     }
 
     // Pictures used by lessons. A picture is named by the fingerprint of its content and never changes.
