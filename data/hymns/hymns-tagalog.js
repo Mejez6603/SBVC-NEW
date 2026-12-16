@@ -2813,6 +2813,50 @@ window.SBVC_HYMNS_TL=[
       "Panahong Masaya, Kung tayo ay sa lubungin N'ya;",
       "Sa Langit tayo'y magkikita."
     ]
+  },
+  {
+    "number":98,
+    "title":"Magtiwala At Sumunod\n(Trust and Obey)",
+    "lyrics": [
+      "I",
+      "Kung tayo'y mamumuhay Ayon sa patnubay ng Dios at ng Kanyang salita,",
+      "Siya ay sasaatin kung ating susundin, At kung tayo ay magtiwala.",
+      "",
+      "II",
+      "Papawiin Niya Ang tanang pangamba Kung tayo'y laging mananangan,",
+      "Ang Kanyang patnubay Lagi nating taglay; Sa daan tayo'y iingatan.",
+      "",
+      "III",
+      "Kung ang ating buhay Sa Kanya'y ialay Ang pagibig Niya'y kakamtin;",
+      "Ang bawat biyaya At lahat ng tuwa Ay palagiang sasaatin.",
+      "",
+      "IV",
+      "Kay tamis manalig Sa kanyang pagibig Kung siya'y ating sinusunod;",
+      "At kahit na saan Tayo pagutusan Buong puso tayong maglingkod.",
+      "Koro",
+      "Magtiwala't si Jesus ay sundin, Ang Kanyang kagalakan Laging sasaatin."
+    ]
+  },
+  {
+    "number":99,
+    "title":"O kay Tamis Ng Naka'y Jesus\n(Blessed Asssurance)",
+    "lyrics": [
+      "I",
+      "O kay tamis ng na kay Jesus! Ako ngayon ay anak ng Dios;",
+      "Ang aking saia'y hinugasan, Langit sa akin ay binuksan.",
+      "",
+      "II",
+      "Nang kay Jesus ay magpasakop Pangitain ko'y nag buhat sa Dios;",
+      "Mga anghel na nagbabantay, Sugo ng Dios na mapagmahal.",
+      "",
+      "III",
+      "Payapang buhay ay nakamtan Nang si Jesus ay pagtiwalaan;",
+      "Dalangin ko ay mataimtim, Nag hihintay sa Siya'y dumating.",
+      "",
+      "Koro",
+      "Ang aking awit at salaysay Ay pagpupuring walang humpay;",
+      "Si JesuCristong Panginoon Dinadakila sa maghapon!"
+    ]
   }
 
   ]

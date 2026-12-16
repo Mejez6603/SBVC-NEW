@@ -502,6 +502,7 @@ v0.21.2  -  2026-12-15
   15:15  NOTE     Original app history added: the 371 commits of github.com/Mejez6603/SBVC (2025-12-03 to 2026-01-29) are now logged as v0.1.0 to v0.12.5 in UPDATE_LOG.txt, UPDATE_LOG.xlsx and the online sheet. All versions were renumbered so the original app is v0.1.0 to v0.12.5 and the web version starts at v0.13.0. (UPDATE_LOG.txt, UPDATE_LOG.xlsx) (Mejez)
 2026-12-16 12:39AM Adding Koro on Hymnals tagalog on no.92 (Ronigan)
 2026-12-16 3:38AM Adding 96-97 on Hymnals tagalog (Ronigan)
+2026-12-16 3:39PM Adding 98-99 on hymnals Tagalog (Ronigan)
 HOW TO ADD A NEW ENTRY
 ----------------------
 1. Pull first (git pull), so you have the newest log.
