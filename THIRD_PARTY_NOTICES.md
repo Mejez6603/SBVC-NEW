@@ -28,8 +28,8 @@ Bible Gateway shows it as **all rights reserved**. Some wording in SBVC's files 
 
 | Collection | File |
 | --- | --- |
-| 308 English hymns | `data/hymns/hymns-english.js` |
-| 79 Tagalog hymns | `data/hymns/hymns-tagalog.js` |
+| 313 English hymns | `data/hymns/hymns-english.js` |
+| 98 Tagalog hymns | `data/hymns/hymns-tagalog.js` |
 
 The files hold titles, numbers and lyrics only. **The project has no record of where the collections came from, who wrote or translated each hymn, or permission to share them.**
 

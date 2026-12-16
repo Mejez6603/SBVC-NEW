@@ -32,7 +32,7 @@ Only the content: no menus and no buttons.
 
 ### Hymnals
 
-Search the hymns, add them to the preset, then click the title or a verse to put it on the screen. The **Video** tab plays video and audio files.
+Search the hymns, add them to the preset, then click the title or a verse to put it on the screen. Each card shows a small preview of how that part will look, and every hymn can have its own design. The **Video** tab plays video and audio files.
 
 ![Hymnals page with Amazing Grace, verse 1 selected](docs/images/hymnals.png)
 
@@ -44,7 +44,7 @@ A slide editor with text, verse, shape and picture boxes, plus ready-made design
 
 ### Presenter View
 
-All your slides in a grid. The one on the screen is marked in red; click any slide to show it.
+Its own page in the top menu: a big view of what is **on the screen**, what comes **next**, and all your slides beside them. A switch picks **Preaching**, **PowerPoint** or **Hymnal**. The one on the screen is marked in red; click any slide or hymn verse to show it.
 
 ![Presenter View with slide 1 on the screen](docs/images/presenter.png)
 
@@ -72,10 +72,10 @@ A short guide to the pages, steps, features and keys, with the Mission & Vision 
 
 - **Bible controller** – book / chapter / verse lists, three translations (KJV, ADB1905, TCB2015); picking a verse scrolls the same verse into view in the other translation.
 - **Bible search** – results are shown a page at a time (1 to 50 per page).
-- **Hymnals** – search 308 English and 79 Tagalog hymns, build a preset of up to 15 and project them with their own styling. Also plays video and audio files.
-- **Preaching** – a PowerPoint-style editor: draggable slide thumbnails, text / verse / shape / picture boxes, text inside shapes, rich text (style only the words you select), picture cropping, undo / redo, copy / paste, multi-select.
+- **Hymnals** – search 313 English and 98 Tagalog hymns, build a preset of up to 15 and project them with their own styling. Each hymn can have its own design, colors, background and fonts, or all hymns can share one. Also plays video and audio files.
+- **Preaching** – a PowerPoint-style editor: draggable slide thumbnails, text / verse / shape / picture boxes, text inside shapes, rich text (style only the words you select), picture cropping, undo / redo, copy / paste, multi-select. A Bible verse gets the largest text that fits its box (**Fit** does it again after changes), and **Enter** on a selected slide adds a new one.
 - **PowerPoint tab** – a separate deck with the same editor, for introductions, announcements and other presentations.
-- **Presenter View** – every slide in a grid (two per row); click a slide to present it.
+- **Presenter View** – a page for the person presenting: what is on the screen, what is next and every slide (or the preset hymns), with Prev / Next, a slide size control and keyboard shortcuts. It also works when the editor page is closed.
 - **Import / Export** – save a deck as an `.sbvc.json` file, or export / import a real **PowerPoint (`.pptx`)** file (best effort: text, shapes, pictures and backgrounds come across; animations, charts, SmartArt, videos and gradient-filled shapes do not).
 
 ### Look and style
@@ -160,9 +160,9 @@ The [Wiki](https://github.com/Mejez6603/SBVC-NEW/wiki) has a page for each featu
 1. **Controller** (`controller.html`) – choose a book, chapter and verse.
 2. **Presentation** (`present.html`) – click ▶ to open it, drag it to the projector or second monitor, then press <kbd>F</kbd> on that window for fullscreen.
 3. **Hymnals** – search a hymn, click **Add**, pick it in the preset, then click the title or a verse.
-4. **Preaching / PowerPoint** – build slides, then click **Present** (or click a slide in **Presenter View**).
+4. **Preaching / PowerPoint** – build slides, then click **Present**. While presenting, you can use the **Presenter View** page (top menu, or the pop-out icon beside the Presenter View tab).
 5. **Export / Import** – use the toolbar buttons; Export asks for an SBVC file or a PowerPoint file, Import asks *Add after my slides* or *Replace all my slides* (Ctrl+Z undoes a replace).
-6. **Keys and clicker** – once something is on the screen, press → / ↓ / Page Down for the next verse or hymn part, ← / ↑ / Page Up for the previous one. It also works while the Presentation window is in front, as long as that page is open in the controller window. In Preaching and PowerPoint use Page Up / Down (the arrow keys edit slides there).
+6. **Keys and clicker** – once something is on the screen, press → / ↓ / Page Down for the next verse or hymn part, ← / ↑ / Page Up for the previous one. It also works while the Presentation window is in front, as long as that page is open in the controller window. In Preaching and PowerPoint use Page Up / Down (the arrow keys edit slides there). In **Presenter View**: arrows, Page Up / Down or Space move, Home / End jump to the first or last, and F makes the Presentation window fullscreen.
 7. **Backup** – click **Backup** (top right) before big changes or to move to another computer.
 8. **Live mode** – click the **Local / Live** button at the top right. The host shares a key; the helper enters it to join. The host approves each person and chooses their role.
 
@@ -225,6 +225,7 @@ SBVC-NEW/
 ├── hymnals.html        Hymnals page
 ├── preaching.html      Preaching slide editor
 ├── powerpoint.html     PowerPoint slide editor (separate deck)
+├── presenter.html      Presenter View page
 ├── present.html        Presentation window for the projector
 ├── about.html          About page and Report / Message form
 ├── START.bat           Starts the local server on port 8765
@@ -249,6 +250,8 @@ SBVC-NEW/
 │   ├── preaching.js    Slide editor (used by Preaching and PowerPoint)
 │   ├── slide.js, designs.js, designpanel.js, background.js, custompanel.js, preview.js
 │   ├── present.js      Presentation window
+│   ├── presenter.js    Presenter View page
+│   ├── hymnlook.js     The design of each hymn
 │   ├── live.js         Live mode, chat and security
 │   ├── lessons.js      Online lessons: save, open, edit, history, notices
 │   ├── pptx.js         .pptx export and import
@@ -293,8 +296,11 @@ Ideas, not built yet:
 
 ## Changelog
 
-Current version: **v0.21.2** (2026-12-15). The full history, with a version for each day of work, is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) and, in Excel, [`UPDATE_LOG.xlsx`](UPDATE_LOG.xlsx). Highlights:
+Current version: **v0.22.0** (2026-12-16). The full history, with a version for each day of work, is in [`UPDATE_LOG.txt`](UPDATE_LOG.txt) and, in Excel, [`UPDATE_LOG.xlsx`](UPDATE_LOG.xlsx). Highlights:
 
+- **2026-12-13** – Hymn cards preview the design; each hymn can have its own design; Hymnal switch in Presenter View; Bible verses fit their box; Enter adds a new slide.
+- **2026-12-08** – Presenter View became its own page in the top menu; the Bible chapter list no longer jumps.
+- **2026-12-01 to 12-16** – More English and Tagalog hymns, Tagalog titles on two lines; KJV, Tagalog ADB and TCB text checks and fixes.
 - **2026-11-30** – User guide wiki; issue forms and pull request checklist; support page; third-party notices.
 - **2026-11-29** – Online lessons with edit codes, history and sorting; Hymnals Media Library shows loading status; fix for video pausing when changing pages.
 - **2026-11-28** – Online addresses without `.html`; README updated with pictures.

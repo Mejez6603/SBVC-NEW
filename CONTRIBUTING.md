@@ -89,7 +89,7 @@ There are no automatic tests, so test by hand with `START.bat`:
 
 - [ ] The page you changed works, with no errors in the browser console (<kbd>F12</kbd>).
 - [ ] The **Presentation** window still shows the right content.
-- [ ] If you changed shared files (such as `state.js`, `nav.js` or `style.css`), check Bible, Hymnals, Preaching, PowerPoint and About.
+- [ ] If you changed shared files (such as `state.js`, `nav.js` or `style.css`), check Bible, Hymnals, Preaching, PowerPoint, Presenter View and About.
 - [ ] Slides and settings you saved before the change still open.
 - [ ] If you changed Live mode, try it with a host and a helper.
 - [ ] If you changed `vercel.json` or loaded something new, check it on a Vercel preview or the online site too, with the console open. `START.bat` does not send the security headers.
