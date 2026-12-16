@@ -519,7 +519,7 @@
   function editorFields(form) {
     var who = S.getJSON(WHO, {}) || {};
     return {
-      code: field(form, 'Edit code of this lesson (or admin key)', 'code', '', 100, true),
+      code: field(form, 'Edit code of this lesson', 'code', '', 100, true),
       name: field(form, 'Your name', 'name', who.editor, 80, true),
       church: field(form, 'Your church', 'editorChurch', who.editorChurch || who.church, 120, true),
       note: field(form, 'What did you change? (optional)', 'note', '', 300, false)
