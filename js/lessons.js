@@ -75,7 +75,7 @@
     });
     return o;
   }
-  var INFO_FIELDS = ['title', 'preacher', 'church', 'abbr', 'preached', 'created', 'updated', 'version', 'slideCount', 'editedBy', 'editedChurch'];
+  var INFO_FIELDS = ['title', 'preacher', 'church', 'abbr', 'preached', 'created', 'updated', 'version', 'slideCount', 'editedBy', 'editedChurch', 'editor'];
   function query(parent, collection, fields, order, limit) {
     return call(parent + ':runQuery', { structuredQuery: {
       select: { fields: fields.map(function (f) { return { fieldPath: f }; }) },
@@ -242,7 +242,7 @@
         progress('Saving the lesson…');
         return fingerprint(code).then(function (hash) {
           var version = Object.assign({ version: 1, editedBy: '', editedChurch: '', note: '', summary: 'First saved' }, g.content);
-          var doc = Object.assign({ title: about.title, preacher: about.preacher, church: about.church, abbr: about.abbr, preached: about.preached }, version);
+          var doc = Object.assign({ title: about.title, preacher: about.preacher, editor: about.editor, church: about.church, abbr: about.abbr, preached: about.preached }, version);
           return call(':commit', { writes: [
             { update: { name: ROOT + '/lessons/' + id, fields: pack(doc) }, currentDocument: { exists: false },
               updateTransforms: [{ fieldPath: 'created', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updated', setToServerValue: 'REQUEST_TIME' }] },
@@ -468,10 +468,11 @@
 
   function askSaveNew() {
     var deck = bridge().deck(), who = S.getJSON(WHO, {}) || {};
-    formWindow('Save as a new online lesson', deck.slides.length + ' slide(s). Everyone who uses SBVC will see this lesson, the preacher’s name and the church.', function (form) {
+    formWindow('Save as a new online lesson', deck.slides.length + ' slide(s). Everyone who uses SBVC will see this lesson, the preacher’s name, the editor’s name and the church.', function (form) {
       var f = {
         title: field(form, 'Title', 'title', '', 120, true),
         preacher: field(form, 'Preacher', 'preacher', who.preacher, 80, true),
+        editor: field(form, 'Editor', 'editor', who.editor, 80, true),
         church: field(form, 'Full name of church', 'church', who.church, 120, true),
         abbr: field(form, 'Abbreviation of church', 'abbr', who.abbr, 20, true),
         preached: field(form, 'Date preached (optional)', 'preached', '', 0, false, 'date')
@@ -487,7 +488,7 @@
       return f;
     }, 'Save online', function (v, progress) {
       return saveNew(v, bridge().deck(), progress).then(function (made) {
-        S.setJSON(WHO, { preacher: v.preacher, church: v.church, abbr: v.abbr });
+        S.setJSON(WHO, Object.assign({}, S.getJSON(WHO, {}), { preacher: v.preacher, editor: v.editor, church: v.church, abbr: v.abbr }));
         follow(made.id, { title: v.title, seen: 1, latest: 1, by: '', mine: true });
         S.setJSON(OPENED, { id: made.id, version: 1, title: v.title });
         showNewCode(v.title, made.code);
@@ -658,14 +659,14 @@
     function draw() {
       list.textContent = '';
       var q = search.value.trim().toLowerCase(), f = followed();
-      var rows = sortLessons(all.filter(function (l) { return !q || [l.title, l.preacher, l.church, l.abbr].join(' ').toLowerCase().indexOf(q) >= 0; }), sort.value);
+      var rows = sortLessons(all.filter(function (l) { return !q || [l.title, l.preacher, l.editor, l.church, l.abbr].join(' ').toLowerCase().indexOf(q) >= 0; }), sort.value);
       if (!rows.length) list.appendChild(el('p', 'muted centertext', all.length ? 'No lesson matches your search.' : 'No lessons have been saved yet.'));
       rows.forEach(function (l) {
         var row = el('div', 'lsrow'), info = el('div', 'lsinfo'), name = el('b', '', l.title), mine = f[l.id];
         if (isNew(mine)) name.appendChild(el('span', 'lsbadge new', 'New edit'));
         else if (mine && mine.mine) name.appendChild(el('span', 'lsbadge', 'Saved here'));
         info.appendChild(name);
-        var church = el('span', '', l.preacher + ' · ' + l.church + ' (' + l.abbr + ')');
+        var church = el('span', '', l.preacher + ' · ' + l.church + ' (' + l.abbr + ')' + (l.editor ? ' · Editor: ' + l.editor : ''));
         info.appendChild(church);
         info.appendChild(el('span', 'muted', [l.preached ? 'Preached ' + dateText(l.preached + 'T12:00:00') : '', l.slideCount + ' slide(s)', 'Saved ' + dateText(l.created)].filter(Boolean).join(' · ')));
         if (l.version > 1) info.appendChild(el('span', 'lsedited', 'Edited · last by ' + l.editedBy + ', ' + l.editedChurch + ' on ' + dateText(l.updated, true)));
@@ -718,7 +719,7 @@
         var title = el('b', '', 'Version ' + h.version);
         if (h.version === info.version) title.appendChild(el('span', 'lsbadge', 'Online now'));
         text.appendChild(title);
-        text.appendChild(el('span', '', h.version === 1 ? 'First saved by ' + info.preacher + ', ' + info.church : 'Edited by ' + h.editedBy + ', ' + h.editedChurch));
+        text.appendChild(el('span', '', h.version === 1 ? 'First saved by ' + info.preacher + ', ' + info.church + (info.editor ? ' (editor: ' + info.editor + ')' : '') : 'Edited by ' + h.editedBy + ', ' + h.editedChurch));
         text.appendChild(el('span', 'muted', [dateText(h.at, true), h.version === 1 ? '' : h.summary, h.slideCount + ' slide(s)'].filter(Boolean).join(' · ')));
         if (h.note) text.appendChild(el('span', 'lsedited', '“' + h.note + '”'));
         row.appendChild(text);

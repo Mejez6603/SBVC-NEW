@@ -44,10 +44,11 @@ service cloud.firestore {
       allow list: if request.query.limit <= 100;
 
       allow create: if lessonId.matches('^[A-Za-z0-9]{20}$')
-        && request.resource.data.keys().hasOnly(versionFields().concat(['title', 'preacher', 'church', 'abbr', 'preached', 'created', 'updated']))
+        && request.resource.data.keys().hasOnly(versionFields().concat(['title', 'preacher', 'editor', 'church', 'abbr', 'preached', 'created', 'updated']))
         && request.resource.data.keys().hasAll(versionFields().concat(['title', 'preacher', 'church', 'abbr', 'preached', 'created', 'updated']))
         && text(request.resource.data.title, 1, 120)
         && text(request.resource.data.preacher, 1, 80)
+        && (!('editor' in request.resource.data.keys()) || text(request.resource.data.editor, 1, 80))
         && text(request.resource.data.church, 1, 120)
         && text(request.resource.data.abbr, 1, 20)
         && text(request.resource.data.preached, 0, 10)
@@ -60,7 +61,7 @@ service cloud.firestore {
         && existsAfter(keyPath(lessonId))
         && addsHistory(lessonId);
 
-      // title, preacher, church and the first-saved date never change
+      // title, preacher, editor, church and the first-saved date never change
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(versionFields().concat(['updated']))
         && request.resource.data.version == resource.data.version + 1
         && request.resource.data.updated == request.time
